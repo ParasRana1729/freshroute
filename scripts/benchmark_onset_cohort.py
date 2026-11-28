@@ -54,7 +54,12 @@ PROJECTIONS = [
 
 
 def prepare_sources(
-    archive: Path, directory: Path, *, write_market_keys=False, end_date=TEST_END
+    archive: Path,
+    directory: Path,
+    *,
+    write_market_keys=False,
+    end_date=TEST_END,
+    clip_through=MARCH_START,
 ):
     """Build both feature sets from the same rows and fixed Train-only clipping bounds."""
     directory.mkdir(parents=True, exist_ok=True)
@@ -69,7 +74,7 @@ def prepare_sources(
             pl.col(name).alias(key) for name, key in zip(names, aliases)
         )
     ranked = prep.cross_section(
-        reports, MARCH_START, config, stable_ids=write_market_keys
+        reports, clip_through, config, stable_ids=write_market_keys
     ).collect()
     if write_market_keys:
         ranked.select(*IDENTITY, *aliases).rename(

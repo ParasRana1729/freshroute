@@ -1,11 +1,13 @@
 """Compare neural rank forecasts inside the incumbent stack on chronological validation."""
 
 import argparse
+from datetime import timedelta
 import json
 from pathlib import Path
 
 import numpy as np
 import polars as pl
+from sklearn.metrics import average_precision_score
 
 from scripts import benchmark_onset_cohort as cohort
 from scripts import benchmark_onset_multitask as neural
@@ -47,7 +49,7 @@ def incumbent(base, projected, start, end, directory, resume):
     return cohort.design("cohort+ensemble+catboost", baseline, rich, scored)
 
 
-def rank_forecasts(projected, start, end, *, training_end=None):
+def rank_forecasts(projected, start, end, *, training_end=None, calibrate_epochs=False):
     training_end = start if training_end is None else training_end
     names = cohort.feature_columns(projected)
     normal = projected.filter(pl.col("surplus") == 0)
@@ -57,16 +59,33 @@ def rank_forecasts(projected, start, end, *, training_end=None):
             (pl.col("y") == 1) | (pl.struct("entity", "d").hash(seed=31) % 4 == 0),
         )
         .sort("d", *cohort.prep.INT_KEYS)
-        .select(*names, "y", "y_arr_rank", "y_price_rank")
+        .select("date", *names, "y", "y_arr_rank", "y_price_rank")
         .collect()
         .to_pandas()
     )
+    dates = train.pop("date")
+    epochs = 10
+    if calibrate_epochs:
+        # Choose the extra fold's checkpoint using outcomes resolved before February.
+        validation = dates.dt.date >= training_end - timedelta(days=7)
+        fit = train.loc[~validation].copy()
+        targets = neural.rank_targets(fit)
+        encode_fold = neural.numeric_encoder(fit, names)
+        validation_x = encode_fold(train.loc[validation, names])
+        best = -1.0
+        for epoch, net in neural.train_epochs(encode_fold(fit), targets, 12):
+            score = average_precision_score(
+                train.loc[validation, "y"], net.predict_proba(validation_x)[:, 0]
+            )
+            if score > best:
+                epochs, best = epoch, score
+        print("Prior-week checkpoint selection:", epochs, flush=True)
     labels = neural.rank_targets(train)
     encode = neural.numeric_encoder(train, names)
     x = encode(train)
     del train
-    # Ten epochs were selected with March labels in the direct experiment.
-    for _, net in neural.train_epochs(x, labels, 10):
+    # Existing folds retain the published ten-epoch checkpoint by default.
+    for _, net in neural.train_epochs(x, labels, epochs):
         pass
     del x
     forecast = (

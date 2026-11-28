@@ -27,6 +27,8 @@ def run(
     market_scenarios=False,
     component_dir=None,
     coverage_output=None,
+    february_dir=None,
+    expand_lightgbm=False,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -34,10 +36,10 @@ def run(
         else []
     )
 
-    def read(end):
+    def read(end, source_dir=directory):
         frame = fresh.join_heads(
-            pl.read_parquet(directory / f"incumbent_{end}.parquet"),
-            pl.read_parquet(directory / f"neural_{end}.parquet"),
+            pl.read_parquet(source_dir / f"incumbent_{end}.parquet"),
+            pl.read_parquet(source_dir / f"neural_{end}.parquet"),
         )
 
         if market_scenarios:
@@ -99,7 +101,7 @@ def run(
         if seasonal:
             design, _ = legacy.add_prior_year_profiles(
                 frame.lazy(),
-                pl.scan_parquet(directory / "market_keys.parquet"),
+                pl.scan_parquet(source_dir / "market_keys.parquet"),
                 pl.scan_parquet(directory / "legacy_season.parquet"),
             )
             return design.collect()
@@ -132,6 +134,27 @@ def run(
             "min_child_samples": 250,
         }
     ).fit(x[numeric], y, categorical_feature=["rule_state", "weekday"])
+    cat_x, cat_y = x, y
+    if february_dir:
+        if market_categories or market_scenarios or component_dir:
+            raise ValueError(
+                "The February fold supports the baseline or seasonal feature set"
+            )
+        earlier = read(cohort.MARCH_START, february_dir)
+        if earlier["date"].max() >= fit["date"].min():
+            raise ValueError(
+                "The February fold overlaps the original stack training dates"
+            )
+        extended = pl.concat([earlier, fit])
+        cat_x = extended.select(features).to_pandas()
+        cat_y = extended["y"].to_numpy()
+    blend_light = light
+    if expand_lightgbm:
+        if not february_dir:
+            raise ValueError("Expanding LightGBM training requires the February fold")
+        blend_light = LGBMClassifier(**light.get_params()).fit(
+            cat_x[numeric], cat_y, categorical_feature=["rule_state", "weekday"]
+        )
     cat = CatBoostClassifier(
         iterations=360,
         depth=6,
@@ -140,11 +163,11 @@ def run(
         thread_count=3,
         verbose=False,
         allow_writing_files=False,
-    ).fit(x, y, cat_features=categories)
+    ).fit(cat_x, cat_y, cat_features=categories)
 
     def scores(frame):
         values = frame.select(features).to_pandas()
-        light_scores = light.predict_proba(
+        light_scores = blend_light.predict_proba(
             values[numeric], num_iteration=fixed["trees"]
         )[:, 1]
         return light_scores, {
@@ -167,6 +190,10 @@ def run(
     score = (1 - candidate["share"]) * control + candidate["share"] * alternative[
         candidate["trees"]
     ]
+    if expand_lightgbm:
+        control = light.predict_proba(
+            april.select(numeric).to_pandas(), num_iteration=fixed["trees"]
+        )[:, 1]
     results = {}
     for name, values, cuts in [
         ("control", control, fixed["gate_thresholds"]),
@@ -223,6 +250,20 @@ def run(
             if component_dir
             else {}
         ),
+        **(
+            {
+                "additional_catboost_training": "February 2–28, 2026",
+                "additional_rows": earlier.height,
+                "additional_onsets": int(earlier["y"].sum()),
+            }
+            if february_dir
+            else {}
+        ),
+        **(
+            {"additional_lightgbm_training": "February 2–28, 2026"}
+            if expand_lightgbm
+            else {}
+        ),
         "fresh_test": None,
     }
 
@@ -262,6 +303,16 @@ if __name__ == "__main__":
         type=Path,
         help="Audit April error coverage by state and commodity",
     )
+    parser.add_argument(
+        "--february-dir",
+        type=Path,
+        help="Add February out-of-sample forecasts to CatBoost training",
+    )
+    parser.add_argument(
+        "--expand-lightgbm",
+        action="store_true",
+        help="Also add February to LightGBM blend training",
+    )
     args = parser.parse_args()
     output = run(
         args.work_dir,
@@ -272,6 +323,8 @@ if __name__ == "__main__":
         args.market_scenarios,
         args.component_dir,
         args.coverage_output,
+        args.february_dir,
+        args.expand_lightgbm,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

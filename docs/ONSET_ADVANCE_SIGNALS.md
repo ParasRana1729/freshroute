@@ -573,3 +573,58 @@ python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals 
   --seasonal --full-march --benchmark data/processed/onset_full_legacy_metrics.json \
   --coverage-output data/processed/onset_coverage_april.json --output data/external/matched_coverage_control.json
 ```
+
+## Earlier out-of-sample training month
+
+The extra fold forecasts February 2–28. Its preprocessing fits commodity
+clipping bounds through January 31, and its component learners use only
+outcomes resolved by that date. The neural learner selects its epoch count
+on the last seven resolved feature dates in January and refits using the
+available January history. The March and April forecasts, labels, and market
+profiles are the same files as the seasonal benchmark. February adds
+310,279 eligible rows and 8,569 onsets to CatBoost stack training. One comparison preserves the March-trained LightGBM, and a second adds
+February to both stack learners. The original March and April head files
+supply every row in the matched baseline.
+
+| February added to | April F1 with model and thresholds selected on April | April F1 with model and thresholds selected on March |
+| --- | ---: | ---: |
+| Neither learner | 48.04% | 47.41% |
+| CatBoost | 48.08% | 47.12% |
+| CatBoost and LightGBM | 48.14% | 47.31% |
+
+The February neural checkpoint used 12 epochs. The best April-selected
+combination used 75% CatBoost with 240 trees. It detected 5,782 of 10,378
+onsets, issuing 13,645 alerts over all 359,896 April rows. In the earlier
+selection protocol both challengers lost F1 on April. The April-selected
+gain therefore has mixed development evidence. The frozen June primary
+and its threshold remain as preregistered.
+
+[April selection, CatBoost](../data/processed/onset_february_full_metrics.json)
+· [March selection, CatBoost](../data/processed/onset_february_march_metrics.json)
+· [April selection, both](../data/processed/onset_february_both_full_metrics.json)
+· [March selection, both](../data/processed/onset_february_both_march_metrics.json).
+For the two-learner extension, append `--expand-lightgbm` to each blend
+command and use the corresponding separate output file.
+
+```bash
+export POLARS_MAX_THREADS=3 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3
+python -m scripts.prepare_onset_february --archive data/external/agmarknet_full.csv \
+  --work-dir data/external/onset_february
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_full_legacy_metrics.json --seasonal --full-march \
+  --february-dir data/external/onset_february --output data/processed/onset_february_full_metrics.json
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_legacy_season_metrics.json --seasonal \
+  --february-dir data/external/onset_february --output data/processed/onset_february_march_metrics.json
+```
+
+A source check on November 29 retrieved historical permit counts from the
+[Madhya Pradesh transport permit chart](https://eanugya.mp.gov.in/charts.htm).
+The chart's `Anugya_e/frontData.asmx/lineChartByClick` endpoint returned ten
+daily counts each for staff-issued and trader-issued permits. POST requests
+with JSON date field `dates` set to `10-03-2026` and `11-03-2026` agreed on
+all nine overlapping entries for both series. The response contains statewide
+counts. It supplies neither destination market, commodity, tonnage, nor a
+historical publication timestamp. These counts were excluded from training
+and evaluation. A metadata-only request to the national archive on November
+29 still returned May 31 as its latest date.
