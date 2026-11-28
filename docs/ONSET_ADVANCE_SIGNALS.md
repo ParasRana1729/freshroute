@@ -211,3 +211,35 @@ control. Average precision rose from 45.16% to 45.29%.
 python -m scripts.benchmark_onset_reporting_regime --work-dir data/external/issued_signals \
   --output data/processed/onset_reporting_regime_metrics.json
 ```
+
+## Prior-year market seasonality
+
+This candidate estimates typical national arrival and price ranks for each
+market and crop from the legacy Agmarknet export. It uses reports dated
+January 1, 2024 through September 30, 2025, covering 10,068,609 market–crop–days.
+The portal records a January 21,
+2026 retrieval date for this history, before either stacking window.
+Monthly and weekday profiles include five or more observed market days.
+The model receives typical ranks, the historical joint gate rate, and the
+distance between the current and typical ranks. Matching normalizes case,
+spacing and the terminal APMC suffix within the same state and commodity.
+Unmatched records keep their original inputs and remain in the comparison.
+[Legacy archive source](https://ckandev.indiadataportal.com/dataset/agriculture-marketing/resource/21ecb9f0-7bf9-42d0-af24-df2e230e4a0a).
+
+Use the legacy CSV with the cache built by the ensemble comparison. The
+measured input was the original CSV header followed by bytes
+1,900,000,000–4,233,268,612, with the first partial line removed. Its
+SHA-256 is `e2b21ae17211684141613a2e4297d119677c9c4c1b8663a74e9e1018b6301e8f`.
+The full export also includes all of the dates used by this benchmark.
+
+```bash
+POLARS_MAX_THREADS=3 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=3 \
+  python -m scripts.benchmark_onset_reporting_regime --work-dir data/external/issued_signals \
+  --legacy-archive data/external/agmarknet_old.csv \
+  --output data/processed/onset_legacy_season_metrics.json
+```
+
+Prior-year profiles matched 257,935 of 359,896 April rows. Settings selected
+on March 22–31 yielded **46.76% April F1** with the profiles and **46.70%**
+for the matched control. Average precision moved from 45.16% to 45.30%.
+[Legacy seasonality metrics](../data/processed/onset_legacy_season_metrics.json).

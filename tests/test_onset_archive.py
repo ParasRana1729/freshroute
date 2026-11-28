@@ -325,3 +325,51 @@ def test_stable_projected_ranks_preserve_ties_when_input_order_changes():
         frame.sample(fraction=1, shuffle=True, seed=42).lazy(), stable_reductions=True
     )
     assert_frame_equal(expected, shuffled, check_exact=True)
+
+
+def test_legacy_season_uses_history_and_keeps_unmatched_forecasts(tmp_path):
+    from scripts import onset_legacy_season as legacy
+
+    raw = tmp_path / "legacy.csv"
+    dates = [date(2024, 4, day).isoformat() for day in range(1, 7)] + ["2026-04-01"]
+    pl.DataFrame(
+        {
+            "report_date": dates,
+            "state_name": ["MY STATE"] * len(dates),
+            "market_center": ["Sample"] * len(dates),
+            "commodity_name": ["Pear ( Green )"] * len(dates),
+            "arrival_quantity": [10] * len(dates),
+            "modal_price": [500] * len(dates),
+            "arrivals_unit": ["Tonnes"] * len(dates),
+            "price_unit": ["Rs/Quintal"] * len(dates),
+        }
+    ).write_csv(raw)
+    history = tmp_path / "legacy.parquet"
+    legacy.prepare_history(
+        raw, history, {"arrival_pct_min": 0.7, "price_pct_max": 0.3}, 1
+    )
+    rows = pl.DataFrame(
+        {
+            "entity": [10, 20],
+            "d": [100, 100],
+            "date": [date(2026, 3, 31)] * 2,
+            "p_arr": [0.5, 0.7],
+            "p_price": [0.1, 0.3],
+        }
+    )
+    names = pl.DataFrame(
+        {
+            "entity": [10, 20],
+            "d": [100, 100],
+            "state_name": ["MY STATE", "MY STATE"],
+            "market_center_name": ["Sample APMC", "Another APMC"],
+            "commodity_name": ["PEAR(GREEN)"] * 2,
+        }
+    )
+    result, _ = legacy.add_prior_year_profiles(
+        rows.lazy(), names.lazy(), pl.scan_parquet(history)
+    )
+    scored = result.collect()
+    assert scored["entity"].to_list() == [10, 20]
+    assert scored["season_rows"].to_list() == [6, None]
+    assert scored["season_legacy_arrival_rank_difference"].to_list() == [-0.5, None]
