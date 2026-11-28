@@ -373,3 +373,30 @@ def test_legacy_season_uses_history_and_keeps_unmatched_forecasts(tmp_path):
     assert scored["entity"].to_list() == [10, 20]
     assert scored["season_rows"].to_list() == [6, None]
     assert scored["season_legacy_arrival_rank_difference"].to_list() == [-0.5, None]
+
+
+def test_fresh_export_requires_original_fields_and_complete_later_dates(
+    tmp_path, monkeypatch
+):
+    pytest.importorskip("lightgbm")
+    from scripts import benchmark_onset_fresh as fresh
+
+    development = tmp_path / "development.csv"
+    extension = tmp_path / "new.csv"
+    combined = tmp_path / "combined.csv"
+    development.write_text("date,arrival_quantity,modal_price\n2026-05-31,10,2500\n")
+    monkeypatch.setattr(fresh, "DEVELOPMENT_SHA256", fresh.sha256(development))
+    start, end = date(2026, 6, 2), date(2026, 6, 3)
+    extension.write_text("date,modal_price\n2026-06-01,2900\n")
+    with pytest.raises(ValueError, match="original national archive schema"):
+        fresh.merge_archive(development, extension, combined, start, end)
+    extension.write_text(
+        "date,arrival_quantity,modal_price\n2026-06-02,40,3000\n2026-06-03,30,4000\n"
+    )
+    with pytest.raises(ValueError, match="cover every date"):
+        fresh.merge_archive(development, extension, combined, start, end)
+    extension.write_text(
+        "date,arrival_quantity,modal_price\n2026-06-01,20,2900\n2026-06-02,40,3000\n2026-06-03,30,4000\n"
+    )
+    fresh.merge_archive(development, extension, combined, start, end)
+    assert pl.read_csv(combined)["arrival_quantity"].to_list() == [10, 20, 40, 30]
