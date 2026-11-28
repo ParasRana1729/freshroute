@@ -28,7 +28,7 @@ def normalized_names():
     ]
 
 
-def prepare_history(archive, output, cutoff, minimum_peers):
+def prepare_history(archive, output, cutoff, minimum_peers, *, include_levels=False):
     """Aggregate prior data only. The legacy source's grain is market and crop."""
     historical = (
         pl.scan_csv(
@@ -61,8 +61,14 @@ def prepare_history(archive, output, cutoff, minimum_peers):
         .group_by(*MARKET, "day")
         .agg(pl.col("arrival").sum(), pl.col("price").median())
     )
+    rank_market_days(
+        historical, cutoff, minimum_peers, include_levels=include_levels
+    ).sink_parquet(output, compression="zstd")
+
+
+def rank_market_days(historical, cutoff, minimum_peers, *, include_levels=False):
     peers = ["commodity_name", "day"]
-    ranked = (
+    return (
         historical.with_columns(peer_count=pl.len().over(peers))
         .filter(pl.col("peer_count") >= minimum_peers)
         .with_columns(
@@ -79,10 +85,24 @@ def prepare_history(archive, output, cutoff, minimum_peers):
             legacy_glut=(pl.col(RANKS[0]) >= cutoff["arrival_pct_min"])
             & (pl.col(RANKS[1]) <= cutoff["price_pct_max"])
         )
-        .select(*MARKET, "day", "month", "weekday", *RANKS, "legacy_glut")
+        .select(
+            *MARKET,
+            "day",
+            "month",
+            "weekday",
+            *RANKS,
+            "legacy_glut",
+            *(
+                [
+                    pl.col("arrival").log1p().cast(pl.Float32).alias("log_arrival"),
+                    pl.col("price").log1p().cast(pl.Float32).alias("log_price"),
+                ]
+                if include_levels
+                else []
+            ),
+        )
         .sort(*MARKET, "day")
     )
-    ranked.sink_parquet(output, compression="zstd")
 
 
 def add_prior_year_profiles(frame, market_keys, history):
