@@ -1,0 +1,62 @@
+{
+  "task": "National Track 1A next-day glut onset",
+  "stacking_train": "March 2\u201331, 2026",
+  "threshold_and_model_selection": "April 2\u201330, 2026",
+  "eligible_rows": 359896,
+  "positives": 10378,
+  "prior_year_season_columns": [
+    "season_rows",
+    "season_legacy_arrival_rank",
+    "season_legacy_price_rank",
+    "season_legacy_glut",
+    "season_legacy_arrival_rank_difference",
+    "season_legacy_price_rank_difference",
+    "weekday_rows",
+    "weekday_legacy_arrival_rank",
+    "weekday_legacy_price_rank",
+    "weekday_legacy_glut",
+    "weekday_legacy_arrival_rank_difference",
+    "weekday_legacy_price_rank_difference"
+  ],
+  "models": {
+    "control": {
+      "case": "control",
+      "num_leaves": 32,
+      "trees": 40,
+      "f1": 0.4773323342075684,
+      "global_f1": 0.47558471881164205,
+      "gate_f1": 0.4773323342075684,
+      "pr_auc": 0.45665127000087213,
+      "mode": "gate",
+      "global_threshold": 0.24501792960655666,
+      "gate_thresholds": {
+        "0": 0.2696159591593206,
+        "1": 0.26272366459210283,
+        "2": 0.24377859337325883
+      }
+    },
+    "prior_year_season": {
+      "case": "prior_year_season",
+      "num_leaves": 8,
+      "trees": 40,
+      "f1": 0.47856723429242515,
+      "global_f1": 0.4776044915782907,
+      "gate_f1": 0.47856723429242515,
+      "pr_auc": 0.4562204270121028,
+      "mode": "gate",
+      "global_threshold": 0.25837173255329754,
+      "gate_thresholds": {
+        "0": 0.2737770894717296,
+        "1": 0.26310721340435844,
+        "2": 0.25508566522688986
+      }
+    }
+  },
+  "fresh_test": null,
+  "legacy_archive": {
+    "input_sha256": "e2b21ae17211684141613a2e4297d119677c9c4c1b8663a74e9e1018b6301e8f",
+    "first_date": "2024-01-01",
+    "last_date": "2025-09-30",
+    "april_rows_with_monthly_baseline": 257935
+  }
+}

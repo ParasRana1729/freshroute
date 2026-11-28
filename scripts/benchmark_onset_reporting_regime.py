@@ -50,7 +50,7 @@ def reporting_context(history, cutoff):
     ).drop(*[f"{col}_lag_{days}" for days in (1, 7) for col in lags])
 
 
-def run(directory, legacy_archive=None):
+def run(directory, legacy_archive=None, full_march=False):
     if legacy_archive is None:
         cutoff = cohort.prep.bf.load_config()["surplus_cs"]
         history = pl.scan_parquet(directory / "peer_history.parquet")
@@ -109,23 +109,38 @@ def run(directory, legacy_archive=None):
 
     march, context_columns = read(cohort.APRIL_START)
     april, _ = read(cohort.MAY_START)
-    fit = march.filter(pl.col("date") < FIT_END)
-    validation = march.filter(pl.col("date") >= FIT_END)
+    if full_march:
+        fit, validation = march, april
+        window = {
+            "stacking_train": "March 2–31, 2026",
+            "threshold_and_model_selection": "April 2–30, 2026",
+            "eligible_rows": april.height,
+            "positives": int(april["y"].sum()),
+        }
+    else:
+        fit = march.filter(pl.col("date") < FIT_END)
+        validation = march.filter(pl.col("date") >= FIT_END)
+        window = {
+            "stacking_train": "March 2–21, 2026",
+            "threshold_and_model_selection": "March 22–31, 2026",
+            "development_replay": "April 2–30, 2026",
+            "calibration_rows": len(validation),
+            "calibration_positives": validation["y"].sum(),
+        }
     report = {}
     for name, dropped in [("control", context_columns), (candidate, [])]:
-        frozen = cohort.select_model(
+        fitted = cohort.select_model(
             name, fit.drop(*dropped), validation.drop(*dropped), 3
         )
-        replay = cohort.test_report(april.drop(*dropped), frozen)
-        replay.pop("by_target_date")
-        report[name] = replay
+        if full_march:
+            report[name] = fitted[0]
+        else:
+            replay = cohort.test_report(april.drop(*dropped), fitted)
+            replay.pop("by_target_date")
+            report[name] = replay
     metrics = {
         "task": "National Track 1A next-day glut onset",
-        "stacking_train": "March 2–21, 2026",
-        "threshold_and_model_selection": "March 22–31, 2026",
-        "development_replay": "April 2–30, 2026",
-        "calibration_rows": len(validation),
-        "calibration_positives": validation["y"].sum(),
+        **window,
         f"{candidate}_columns": context_columns,
         "models": report,
         "fresh_test": None,
@@ -154,9 +169,18 @@ def main():
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--legacy-archive", type=Path)
+    parser.add_argument(
+        "--full-march",
+        action="store_true",
+        help="Train on all of March and select on April",
+    )
     args = parser.parse_args()
     args.output.write_text(
-        json.dumps(run(args.work_dir, args.legacy_archive), indent=2, allow_nan=False)
+        json.dumps(
+            run(args.work_dir, args.legacy_archive, args.full_march),
+            indent=2,
+            allow_nan=False,
+        )
         + "\n"
     )
 
