@@ -47,12 +47,13 @@ def incumbent(base, projected, start, end, directory, resume):
     return cohort.design("cohort+ensemble+catboost", baseline, rich, scored)
 
 
-def rank_forecasts(projected, start, end):
+def rank_forecasts(projected, start, end, *, training_end=None):
+    training_end = start if training_end is None else training_end
     names = cohort.feature_columns(projected)
     normal = projected.filter(pl.col("surplus") == 0)
     train = (
         normal.filter(
-            pl.col("date") < start,
+            pl.col("date") < training_end,
             (pl.col("y") == 1) | (pl.struct("entity", "d").hash(seed=31) % 4 == 0),
         )
         .sort("d", *cohort.prep.INT_KEYS)

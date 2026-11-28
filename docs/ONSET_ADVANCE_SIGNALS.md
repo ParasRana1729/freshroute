@@ -243,3 +243,64 @@ Prior-year profiles matched 257,935 of 359,896 April rows. Settings selected
 on March 22–31 yielded **46.76% April F1** with the profiles and **46.70%**
 for the matched control. Average precision moved from 45.16% to 45.30%.
 [Legacy seasonality metrics](../data/processed/onset_legacy_season_metrics.json).
+
+## Conditional gate forecasts
+
+The candidate estimates the low-price probability conditional on high arrivals,
+and the high-arrival probability conditional on low prices. Earlier observed
+outcomes determine the two training subsets. At prediction time each
+conditional forecast is multiplied by the corresponding forecast marginal,
+and all four scores enter a matched neural ensemble.
+
+The added scores produced **47.72% April validation F1**, versus **47.73%**
+for the neural control. Both scored 359,896 eligible rows with 10,378 onsets.
+Average precision was 45.14% and 45.67%, respectively. March fit both
+ensembles and April selected the tree count and threshold.
+[Conditional gate metrics](../data/processed/onset_conditional_gates_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_conditional_gates --work-dir data/external/issued_signals \
+  --output data/processed/onset_conditional_gates_metrics.json
+```
+
+## Frozen June scoring
+
+The best neural validation stack is frozen for June 2–30, 2026. The freeze
+command reads March and April component predictions only, verifies exact
+agreement with the published selection, and writes a LightGBM model and a
+manifest with the frozen gate thresholds and feature list. Rescoring the
+same April validation population from that saved model reproduced
+47.73323342075684% validation F1. The frozen model digest is
+`6e8fce9d1923a2436b8809409247c36c89fd6377d5be202b4fb14f1aec7aa01a`.
+
+```bash
+export POLARS_MAX_THREADS=2 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=3
+python -m scripts.benchmark_onset_fresh freeze --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_neural_stack_metrics.json \
+  --frozen-dir data/external/frozen_june
+```
+
+Use an independently audited national extension with the original CSV fields
+and all report dates from June 1 through June 30. Verify market coverage,
+quantity units, variety and grade grain, and day-end availability against the
+tested archive. The score command checks the known archive digest, extension
+schema, frozen model digest, and coverage of calendar dates. It refits the
+component models with the same pre-April training cutoff and reports pooled
+and daily test counts and metrics. If a different later period becomes
+available first, fix its dates with the freeze command before reviewing its
+outcomes.
+
+```bash
+python -m scripts.benchmark_onset_fresh score \
+  --frozen-dir data/external/frozen_june \
+  --development-archive data/external/agmarknet_full.csv \
+  --fresh-archive data/external/agmarknet_june.csv \
+  --work-dir data/external/june_replay --output data/external/june_metrics.json
+```
+
+The June score is pending a compatible source. ACROP publishes mandi-level
+totals and advertises licensed research extracts with more detail. The
+published extracts catalogue indicates that the provider confirms coverage
+by date, market, variety, grade and quantity unit before delivery.
+[ACROP research catalogue](https://acrop.app/commodity-data) and
+[public reporting methodology](https://acrop.app/methodology).

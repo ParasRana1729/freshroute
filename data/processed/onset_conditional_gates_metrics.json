@@ -1,0 +1,43 @@
+{
+  "task": "National Track 1A next-day glut onset",
+  "stack_training": "March 2\u201331, 2026",
+  "validation_and_selection": "April 2\u201330, 2026",
+  "eligible_rows": 359896,
+  "positives": 10378,
+  "source_availability": "Archived reports assumed available at day end",
+  "validation_results": {
+    "neural_control": {
+      "case": "neural_control",
+      "num_leaves": 32,
+      "trees": 40,
+      "f1": 0.4773323342075684,
+      "global_f1": 0.47558471881164205,
+      "gate_f1": 0.4773323342075684,
+      "pr_auc": 0.45665127000087213,
+      "mode": "gate",
+      "global_threshold": 0.24501792960655666,
+      "gate_thresholds": {
+        "0": 0.2696159591593206,
+        "1": 0.26272366459210283,
+        "2": 0.24377859337325883
+      }
+    },
+    "conditional_gates": {
+      "case": "conditional_gates",
+      "num_leaves": 8,
+      "trees": 40,
+      "f1": 0.47717279638380933,
+      "global_f1": 0.47551578424061647,
+      "gate_f1": 0.47717279638380933,
+      "pr_auc": 0.4514131476138657,
+      "mode": "gate",
+      "global_threshold": 0.25765622164296964,
+      "gate_thresholds": {
+        "0": 0.24826650795491526,
+        "1": 0.2647645624594438,
+        "2": 0.24693946457420482
+      }
+    }
+  },
+  "fresh_test": null
+}

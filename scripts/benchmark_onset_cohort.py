@@ -53,11 +53,13 @@ PROJECTIONS = [
 ]
 
 
-def prepare_sources(archive: Path, directory: Path, *, write_market_keys=False):
+def prepare_sources(
+    archive: Path, directory: Path, *, write_market_keys=False, end_date=TEST_END
+):
     """Build both feature sets from the same rows and fixed Train-only clipping bounds."""
     directory.mkdir(parents=True, exist_ok=True)
     cleaned = directory / "cleaned.parquet"
-    prep.clean_archive(archive, cleaned, TEST_END)
+    prep.clean_archive(archive, cleaned, end_date)
     config = prep.bf.load_config()
     reports = pl.scan_parquet(cleaned)
     names = ["state_name", "market_center_name", "commodity_name"]
