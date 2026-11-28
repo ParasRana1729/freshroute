@@ -451,3 +451,18 @@ python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals 
   --benchmark data/processed/onset_full_legacy_metrics.json --seasonal --full-march \
   --output data/processed/onset_full_seasonal_blend_metrics.json
 ```
+
+A repeat rebuilt the profiles from the original historical CSV and retrained
+the two learners from the saved March forecasts. The full-March metrics
+matched byte for byte, with SHA-256
+`c15abd61d373f7c89852f32452a82826a8a1e12ceefa35b72d9a45d655566e20`.
+
+Adding the current state's, market's, commodity's, variety's and grade's
+identifiers to the CatBoost learner yielded **47.80%** with April selection
+and **45.97%** in the March-selected April replay. The corresponding seasonal
+blends without those additional categorical inputs achieved 48.04% and 47.41%.
+The comparison uses the same 359,896 April rows in both cases.
+To reproduce, add `--market-categories` to each seasonal blend command above
+and use a separate output file.
+[April-selected market identifiers](../data/processed/onset_full_market_category_metrics.json)
+and [March-selected market identifiers](../data/processed/onset_market_category_metrics.json).
