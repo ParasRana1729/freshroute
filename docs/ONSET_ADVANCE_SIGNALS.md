@@ -374,3 +374,80 @@ A fresh source check again found May 31 as the latest date in the national
 new-source datastore and zero June 1 records. The frozen June comparison
 still awaits daily national quantities and prices at the original variety
 and grade grain.
+
+## Recent forecast errors
+
+This run used the difference between a previously issued CatBoost onset
+probability and its observed outcome. A forecast made on a given day can use
+outcomes from forecasts issued through the previous day, under the archive's
+day-end reporting assumption. The stack receives the historical sample
+count and a shrunk mean of observed minus predicted probability across the
+preceding 14 days for the entity, seven days for the state and commodity,
+and one day for the commodity nationwide. The most recent eligible outcomes
+enter the calculation by calendar date. An invariant test changes unresolved
+outcomes and checks that earlier features stay identical.
+
+March trained the stack. April selected tree settings and alert thresholds.
+Recent errors yielded **47.72%** versus **47.73%** positive-class F1 for
+the control across all 359,896 eligible April rows and 10,378 onsets.
+[Forecast feedback metrics](../data/processed/onset_feedback_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_feedback --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_neural_stack_metrics.json \
+  --output data/processed/onset_feedback_metrics.json
+```
+
+## Prior-year profiles with all March training dates
+
+The previous March-selected replay suggested a small gain from seasonal
+market profiles. With the entire March training window and model and
+threshold selection on April 2–30, the profiles raised positive-class F1
+from **47.73%** to **47.86%**. Average precision was 45.62% with profiles
+and 45.67% without. The profiles matched 257,935 rows. All 359,896 April
+rows and 10,378 onsets enter both scores.
+[Full March seasonal metrics](../data/processed/onset_full_legacy_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_reporting_regime --work-dir data/external/issued_signals \
+  --legacy-archive data/external/agmarknet_old.csv --full-march \
+  --output data/processed/onset_full_legacy_metrics.json
+```
+
+## Seasonal profiles and two tree learners
+
+Both learners receive predictions from the same out-of-sample neural and tree
+models. CatBoost fits symmetric trees while LightGBM uses the published
+control settings for each comparison. The selection window chooses CatBoost's
+tree count, the fraction of each learner in the blend, and the gate thresholds.
+
+| Features and training | Selection window | Control April F1 | Alternative April F1 |
+| --- | --- | ---: | ---: |
+| Existing features, March 2–21 | March 22–31 | 46.70% | 47.07% |
+| Prior-year profiles, March 2–21 | March 22–31 | 46.76% | 47.41% |
+| Prior-year profiles, March 2–31 | April 2–30 | 47.86% | 48.04% |
+
+With profiles, both selection windows picked equal weights and 120 CatBoost
+trees. The full-March candidate identified 5,709 of 10,378 onsets and raised
+13,389 alerts over 359,896 April rows. Its precision was 42.64%, recall was
+55.01%, and average precision was 46.10%. That row is development validation.
+The previously opened May test and planned June test contributed no outcomes
+to this comparison. [March-selected baseline features](../data/processed/onset_tree_blend_metrics.json),
+[March-selected seasonal profiles](../data/processed/onset_seasonal_blend_metrics.json),
+and [April-selected seasonal profiles](../data/processed/onset_full_seasonal_blend_metrics.json).
+
+Build the legacy profiles using the full-March command above before running
+the seasonal comparisons. The earlier sections reproduce the neural and
+incumbent forecasts from the pinned development archive.
+
+```bash
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_reporting_regime_metrics.json \
+  --output data/processed/onset_tree_blend_metrics.json
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_legacy_season_metrics.json --seasonal \
+  --output data/processed/onset_seasonal_blend_metrics.json
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_full_legacy_metrics.json --seasonal --full-march \
+  --output data/processed/onset_full_seasonal_blend_metrics.json
+```
