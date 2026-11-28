@@ -36,34 +36,45 @@ def freeze(directory, benchmark, frozen, first, last):
         raise ValueError(
             "Provide increasing target dates with a post-May feature window"
         )
-    designs = [
-        join_heads(
-            pl.read_parquet(directory / f"incumbent_{end}.parquet"),
-            pl.read_parquet(directory / f"neural_{end}.parquet"),
-        )
-        for _, end in neural.WINDOWS
-    ]
-    selected, fitted, features = cohort.select_model(CANDIDATE, *designs, 3)
-    published = json.loads(benchmark.read_text())["validation_results"][CANDIDATE]
-    if selected != {
-        **published,
-        "gate_thresholds": {int(k): v for k, v in published["gate_thresholds"].items()},
-    }:
-        raise ValueError(
-            "Development cache does not reproduce the published neural benchmark"
-        )
+    control_designs, designs = [], []
+    for _, end in neural.WINDOWS:
+        incumbent = pl.read_parquet(directory / f"incumbent_{end}.parquet")
+        forecasts = pl.read_parquet(directory / f"neural_{end}.parquet")
+        control_designs.append(incumbent)
+        designs.append(join_heads(incumbent, forecasts))
+
+    published = json.loads(benchmark.read_text())["validation_results"]
     frozen.mkdir(parents=True, exist_ok=True)
-    model = frozen / "stack.txt"
-    fitted.booster_.save_model(model, num_iteration=selected["trees"])
+    payloads = {}
+    for name, case_designs, filename in [
+        ("incumbent", control_designs, "incumbent.txt"),
+        (CANDIDATE, designs, "stack.txt"),
+    ]:
+        selected, fitted, features = cohort.select_model(name, *case_designs, 3)
+        baseline = published[name]
+        reference = {
+            **baseline,
+            "gate_thresholds": {
+                int(k): v for k, v in baseline["gate_thresholds"].items()
+            },
+        }
+        if selected != reference:
+            raise ValueError(f"Development cache does not reproduce {name}")
+        model = frozen / filename
+        fitted.booster_.save_model(model, num_iteration=selected["trees"])
+        payloads[name] = {
+            "candidate": name,
+            "model_sha256": sha256(model),
+            "features": features,
+            "settings": selected,
+        }
     manifest = {
-        "candidate": CANDIDATE,
+        **payloads[CANDIDATE],
+        "control": payloads["incumbent"],
         "validation_manifest_sha256": sha256(benchmark),
-        "model_sha256": sha256(model),
         "development_archive_sha256": DEVELOPMENT_SHA256,
         "first_target_date": first.isoformat(),
         "last_target_date": last.isoformat(),
-        "features": features,
-        "settings": selected,
     }
     (frozen / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
@@ -116,6 +127,10 @@ def score(frozen, development, fresh, directory, output):
     model = frozen / "stack.txt"
     if manifest["model_sha256"] != sha256(model):
         raise ValueError("The frozen stack does not match its manifest")
+    control = manifest.get("control")
+    control_model = frozen / "incumbent.txt"
+    if control is not None and control["model_sha256"] != sha256(control_model):
+        raise ValueError("The frozen control does not match its manifest")
     first = date.fromisoformat(manifest["first_target_date"])
     last = date.fromisoformat(manifest["last_target_date"])
     directory.mkdir(parents=True, exist_ok=True)
@@ -151,6 +166,9 @@ def score(frozen, development, fresh, directory, output):
         "f1_target": cohort.F1_TARGET,
         "target_met": scored["f1"] >= cohort.F1_TARGET,
     }
+    if control is not None:
+        report["held_out_control"] = score_fitted(ordinary, control_model, control)
+        report["f1_difference"] = scored["f1"] - report["held_out_control"]["f1"]
     output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 

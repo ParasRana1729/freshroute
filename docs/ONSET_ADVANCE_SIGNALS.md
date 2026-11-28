@@ -265,12 +265,12 @@ python -m scripts.benchmark_onset_conditional_gates --work-dir data/external/iss
 
 ## Frozen June scoring
 
-The best neural validation stack is frozen for June 2–30, 2026. The freeze
-command reads March and April component predictions only, verifies exact
-agreement with the published selection, and writes a LightGBM model and a
-manifest with the frozen gate thresholds and feature list. Rescoring the
-same April validation population from that saved model reproduced
-47.73323342075684% validation F1. The frozen model digest is
+The best neural validation stack and its matched incumbent are frozen for
+June 2–30, 2026. The freeze command reads March and April prediction
+components, verifies both published selections, and writes LightGBM models
+and a manifest with both frozen gate thresholds and feature lists. Rescoring
+the same April population from both serialized models reproduced the
+47.73% neural and 47.34% incumbent validation F1. The neural model digest is
 `6e8fce9d1923a2436b8809409247c36c89fd6377d5be202b4fb14f1aec7aa01a`.
 
 ```bash
@@ -286,7 +286,7 @@ quantity units, variety and grade grain, and day-end availability against the
 tested archive. The score command checks the known archive digest, extension
 schema, frozen model digest, and coverage of calendar dates. It refits the
 component models with the same pre-April training cutoff and reports pooled
-and daily test counts and metrics. If a different later period becomes
+and daily test counts and metrics for both models. If a different later period becomes
 available first, fix its dates with the freeze command before reviewing its
 outcomes.
 
@@ -327,4 +327,23 @@ for the classifier, on the same 359,896 rows and 10,378 onsets.
 python -m scripts.benchmark_onset_rank_stack --work-dir data/external/issued_signals \
   --benchmark data/processed/onset_neural_stack_metrics.json \
   --output data/processed/onset_rank_stack_metrics.json
+```
+
+## Repeated reporting patterns
+
+This experiment groups earlier normal-market rows by the current gates,
+price and arrival rank deciles, and whether the last observed report changed
+either value. The group estimates four probabilities for which values change
+on the next report, together with the probability that each change pattern
+coincides with an onset. Group estimates are shrunk toward pooled rates.
+March fits the stack and April selects settings. Both stacks score the full
+national cohort.
+
+Added reporting-pattern features produced **47.68% April validation F1**,
+compared with **47.73%** for the neural control.
+[Reporting-pattern metrics](../data/processed/onset_reporting_changes_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_conditional_gates --work-dir data/external/issued_signals \
+  --experiment reporting_changes --output data/processed/onset_reporting_changes_metrics.json
 ```
