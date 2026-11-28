@@ -1,10 +1,6 @@
 {
   "candidate": "incumbent_plus_neural",
-  "validation_manifest_sha256": "fc92783b98b0e6e10ae4278f45102c630bf9b4672157538d77bce206fe98d272",
   "model_sha256": "6e8fce9d1923a2436b8809409247c36c89fd6377d5be202b4fb14f1aec7aa01a",
-  "development_archive_sha256": "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3",
-  "first_target_date": "2026-06-02",
-  "last_target_date": "2026-06-30",
   "features": [
     "p_arr",
     "p_price",
@@ -74,5 +70,74 @@
       "1": 0.26272366459210283,
       "2": 0.24377859337325883
     }
-  }
+  },
+  "control": {
+    "candidate": "incumbent",
+    "model_sha256": "53b3ec357e9b6404c0b83322d15bd00289931fc8b88f09f97f4c73bb4c6c752d",
+    "features": [
+      "p_arr",
+      "p_price",
+      "rule_state",
+      "weekday",
+      "n_comm",
+      "reports",
+      "known_onset_recent",
+      "state_comm_onset_rate_recent",
+      "mkt_comm_onset_rate_recent",
+      "entity_onset_rate_recent",
+      "log_arrival_step",
+      "log_price_step",
+      "log_arrival_std_7",
+      "log_price_std_7",
+      "days_since_previous",
+      "weekly_weight",
+      "expected_report_weight",
+      "projected_n_current",
+      "forecast_rank_log_arrival",
+      "forecast_rank_log_price",
+      "weekly_mean_log_arrival",
+      "weekly_mean_log_price",
+      "forecast_log_arrival",
+      "forecast_log_price",
+      "deviation_weekday_log_arrival",
+      "deviation_weekday_log_price",
+      "forecast_rank_arrival_change",
+      "forecast_rank_price_change",
+      "joint",
+      "arrival",
+      "price",
+      "product",
+      "specialist",
+      "expected_log_arrival",
+      "expected_log_arrival_gap",
+      "expected_log_price",
+      "expected_log_price_gap",
+      "base_joint",
+      "base_arrival",
+      "base_price",
+      "base_product",
+      "cat_200",
+      "cat_320"
+    ],
+    "settings": {
+      "case": "incumbent",
+      "num_leaves": 16,
+      "trees": 40,
+      "f1": 0.47336319044572406,
+      "global_f1": 0.4722844994201778,
+      "gate_f1": 0.47336319044572406,
+      "pr_auc": 0.45600199534653796,
+      "mode": "gate",
+      "global_threshold": 0.23154635162503734,
+      "gate_thresholds": {
+        "0": 0.26261669495532747,
+        "1": 0.26539904841253836,
+        "2": 0.25208784162948616
+      }
+    }
+  },
+  "validation_manifest_sha256": "fc92783b98b0e6e10ae4278f45102c630bf9b4672157538d77bce206fe98d272",
+  "development_archive_sha256": "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3",
+  "first_target_date": "2026-06-02",
+  "last_target_date": "2026-06-30"
 }

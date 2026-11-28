@@ -56,44 +56,63 @@ def conditional_forecasts(projected, start, end, incumbent):
 
 
 def revision_forecasts(projected, start, end, _incumbent):
-    """Estimate onset as a mixture over which reported values change."""
-    features = cohort.feature_columns(projected)
-    normal = projected.filter(pl.col("surplus") == 0)
-    train = cohort.read_frame(normal, features, start).to_pandas()
-    arrival_moves = train["y_arr_level"].to_numpy() != train["log_arrival"].to_numpy()
-    price_moves = train["y_price_level"].to_numpy() != train["log_price"].to_numpy()
-    state = arrival_moves.astype(np.int8) + 2 * price_moves
-    rows = cohort.read_frame(normal, features, end, start=start)
-    matrix = rows.select(features).to_pandas()
-    options = {
-        **cohort.stack.default_params(3),
-        "num_leaves": 32,
-        "min_child_samples": 160,
-    }
-    revision_model = LGBMClassifier(**options).fit(
-        train[features], state, categorical_feature=cohort.stack.CATEGORIES
+    """Use earlier reporting transitions as smoothed conditional scores."""
+    keys = [
+        "rule_state",
+        "arrival_bin",
+        "price_bin",
+        "unchanged_arrival",
+        "unchanged_price",
+    ]
+    normal = projected.filter(pl.col("surplus") == 0).with_columns(
+        (10 * pl.col("p_arr")).floor().cast(pl.Int8).alias("arrival_bin"),
+        (10 * pl.col("p_price")).floor().cast(pl.Int8).alias("price_bin"),
+        (pl.col("log_arrival_step").fill_null(float("inf")) == 0).alias(
+            "unchanged_arrival"
+        ),
+        (pl.col("log_price_step").fill_null(float("inf")) == 0).alias(
+            "unchanged_price"
+        ),
     )
-    if list(revision_model.classes_) != [0, 1, 2, 3]:
-        raise ValueError("Every reporting change pattern must occur in training")
-    probabilities = revision_model.predict_proba(matrix)
-    forecasts = {}
-    joint = np.zeros(len(rows), dtype=np.float64)
-    labels = train["y"].to_numpy()
+    earlier = normal.filter(pl.col("date") < start).with_columns(
+        (
+            (pl.col("y_arr_level") != pl.col("log_arrival")).cast(pl.Int8)
+            + 2 * (pl.col("y_price_level") != pl.col("log_price")).cast(pl.Int8)
+        ).alias("revision")
+    )
+    events = {}
     for group, name in enumerate(("neither", "arrival_only", "price_only", "both")):
-        mask = state == group
-        expert = LGBMClassifier(**options).fit(
-            train.loc[mask, features],
-            labels[mask],
-            categorical_feature=cohort.stack.CATEGORIES,
+        changed = pl.col("revision") == group
+        events[f"reported_change_{name}"] = changed
+        events[f"onset_via_{name}"] = changed & (pl.col("y") == 1)
+
+    overall = (
+        earlier.select([expr.mean().alias(name) for name, expr in events.items()])
+        .collect()
+        .row(0, named=True)
+    )
+    profiles = earlier.group_by(keys).agg(
+        [
+            ((expr.sum() + 100 * overall[name]) / (pl.len() + 100))
+            .cast(pl.Float32)
+            .alias(name)
+            for name, expr in events.items()
+        ]
+    )
+    return (
+        normal.filter(pl.col("date") > start, pl.col("date") < end)
+        .select(*cohort.IDENTITY, *keys)
+        .join(profiles, on=keys, how="left", validate="m:1")
+        .select(
+            *cohort.IDENTITY,
+            *[pl.col(name).fill_null(overall[name]) for name in events],
         )
-        prob = expert.predict_proba(matrix)[:, 1]
-        contribution = probabilities[:, group] * prob
-        forecasts[f"reported_change_{name}"] = probabilities[:, group]
-        forecasts[f"onset_via_{name}"] = contribution
-        joint += contribution
-    return rows.select(*cohort.IDENTITY).with_columns(
-        [pl.Series(name, pred.astype(np.float32)) for name, pred in forecasts.items()],
-        pl.Series("mixture_onset", joint.astype(np.float32)),
+        .with_columns(
+            pl.sum_horizontal(
+                [pl.col(name) for name in events if name.startswith("onset_via_")]
+            ).alias("mixture_onset")
+        )
+        .collect()
     )
 
 
@@ -167,7 +186,11 @@ def main():
     )
     args = parser.parse_args()
     args.output.write_text(
-        json.dumps(run(args.work_dir, args.experiment), indent=2, allow_nan=False)
+        json.dumps(
+            run(args.work_dir, args.experiment),
+            indent=2,
+            allow_nan=False,
+        )
         + "\n"
     )
 
