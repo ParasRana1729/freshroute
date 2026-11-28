@@ -1,0 +1,48 @@
+{
+  "task": "National Track 1A next-day glut onset",
+  "stack_training": "March 2\u201321, 2026",
+  "selection": "March 22\u201331, 2026",
+  "development_replay": "April 2\u201330, 2026",
+  "selected_blend": {
+    "trees": 240,
+    "share": 0.75,
+    "cuts": {
+      "0": 0.23389607299872583,
+      "1": 0.241059815462552,
+      "2": 0.270828472989767
+    },
+    "f1": 0.4619654345906396
+  },
+  "selection_control_f1": 0.45983167559296095,
+  "selection_prefers_blend": true,
+  "april_results": {
+    "control": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 16134,
+      "true_positives": 6198,
+      "precision": 0.3841576794347341,
+      "recall": 0.5972248988244363,
+      "f1": 0.4675618587809294,
+      "pr_auc": 0.4530012910835213
+    },
+    "blend": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 18061,
+      "true_positives": 6536,
+      "precision": 0.36188472399091964,
+      "recall": 0.6297937945654268,
+      "f1": 0.45965047997468267,
+      "pr_auc": 0.4404745895348869
+    }
+  },
+  "catboost_categories": [
+    "state",
+    "market",
+    "commodity",
+    "variety_id",
+    "grade_id"
+  ],
+  "fresh_test": null
+}

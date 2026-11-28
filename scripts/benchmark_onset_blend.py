@@ -17,13 +17,39 @@ from scripts.onset_gate_thresholds import alert_thresholds, choose_gate_threshol
 from scripts.train_onset_f1 import f1_metrics
 
 
-def run(directory, benchmark, seasonal=False, full_march=False):
+def run(
+    directory, benchmark, seasonal=False, full_march=False, market_categories=False
+):
+    categories = (
+        ["state", "market", "commodity", "variety_id", "grade_id"]
+        if market_categories
+        else []
+    )
+
     def read(end):
         frame = fresh.join_heads(
             pl.read_parquet(directory / f"incumbent_{end}.parquet"),
             pl.read_parquet(directory / f"neural_{end}.parquet"),
         )
 
+        if categories:
+            # These columns describe the feature-day row. Do not read any outcome columns.
+            metadata = pl.scan_parquet(directory / "pairs.parquet").select(
+                *cohort.IDENTITY, *categories
+            )
+            frame = (
+                frame.lazy()
+                .join(
+                    metadata,
+                    on=cohort.IDENTITY,
+                    how="left",
+                    validate="1:1",
+                    maintain_order="left",
+                )
+                .collect()
+            )
+            if any(frame[key].null_count() for key in categories):
+                raise ValueError("Missing feature-day market category")
         if seasonal:
             design, _ = legacy.add_prior_year_profiles(
                 frame.lazy(),
@@ -41,6 +67,7 @@ def run(directory, benchmark, seasonal=False, full_march=False):
         fit = march.filter(pl.col("date") < FIT_END)
         calibration = march.filter(pl.col("date") >= FIT_END)
     features = [c for c in fit.columns if c not in ("date", "y", *cohort.IDENTITY)]
+    numeric = [name for name in features if name not in categories]
     x = fit.select(features).to_pandas()
     y = fit["y"].to_numpy()
     published = json.loads(benchmark.read_text())["models"][
@@ -54,7 +81,7 @@ def run(directory, benchmark, seasonal=False, full_march=False):
             "n_estimators": 180,
             "min_child_samples": 250,
         }
-    ).fit(x, y, categorical_feature=["rule_state", "weekday"])
+    ).fit(x[numeric], y, categorical_feature=["rule_state", "weekday"])
     cat = CatBoostClassifier(
         iterations=360,
         depth=6,
@@ -63,11 +90,13 @@ def run(directory, benchmark, seasonal=False, full_march=False):
         thread_count=3,
         verbose=False,
         allow_writing_files=False,
-    ).fit(x, y)
+    ).fit(x, y, cat_features=categories)
 
     def scores(frame):
         values = frame.select(features).to_pandas()
-        light_scores = light.predict_proba(values, num_iteration=fixed["trees"])[:, 1]
+        light_scores = light.predict_proba(
+            values[numeric], num_iteration=fixed["trees"]
+        )[:, 1]
         return light_scores, {
             trees: cat.predict_proba(values, ntree_end=trees, thread_count=3)[:, 1]
             for trees in (120, 240, 360)
@@ -113,6 +142,7 @@ def run(directory, benchmark, seasonal=False, full_march=False):
         "selection_control_f1": fixed["f1"],
         "selection_prefers_blend": candidate["f1"] > fixed["f1"],
         "april_results": results,
+        **({"catboost_categories": categories} if categories else {}),
         "fresh_test": None,
     }
 
@@ -132,7 +162,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Train on all March dates and select settings on April",
     )
+    parser.add_argument(
+        "--market-categories",
+        action="store_true",
+        help="Include the day-of-report market and commodity categories in CatBoost",
+    )
     args = parser.parse_args()
-    output = run(args.work_dir, args.benchmark, args.seasonal, args.full_march)
+    output = run(
+        args.work_dir,
+        args.benchmark,
+        args.seasonal,
+        args.full_march,
+        args.market_categories,
+    )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])
