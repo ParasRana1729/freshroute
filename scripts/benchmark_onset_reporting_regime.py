@@ -2,12 +2,14 @@
 
 import argparse
 from datetime import date
+import hashlib
 import json
 from pathlib import Path
 
 import polars as pl
 
 from scripts import benchmark_onset_cohort as cohort
+from scripts import onset_legacy_season as legacy
 
 FIT_END = date(2026, 3, 21)
 KEYS = ["d", "commodity"]
@@ -48,74 +50,114 @@ def reporting_context(history, cutoff):
     ).drop(*[f"{col}_lag_{days}" for days in (1, 7) for col in lags])
 
 
-def run(directory):
-    cutoff = cohort.prep.bf.load_config()["surplus_cs"]
-    history = pl.scan_parquet(directory / "peer_history.parquet")
-    context = reporting_context(history, cutoff)
-    identities = history.select(*cohort.IDENTITY, "commodity")
+def run(directory, legacy_archive=None):
+    if legacy_archive is None:
+        cutoff = cohort.prep.bf.load_config()["surplus_cs"]
+        history = pl.scan_parquet(directory / "peer_history.parquet")
+        context = reporting_context(history, cutoff)
+        identities = history.select(*cohort.IDENTITY, "commodity")
+        added_columns = [
+            name for name in context.collect_schema().names() if name not in KEYS
+        ]
+        candidate = "reporting_context"
+    else:
+        config = cohort.prep.bf.load_config()
+        legacy_output = directory / "legacy_season.parquet"
+        legacy.prepare_history(
+            legacy_archive,
+            legacy_output,
+            config["surplus_cs"],
+            config["cross_section"]["min_n_comm_day"],
+        )
+        history = pl.scan_parquet(legacy_output)
+        keys = pl.scan_parquet(directory / "market_keys.parquet")
+        candidate = "prior_year_season"
 
     def read(end):
         incumbent = pl.scan_parquet(directory / f"incumbent_{end}.parquet")
         neural = pl.scan_parquet(directory / f"neural_{end}.parquet")
-        return (
-            incumbent.join(
-                neural,
-                on=cohort.IDENTITY,
-                how="left",
-                validate="1:1",
-                maintain_order="left",
-            )
-            .join(
-                identities,
-                on=cohort.IDENTITY,
-                how="left",
-                validate="1:1",
-                maintain_order="left",
-            )
-            .join(context, on=KEYS, how="left", validate="m:1", maintain_order="left")
-            .drop("commodity")
-            .collect()
+        rows = incumbent.join(
+            neural,
+            on=cohort.IDENTITY,
+            how="left",
+            validate="1:1",
+            maintain_order="left",
         )
+        if legacy_archive is not None:
+            data, columns = legacy.add_prior_year_profiles(rows, keys, history)
+        else:
+            data = (
+                rows.join(
+                    identities,
+                    on=cohort.IDENTITY,
+                    how="left",
+                    validate="1:1",
+                    maintain_order="left",
+                )
+                .join(
+                    context, on=KEYS, how="left", validate="m:1", maintain_order="left"
+                )
+                .drop("commodity")
+            )
+            columns = added_columns
+        result = data.collect()
+        if result["neural_joint"].null_count() or (
+            legacy_archive is None and result["report_rows"].null_count()
+        ):
+            raise ValueError("Missing historical context or neural forecasts")
+        return result, columns
 
-    march, april = read(cohort.APRIL_START), read(cohort.MAY_START)
-    if sum(
-        frame["report_rows"].null_count() + frame["neural_joint"].null_count()
-        for frame in (march, april)
-    ):
-        raise ValueError("Missing historical context or neural forecasts")
-    context_columns = [
-        name for name in context.collect_schema().names() if name not in KEYS
-    ]
+    march, context_columns = read(cohort.APRIL_START)
+    april, _ = read(cohort.MAY_START)
     fit = march.filter(pl.col("date") < FIT_END)
     validation = march.filter(pl.col("date") >= FIT_END)
     report = {}
-    for name, dropped in [("control", context_columns), ("reporting_context", [])]:
+    for name, dropped in [("control", context_columns), (candidate, [])]:
         frozen = cohort.select_model(
             name, fit.drop(*dropped), validation.drop(*dropped), 3
         )
         replay = cohort.test_report(april.drop(*dropped), frozen)
         replay.pop("by_target_date")
         report[name] = replay
-    return {
+    metrics = {
         "task": "National Track 1A next-day glut onset",
         "stacking_train": "March 2–21, 2026",
         "threshold_and_model_selection": "March 22–31, 2026",
         "development_replay": "April 2–30, 2026",
         "calibration_rows": len(validation),
         "calibration_positives": validation["y"].sum(),
-        "reporting_context_columns": context_columns,
+        f"{candidate}_columns": context_columns,
         "models": report,
         "fresh_test": None,
     }
+    if legacy_archive is not None:
+        with legacy_archive.open("rb") as source:
+            digest = hashlib.file_digest(source, "sha256").hexdigest()
+        first, last = (
+            history.select(
+                pl.col("day").min().alias("first"), pl.col("day").max().alias("last")
+            )
+            .collect()
+            .row(0)
+        )
+        metrics["legacy_archive"] = {
+            "input_sha256": digest,
+            "first_date": first.isoformat(),
+            "last_date": last.isoformat(),
+            "april_rows_with_monthly_baseline": april["season_rows"].count(),
+        }
+    return metrics
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--legacy-archive", type=Path)
     args = parser.parse_args()
     args.output.write_text(
-        json.dumps(run(args.work_dir), indent=2, allow_nan=False) + "\n"
+        json.dumps(run(args.work_dir, args.legacy_archive), indent=2, allow_nan=False)
+        + "\n"
     )
 
 
