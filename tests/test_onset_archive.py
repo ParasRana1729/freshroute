@@ -510,3 +510,56 @@ def test_error_coverage_uses_full_population_even_for_single_state():
     assert states["largest_groups"][1]["perfect_group_national_f1"] == pytest.approx(
         0.5
     )
+
+
+def test_transfer_history_uses_only_past_reports_within_each_market():
+    pytest.importorskip("lightgbm")
+    from scripts import onset_legacy_transfer as transfer
+
+    def make(days):
+        return pl.DataFrame(
+            [
+                ("S", market, "C", date(2026, 3, day), rank, 1 - rank, 3, day)
+                for market, offset in [("A", 0.0), ("B", 0.25)]
+                for day in days
+                for rank in [offset + day / 10]
+            ],
+            schema=[*transfer.MARKET, "day", *transfer.RANKS, "month", "weekday"],
+            orient="row",
+        )
+
+    def levels(frame):
+        return frame.lazy().with_columns(
+            pl.col("legacy_arrival_rank").alias("log_arrival"),
+            pl.col("legacy_price_rank").alias("log_price"),
+        )
+
+    early, names = transfer.predictors(levels(make([1, 2])))
+    longer, _ = transfer.predictors(levels(make([1, 2, 3])))
+    assert (
+        early.select(names)
+        .collect()
+        .equals(longer.filter(pl.col("day") < date(2026, 3, 3)).select(names).collect())
+    )
+    first = early.filter(pl.col("day") == date(2026, 3, 1)).collect()
+    assert first["gap"].null_count() == 2
+    assert first["legacy_arrival_rank_mean_3"].to_list() == pytest.approx([0.1, 0.35])
+
+
+def test_transfer_uses_legacy_quantity_and_price_units():
+    pytest.importorskip("lightgbm")
+    from scripts import onset_legacy_transfer as transfer
+
+    reports = pl.DataFrame(
+        {
+            "date": [date(2026, 3, 1)] * 2,
+            "state_name": ["S"] * 2,
+            "market_center_name": ["A"] * 2,
+            "commodity_name": ["C"] * 2,
+            "arrival": [2.0, 6.0],
+            "modal_price": [15.0, 25.0],
+        }
+    )
+    market = transfer.current_market_days(reports.lazy()).collect()
+    assert market["arrival"].item() == 8.0
+    assert market["price"].item() == 2000.0

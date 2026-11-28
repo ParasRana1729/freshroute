@@ -29,6 +29,7 @@ def run(
     coverage_output=None,
     february_dir=None,
     expand_lightgbm=False,
+    transfer_scores=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -42,6 +43,10 @@ def run(
             pl.read_parquet(source_dir / f"neural_{end}.parquet"),
         )
 
+        if transfer_scores:
+            from scripts.onset_legacy_transfer import attach
+
+            frame = attach(frame, source_dir, transfer_scores)
         if market_scenarios:
             config = cohort.prep.bf.load_config()
             first, last = frame["d"].min(), frame["d"].max()
@@ -118,7 +123,8 @@ def run(
     numeric = [
         name
         for name in features
-        if name not in categories and not name.startswith(("scenario_", "component_"))
+        if name not in categories
+        and not name.startswith(("scenario_", "component_", "transfer_"))
     ]
     x = fit.select(features).to_pandas()
     y = fit["y"].to_numpy()
@@ -264,6 +270,11 @@ def run(
             if expand_lightgbm
             else {}
         ),
+        **(
+            {"legacy_transfer_april_coverage": april["transfer_joint"].count()}
+            if transfer_scores
+            else {}
+        ),
         "fresh_test": None,
     }
 
@@ -313,6 +324,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Also add February to LightGBM blend training",
     )
+    parser.add_argument(
+        "--transfer-scores",
+        type=Path,
+        help="Use forecasts trained on the earlier market/crop archive",
+    )
     args = parser.parse_args()
     output = run(
         args.work_dir,
@@ -325,6 +341,7 @@ if __name__ == "__main__":
         args.coverage_output,
         args.february_dir,
         args.expand_lightgbm,
+        args.transfer_scores,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

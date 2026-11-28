@@ -628,3 +628,56 @@ counts. It supplies neither destination market, commodity, tonnage, nor a
 historical publication timestamp. These counts were excluded from training
 and evaluation. A metadata-only request to the national archive on November
 29 still returned May 31 as its latest date.
+
+## Supervised forecasts from earlier market reports
+
+This experiment trains five LightGBM models on 2024–2025 market–commodity
+reports. Four predict next-day changes in log arrivals, log modal price,
+national arrival rank and national price rank. A fifth predicts whether both
+market-level rank conditions will hold tomorrow. Training uses consecutive
+days from a deterministic one-eighth sample of whole market–commodity
+series after computing ranks from the national archive. Features are the
+current levels and ranks, trailing three-, seven- and 28-report averages,
+one-report changes, seven-report volatility, reporting gap and calendar.
+
+To make predictions for February through April, the source aggregates all
+reports available that day into the historical market–commodity grain and
+applies the fitted models. CatBoost receives their five predictions alongside
+the existing stack inputs. A left join retains every eligible variety and
+grade, including those without active market-level peers. The national
+target, population and threshold search follow the February-extended blend.
+The market-level outcomes are auxiliary training labels. The new-source
+archive is used under the existing assumption of day-end report availability.
+
+The pinned legacy extract contains 10,068,609 eligible market–commodity days
+from January 2024 through September 2025. Sampling left 945,129 consecutive
+training pairs. The fitted models produced predictions for 2,935,409 current
+market–commodity days. Across the current raw records through April 29,
+all 3,136,934 rupee-per-quintal rows reported arrivals in metric tonnes.
+The auxiliary input converts the cleaned rupee-per-kilogram prices back to
+rupees per quintal before projecting the legacy models.
+
+```bash
+export POLARS_MAX_THREADS=3 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3
+python -m scripts.onset_legacy_transfer --legacy-archive data/external/agmarknet_old.csv \
+  --history data/external/issued_signals/legacy_season.parquet \
+  --cleaned data/external/issued_signals/cleaned.parquet --output data/external/transfer.parquet
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_full_legacy_metrics.json --seasonal --full-march \
+  --february-dir data/external/onset_february --expand-lightgbm --transfer-scores data/external/transfer.parquet \
+  --output data/processed/onset_transfer_full_metrics.json
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_legacy_season_metrics.json --seasonal \
+  --february-dir data/external/onset_february --expand-lightgbm --transfer-scores data/external/transfer.parquet \
+  --output data/processed/onset_transfer_march_metrics.json
+```
+
+The historical forecasts covered 359,850 of 359,896 eligible April rows.
+The 46 unmatched rows also received national predictions. With selection on
+April, F1 was 48.0086%, down from 48.1372% in the February-extended blend.
+The model found 5,822 of 10,378 onsets in 13,876 alerts. With model and
+thresholds selected in March, April F1 was 47.2753%, compared with 47.3078%
+without the transfer features. Both comparisons use the published March
+and April neural build settings (`OPENBLAS_NUM_THREADS=2` for those neural
+heads). Neither result promotes a new primary. [April selection](../data/processed/onset_transfer_full_metrics.json)
+and [March selection](../data/processed/onset_transfer_march_metrics.json).
