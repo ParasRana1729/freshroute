@@ -400,3 +400,27 @@ def test_fresh_export_requires_original_fields_and_complete_later_dates(
     )
     fresh.merge_archive(development, extension, combined, start, end)
     assert pl.read_csv(combined)["arrival_quantity"].to_list() == [10, 20, 40, 30]
+
+
+def test_spatial_neighbors_use_other_markets_and_same_day_only():
+    pytest.importorskip("lightgbm")
+    from scripts.benchmark_onset_spatial import MARKET, MEASURES, build_context
+
+    data = pl.DataFrame(
+        {
+            "d": [1, 1, 1, 2, 2],
+            "commodity": [7, 7, 7, 7, 7],
+            "state": [1, 1, 1, 1, 1],
+            "market": [1, 2, 3, 1, 2],
+            "latitude": [25.0] * 5,
+            "longitude": [70.0, 70.4, 72.0, 70.0, 70.1],
+            **{name: [0.15, 0.45, 0.75, 0.95, 0.90] for name in MEASURES},
+        }
+    ).sort(MARKET)
+    context = build_context(data)
+    first = context.filter(pl.col("d") == 1)
+    assert first.equals(build_context(data.filter(pl.col("d") == 1)))
+    assert first["nearby_market_count"].to_list() == [1, 1, 0]
+    assert first["nearby_p_arr"].to_list()[:2] == pytest.approx([0.45, 0.15])
+    assert first["nearby_p_arr"].to_list()[2] is None
+    assert first["nearby_distance_km"][0] == pytest.approx(40.3, rel=0.01)

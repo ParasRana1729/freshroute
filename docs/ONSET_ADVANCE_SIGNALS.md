@@ -347,3 +347,30 @@ compared with **47.73%** for the neural control.
 python -m scripts.benchmark_onset_conditional_gates --work-dir data/external/issued_signals \
   --experiment reporting_changes --output data/processed/onset_reporting_changes_metrics.json
 ```
+
+## Nearby markets
+
+This run summarized at most eight distinct same-commodity markets within
+125 km of each market on the forecast date. Nearby arrivals, prices,
+national ranks and glut rates use distance weights and only that day's
+unpaired reports. The stack also sees the difference between the local
+report and the nearby average. Missing peer data remains missing. Its rows
+stay in the national population.
+
+March trained the stack and April selected tree count and thresholds.
+Nearby-market features were available on 168,264 of 359,896 April rows and
+covered 7,378 of 10,378 onsets. The full-population validation F1 was
+**47.65%** versus **47.73%** for the neural control.
+[Nearby-market metrics](../data/processed/onset_spatial_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_spatial --work-dir data/external/issued_signals \
+  --cleaned-source data/external/issued_signals/cleaned.parquet \
+  --benchmark data/processed/onset_neural_stack_metrics.json \
+  --output data/processed/onset_spatial_metrics.json
+```
+
+A fresh source check again found May 31 as the latest date in the national
+new-source datastore and zero June 1 records. The frozen June comparison
+still awaits daily national quantities and prices at the original variety
+and grade grain.
