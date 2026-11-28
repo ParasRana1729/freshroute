@@ -1,0 +1,104 @@
+{
+  "task": "National Track 1A next-day glut onset",
+  "objective": "LambdaRank grouped by state and target date during training",
+  "stack_training": "March 2\u201331, 2026",
+  "validation_and_threshold_selection": "April 2\u201330, 2026",
+  "eligible_rows": 359896,
+  "positives": 10378,
+  "control": {
+    "case": "incumbent_plus_neural",
+    "num_leaves": 32,
+    "trees": 40,
+    "f1": 0.4773323342075684,
+    "global_f1": 0.47558471881164205,
+    "gate_f1": 0.4773323342075684,
+    "pr_auc": 0.45665127000087213,
+    "mode": "gate",
+    "global_threshold": 0.24501792960655666,
+    "gate_thresholds": {
+      "0": 0.2696159591593206,
+      "1": 0.26272366459210283,
+      "2": 0.24377859337325883
+    }
+  },
+  "candidate": {
+    "lambdarank_truncation_level": 120,
+    "trees": 80,
+    "f1": 0.47285316220552226,
+    "pr_auc": 0.4553300105330665,
+    "gate_thresholds": {
+      "0": 0.5643820274427097,
+      "1": 0.7005317031694953,
+      "2": 0.5356461656403145
+    }
+  },
+  "trials": [
+    {
+      "lambdarank_truncation_level": 40,
+      "trees": 40,
+      "f1": 0.4697314136566473,
+      "pr_auc": 0.44979542364824243,
+      "gate_thresholds": {
+        "0": 0.5573383314154102,
+        "1": 0.3854342945156654,
+        "2": 0.46559065681618245
+      }
+    },
+    {
+      "lambdarank_truncation_level": 40,
+      "trees": 80,
+      "f1": 0.47215007215007215,
+      "pr_auc": 0.4534821631753617,
+      "gate_thresholds": {
+        "0": 0.3331485896381114,
+        "1": 0.4801531223038271,
+        "2": 0.2487572392711719
+      }
+    },
+    {
+      "lambdarank_truncation_level": 40,
+      "trees": 120,
+      "f1": 0.4712762868638268,
+      "pr_auc": 0.453167292689831,
+      "gate_thresholds": {
+        "0": 0.2471729346818958,
+        "1": 0.4301696437633884,
+        "2": 0.2504025236294086
+      }
+    },
+    {
+      "lambdarank_truncation_level": 120,
+      "trees": 40,
+      "f1": 0.4707216898102875,
+      "pr_auc": 0.44991819690091867,
+      "gate_thresholds": {
+        "0": 0.5594020155570287,
+        "1": 0.5022525487662405,
+        "2": 0.5053444846697067
+      }
+    },
+    {
+      "lambdarank_truncation_level": 120,
+      "trees": 80,
+      "f1": 0.47285316220552226,
+      "pr_auc": 0.4553300105330665,
+      "gate_thresholds": {
+        "0": 0.5643820274427097,
+        "1": 0.7005317031694953,
+        "2": 0.5356461656403145
+      }
+    },
+    {
+      "lambdarank_truncation_level": 120,
+      "trees": 120,
+      "f1": 0.4717898832684825,
+      "pr_auc": 0.45423556555843736,
+      "gate_thresholds": {
+        "0": 0.4931442493891465,
+        "1": 0.6685778901771793,
+        "2": 0.384166453568367
+      }
+    }
+  ],
+  "fresh_test": null
+}
