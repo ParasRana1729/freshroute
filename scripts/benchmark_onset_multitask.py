@@ -14,6 +14,7 @@ from sklearn.neural_network import MLPClassifier
 
 from scripts import benchmark_onset_cohort as cohort
 from scripts import onset_archive_stack as stack
+from scripts import onset_calendar_lags as calendar
 from scripts.onset_gate_thresholds import alert_thresholds, choose_gate_thresholds
 from scripts.train_onset_f1 import f1_metrics
 
@@ -85,10 +86,13 @@ def train_epochs(x, y, epochs, shard_dir=None):
         yield epoch, net
 
 
-def run(directory, shard_dir=None):
+def run(directory, shard_dir=None, calendar_lags=False):
     _, source = cohort.open_sources(directory)
     names = cohort.feature_columns(source)
     source = source.filter(pl.col("surplus") == 0)
+
+    lookup = calendar.load(directory, cohort.MAY_START) if calendar_lags else None
+    neural_names = [*names, *calendar.FEATURES] if calendar_lags else names
 
     def read(start, end, fit=False, negative_bucket=0):
         frame = source.filter(pl.col("date") < end)
@@ -100,16 +104,25 @@ def run(directory, shard_dir=None):
         else:
             frame = frame.filter(pl.col("date") > start)
         targets = ["y", "y_arr_rank", "y_price_rank"] if fit else ["y"]
-        return (
+        identity = cohort.IDENTITY if calendar_lags else []
+        result = (
             frame.sort("d", *cohort.prep.INT_KEYS)
-            .select(*names, *targets)
+            .select(*names, *targets, *identity)
             .collect()
             .to_pandas()
         )
 
+        if lookup is not None:
+            extra = lookup.extract(
+                result.pop("entity").to_numpy(), result.pop("d").to_numpy()
+            )
+            for key, values in extra.items():
+                result[key] = values
+        return result
+
     train = read(None, cohort.MARCH_START, True)
     y = rank_targets(train)
-    encode = numeric_encoder(train, names)
+    encode = numeric_encoder(train, neural_names)
     x = encode(train)
     tree = LGBMClassifier(
         **{
@@ -119,7 +132,7 @@ def run(directory, shard_dir=None):
             "max_bin": 127,
         }
     )
-    tree.fit(train, y[:, 0], categorical_feature=stack.CATEGORIES)
+    tree.fit(train[names], y[:, 0], categorical_feature=stack.CATEGORIES)
     del train
     unique_training_rows = len(y)
     if shard_dir is not None:
@@ -133,7 +146,7 @@ def run(directory, shard_dir=None):
     march = read(cohort.MARCH_START, cohort.APRIL_START)
     labels = march.pop("y").to_numpy()
     m = encode(march)
-    base = tree.predict_proba(march)[:, 1]
+    base = tree.predict_proba(march[names])[:, 1]
     gates = march["rule_state"].to_numpy()
     del march
     cuts, baseline = choose_gate_thresholds(labels, base, gates)
@@ -159,13 +172,13 @@ def run(directory, shard_dir=None):
     april = read(cohort.APRIL_START, cohort.MAY_START)
     labels = april.pop("y").to_numpy()
     gates = april["rule_state"].to_numpy()
-    base = tree.predict_proba(april)[:, 1]
+    base = tree.predict_proba(april[names])[:, 1]
     score = base
     if selected_net is not None:
         score = (1 - best["weight"]) * base + best[
             "weight"
         ] * selected_net.predict_proba(encode(april))[:, 0]
-    return dict(
+    report = dict(
         task="Track 1A next-day glut onset",
         selection="March 2–31, 2026",
         development_replay="April 2–30, 2026",
@@ -183,17 +196,22 @@ def run(directory, shard_dir=None):
         ),
     )
 
+    if calendar_lags:
+        report["calendar_lags_days"] = list(calendar.LAGS)
+    return report
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--rotating-negatives", action="store_true")
+    parser.add_argument("--calendar-lags", action="store_true")
     args = parser.parse_args()
     if args.rotating_negatives:
         with TemporaryDirectory(dir=args.work_dir) as scratch:
-            report = run(args.work_dir, Path(scratch))
+            report = run(args.work_dir, Path(scratch), args.calendar_lags)
     else:
-        report = run(args.work_dir)
+        report = run(args.work_dir, calendar_lags=args.calendar_lags)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print("April", report["april_selected"], flush=True)
