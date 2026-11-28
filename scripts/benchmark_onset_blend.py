@@ -12,13 +12,21 @@ from sklearn.metrics import average_precision_score
 from scripts import benchmark_onset_cohort as cohort
 from scripts import benchmark_onset_fresh as fresh
 from scripts import onset_legacy_season as legacy
+from scripts import onset_market_scenarios as scenarios
 from scripts.benchmark_onset_reporting_regime import FIT_END
 from scripts.onset_gate_thresholds import alert_thresholds, choose_gate_thresholds
 from scripts.train_onset_f1 import f1_metrics
 
 
 def run(
-    directory, benchmark, seasonal=False, full_march=False, market_categories=False
+    directory,
+    benchmark,
+    seasonal=False,
+    full_march=False,
+    market_categories=False,
+    market_scenarios=False,
+    component_dir=None,
+    coverage_output=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -32,6 +40,44 @@ def run(
             pl.read_parquet(directory / f"neural_{end}.parquet"),
         )
 
+        if market_scenarios:
+            config = cohort.prep.bf.load_config()
+            first, last = frame["d"].min(), frame["d"].max()
+            reports = (
+                pl.scan_parquet(directory / "peer_history.parquet")
+                .filter(pl.col("d").is_between(first - 56, last))
+                .select(*cohort.IDENTITY, "commodity", *scenarios.LEVELS)
+                .collect()
+            )
+            trials = scenarios.replay(
+                reports,
+                first,
+                last,
+                config["surplus_cs"],
+                config["cross_section"]["min_n_comm_day"],
+            )
+            frame = frame.join(
+                trials,
+                on=cohort.IDENTITY,
+                how="left",
+                validate="1:1",
+                maintain_order="left",
+            )
+            if frame["scenario_peer_count"].null_count():
+                raise ValueError(
+                    "Historical scenarios missing for eligible forecast row"
+                )
+        if component_dir:
+            heads = pl.read_parquet(component_dir / f"components_{end}.parquet")
+            frame = frame.join(
+                heads,
+                on=cohort.IDENTITY,
+                how="left",
+                validate="1:1",
+                maintain_order="left",
+            )
+            if frame["component_local"].null_count():
+                raise ValueError("Missing mechanism forecasts for eligible rows")
         if categories:
             # These columns describe the feature-day row. Do not read any outcome columns.
             metadata = pl.scan_parquet(directory / "pairs.parquet").select(
@@ -67,7 +113,11 @@ def run(
         fit = march.filter(pl.col("date") < FIT_END)
         calibration = march.filter(pl.col("date") >= FIT_END)
     features = [c for c in fit.columns if c not in ("date", "y", *cohort.IDENTITY)]
-    numeric = [name for name in features if name not in categories]
+    numeric = [
+        name
+        for name in features
+        if name not in categories and not name.startswith(("scenario_", "component_"))
+    ]
     x = fit.select(features).to_pandas()
     y = fit["y"].to_numpy()
     published = json.loads(benchmark.read_text())["models"][
@@ -133,6 +183,18 @@ def run(
         raise ValueError(
             "The April comparison failed to reproduce its published matched control"
         )
+    if coverage_output:
+        from scripts.onset_error_coverage import screen
+
+        thresholds = alert_thresholds(april["rule_state"].to_numpy(), candidate["cuts"])
+        coverage = screen(
+            april,
+            score >= thresholds,
+            pl.scan_parquet(directory / "market_keys.parquet"),
+        )
+        coverage_output.write_text(
+            json.dumps(coverage, indent=2, allow_nan=False) + "\n"
+        )
     return {
         "task": "National Track 1A next-day glut onset",
         "stack_training": "March 2–31, 2026" if full_march else "March 2–21, 2026",
@@ -143,6 +205,24 @@ def run(
         "selection_prefers_blend": candidate["f1"] > fixed["f1"],
         "april_results": results,
         **({"catboost_categories": categories} if categories else {}),
+        **(
+            {
+                "historical_weeks": 8,
+                "replay_rows_with_peer_history": int(
+                    (april["scenario_peer_count"] > 0).sum()
+                ),
+                "replay_rows_with_local_changes": int(
+                    (april["scenario_moved_count"] > 0).sum()
+                ),
+            }
+            if market_scenarios
+            else {}
+        ),
+        **(
+            {"component_heads": ["local", "peers", "interaction"]}
+            if component_dir
+            else {}
+        ),
         "fresh_test": None,
     }
 
@@ -167,6 +247,21 @@ if __name__ == "__main__":
         action="store_true",
         help="Include the day-of-report market and commodity categories in CatBoost",
     )
+    parser.add_argument(
+        "--market-scenarios",
+        action="store_true",
+        help="Replay the previous eight matching weekdays in CatBoost",
+    )
+    parser.add_argument(
+        "--component-dir",
+        type=Path,
+        help="Use prior-fitted local and peer mechanism forecasts",
+    )
+    parser.add_argument(
+        "--coverage-output",
+        type=Path,
+        help="Audit April error coverage by state and commodity",
+    )
     args = parser.parse_args()
     output = run(
         args.work_dir,
@@ -174,6 +269,9 @@ if __name__ == "__main__":
         args.seasonal,
         args.full_march,
         args.market_categories,
+        args.market_scenarios,
+        args.component_dir,
+        args.coverage_output,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

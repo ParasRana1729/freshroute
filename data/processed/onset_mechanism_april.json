@@ -1,0 +1,59 @@
+{
+  "use": "Retrospective April development diagnostic using observed next-day values",
+  "eligible_rows": 359896,
+  "onsets": 10378,
+  "conditions": {
+    "local": "Next day's focal report replaces today's, holding peers fixed",
+    "peers": "Today's focal report replaces next day's, holding tomorrow's peers fixed"
+  },
+  "counts": [
+    {
+      "actual_onset": false,
+      "local": false,
+      "peers": false,
+      "rows": 346609
+    },
+    {
+      "actual_onset": false,
+      "local": false,
+      "peers": true,
+      "rows": 1611
+    },
+    {
+      "actual_onset": false,
+      "local": true,
+      "peers": false,
+      "rows": 1289
+    },
+    {
+      "actual_onset": false,
+      "local": true,
+      "peers": true,
+      "rows": 9
+    },
+    {
+      "actual_onset": true,
+      "local": false,
+      "peers": false,
+      "rows": 1483
+    },
+    {
+      "actual_onset": true,
+      "local": false,
+      "peers": true,
+      "rows": 1823
+    },
+    {
+      "actual_onset": true,
+      "local": true,
+      "peers": false,
+      "rows": 6199
+    },
+    {
+      "actual_onset": true,
+      "local": true,
+      "peers": true,
+      "rows": 873
+    }
+  ]
+}

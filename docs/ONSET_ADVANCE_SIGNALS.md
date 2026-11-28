@@ -466,3 +466,110 @@ To reproduce, add `--market-categories` to each seasonal blend command above
 and use a separate output file.
 [April-selected market identifiers](../data/processed/onset_full_market_category_metrics.json)
 and [March-selected market identifiers](../data/processed/onset_market_category_metrics.json).
+
+## Local changes versus national peer changes
+
+An onset can occur when an individual market changes its own report or when
+other markets change the national ranks. A retrospective decomposition uses
+the original clipped arrival and modal-price values. It removes the focal
+entity before inserting its proposed report, including ties in the new ranks.
+Substituting both actual next-day values and peers recovered the existing
+labels on all 359,896 April examples. All 10,378 observed onsets are counted
+in the following mutually exclusive groups.
+
+| Substitution sufficient to trigger the onset | Observed April onsets |
+| --- | ---: |
+| Only the focal market's next-day report | 6,199 |
+| Only the next day's national peers | 1,823 |
+| Either substitution individually | 873 |
+| Both substitutions needed together | 1,483 |
+
+These counts use known outcomes to explain April. They do not measure a
+forecast. A change in the local report alone also triggered 1,298 alerts among
+the 349,518 rows without onset. Substituting just the peers triggered 1,620
+such alerts. [All eight counts](../data/processed/onset_mechanism_april.json).
+
+For a forecast available by the end of the reporting day, the first model
+replayed eight earlier matching weekdays. It inserted today's focal report
+into each historical distribution, then tried the focal market's previously
+observed one-day changes. Simulations use log arrival and price and average
+the percentage of historical days on which each condition held. At least one
+peer distribution was available for 359,785 April rows and a matching local
+transition for 336,376. All 359,896 rows remained eligible. April-selected
+F1 was **47.95%** versus **48.04%** for the seasonal blend. With settings
+selected entirely in March, April F1 was **47.28%** versus **47.41%**.
+[April-selected replay](../data/processed/onset_market_scenarios_metrics.json)
+and [March-selected replay](../data/processed/onset_market_scenarios_march_metrics.json).
+
+The e-NAM public trading dashboard lists arrivals and traded quantity. During
+this run its linked advance-supply and advance-demand pages served a page-not-found
+template, and a historical trade request for March 2 returned HTTP 500.
+Those checks yielded no timestamped historical records for modeling.
+[Trading dashboard](https://enam.gov.in/dashboard/trade-data).
+
+```bash
+python -m scripts.diagnose_onset_mechanism --work-dir data/external/issued_signals \
+  --cleaned-source data/external/issued_signals/cleaned.parquet \
+  --output data/processed/onset_mechanism_april.json
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --seasonal --market-scenarios --full-march --benchmark data/processed/onset_full_legacy_metrics.json \
+  --output data/processed/onset_market_scenarios_metrics.json
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --seasonal --market-scenarios --benchmark data/processed/onset_legacy_season_metrics.json \
+  --output data/processed/onset_market_scenarios_march_metrics.json
+```
+
+A second experiment trained three auxiliary classifiers on resolved reports
+to predict the local substitution, peer substitution, and an actual onset
+requiring both changes. Each monthly forecast used only component training
+labels resolved before its prediction window. The CatBoost stack received
+predicted component probabilities. The labels of forecast rows stayed out
+of its inputs. This yielded **47.99%** with April selection and **47.30%**
+with March selection, compared with **48.04%** and **47.41%** respectively.
+[April-selected component model](../data/processed/onset_component_metrics.json)
+and [March-selected component model](../data/processed/onset_component_march_metrics.json).
+
+```bash
+python -m scripts.train_onset_components --work-dir data/external/issued_signals \
+  --cleaned-source data/external/issued_signals/cleaned.parquet \
+  --output-dir data/external/onset_components
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --seasonal --component-dir data/external/onset_components --full-march \
+  --benchmark data/processed/onset_full_legacy_metrics.json --output data/processed/onset_component_metrics.json
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --seasonal --component-dir data/external/onset_components \
+  --benchmark data/processed/onset_legacy_season_metrics.json --output data/processed/onset_component_march_metrics.json
+```
+
+## How much would an advance feed have to cover?
+
+An April coverage audit keeps all decisions from the 48.04% model, then
+calculates what would happen if a hypothetical source corrected every missed
+onset and false alarm in a particular state or commodity. Every example
+outside that group keeps its original decision. This is a source-coverage
+diagnostic on development data. It cannot estimate the performance of an
+actual feed or verify a model.
+
+Even correcting every Uttar Pradesh error (894 missed onsets, 1,279 false
+alerts) would give **56.48%** national F1. The corresponding figures for
+Madhya Pradesh and Tamil Nadu are **55.58%** and **55.16%**. Under this
+assumption, the smallest number of entire states that could bridge 48.04%
+to 80% is **six**. By commodity the minimum is **32**. Wheat alone would
+give 52.69%. With other decisions fixed, correcting a missed onset contributes
+three units and correcting a false alert contributes two toward a deficit
+of 18,989 units. [Coverage counts and assumptions](../data/processed/onset_coverage_april.json).
+
+Uttar Pradesh's pre-arrival slip records the date of issue, mandi, crop and
+estimated weight in quintals. The inter-state status lookup requests the
+sender's phone number. The public pages examined did not supply a timestamped
+aggregate historical export. A future feed would also need a target arrival
+date or a validated rule linking dispatch to arrival, and a way to distinguish
+revised or cancelled slips. No slip or personal record was requested.
+[Farmer pre-arrival slip](https://emandi.up.gov.in/AdminPublic/PreArrivalslip)
+and [inter-state status form](https://emandi.up.gov.in/AdminPublic/PrearrivalSlipStatus).
+
+```bash
+python -m scripts.benchmark_onset_blend --work-dir data/external/issued_signals \
+  --seasonal --full-march --benchmark data/processed/onset_full_legacy_metrics.json \
+  --coverage-output data/processed/onset_coverage_april.json --output data/external/matched_coverage_control.json
+```

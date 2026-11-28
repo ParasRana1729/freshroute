@@ -1,0 +1,301 @@
+{
+  "scope": "April 2\u201330 full national development population",
+  "assumption": "Hypothetically correct every error inside covered groups and hold all other decisions fixed",
+  "eligible_rows": 359896,
+  "positives": 10378,
+  "true_positives": 5709,
+  "alerts": 13389,
+  "base_f1": 0.48041401943871753,
+  "state_name": {
+    "largest_groups": [
+      {
+        "state_name": "UTTAR PRADESH",
+        "rows": 28117,
+        "missed": 894,
+        "false_alerts": 1279,
+        "weight": 5240,
+        "perfect_group_national_f1": 0.5647934308442392
+      },
+      {
+        "state_name": "MADHYA PRADESH",
+        "rows": 23176,
+        "missed": 845,
+        "false_alerts": 1030,
+        "weight": 4595,
+        "perfect_group_national_f1": 0.5558476804342295
+      },
+      {
+        "state_name": "TAMIL NADU",
+        "rows": 180407,
+        "missed": 830,
+        "false_alerts": 888,
+        "weight": 4266,
+        "perfect_group_national_f1": 0.5516048757855667
+      },
+      {
+        "state_name": "MAHARASHTRA",
+        "rows": 13734,
+        "missed": 247,
+        "false_alerts": 930,
+        "weight": 2601,
+        "perfect_group_national_f1": 0.5160284179518281
+      },
+      {
+        "state_name": "HARYANA",
+        "rows": 11485,
+        "missed": 268,
+        "false_alerts": 468,
+        "weight": 1740,
+        "perfect_group_national_f1": 0.5072346925786057
+      },
+      {
+        "state_name": "GUJARAT",
+        "rows": 12188,
+        "missed": 187,
+        "false_alerts": 546,
+        "weight": 1653,
+        "perfect_group_national_f1": 0.5037593984962406
+      },
+      {
+        "state_name": "KARNATAKA",
+        "rows": 7961,
+        "missed": 213,
+        "false_alerts": 448,
+        "weight": 1535,
+        "perfect_group_national_f1": 0.5033146353901071
+      },
+      {
+        "state_name": "RAJASTHAN",
+        "rows": 8456,
+        "missed": 202,
+        "false_alerts": 396,
+        "weight": 1398,
+        "perfect_group_national_f1": 0.5015059602087134
+      },
+      {
+        "state_name": "KERALA",
+        "rows": 25347,
+        "missed": 225,
+        "false_alerts": 291,
+        "weight": 1257,
+        "perfect_group_national_f1": 0.5007383654698114
+      },
+      {
+        "state_name": "PUNJAB",
+        "rows": 11937,
+        "missed": 184,
+        "false_alerts": 352,
+        "weight": 1256,
+        "perfect_group_national_f1": 0.4994279418619433
+      },
+      {
+        "state_name": "TELANGANA",
+        "rows": 3108,
+        "missed": 85,
+        "false_alerts": 263,
+        "weight": 781,
+        "perfect_group_national_f1": 0.49124591970833864
+      },
+      {
+        "state_name": "CHHATTISGARH",
+        "rows": 2623,
+        "missed": 91,
+        "false_alerts": 214,
+        "weight": 701,
+        "perfect_group_national_f1": 0.4906107257655219
+      },
+      {
+        "state_name": "UTTARAKHAND",
+        "rows": 2286,
+        "missed": 73,
+        "false_alerts": 200,
+        "weight": 619,
+        "perfect_group_national_f1": 0.48917089678511
+      },
+      {
+        "state_name": "WEST BENGAL",
+        "rows": 8931,
+        "missed": 83,
+        "false_alerts": 82,
+        "weight": 413,
+        "perfect_group_national_f1": 0.4873779872096937
+      },
+      {
+        "state_name": "DELHI",
+        "rows": 1139,
+        "missed": 64,
+        "false_alerts": 63,
+        "weight": 318,
+        "perfect_group_national_f1": 0.4857791989229216
+      }
+    ],
+    "minimum_perfect_groups_for_80": 6,
+    "groups_at_minimum": [
+      "UTTAR PRADESH",
+      "MADHYA PRADESH",
+      "TAMIL NADU",
+      "MAHARASHTRA",
+      "HARYANA",
+      "GUJARAT"
+    ]
+  },
+  "commodity_name": {
+    "largest_groups": [
+      {
+        "commodity_name": "WHEAT",
+        "rows": 22584,
+        "missed": 594,
+        "false_alerts": 434,
+        "weight": 2650,
+        "perfect_group_national_f1": 0.526852509717056
+      },
+      {
+        "commodity_name": "TOMATO",
+        "rows": 11576,
+        "missed": 164,
+        "false_alerts": 289,
+        "weight": 1070,
+        "perfect_group_national_f1": 0.4968276795533373
+      },
+      {
+        "commodity_name": "ONION",
+        "rows": 11469,
+        "missed": 99,
+        "false_alerts": 294,
+        "weight": 885,
+        "perfect_group_national_f1": 0.4927880536229425
+      },
+      {
+        "commodity_name": "CUCUMBAR(KHEERA)",
+        "rows": 7179,
+        "missed": 57,
+        "false_alerts": 292,
+        "weight": 755,
+        "perfect_group_national_f1": 0.49005609382967874
+      },
+      {
+        "commodity_name": "WOOD",
+        "rows": 3792,
+        "missed": 143,
+        "false_alerts": 159,
+        "weight": 747,
+        "perfect_group_national_f1": 0.49277925139994105
+      },
+      {
+        "commodity_name": "BHINDI(LADIES FINGER)",
+        "rows": 8968,
+        "missed": 96,
+        "false_alerts": 213,
+        "weight": 714,
+        "perfect_group_national_f1": 0.4909090909090909
+      },
+      {
+        "commodity_name": "BOTTLE GOURD",
+        "rows": 7853,
+        "missed": 97,
+        "false_alerts": 192,
+        "weight": 675,
+        "perfect_group_national_f1": 0.490537343697195
+      },
+      {
+        "commodity_name": "BRINJAL",
+        "rows": 10408,
+        "missed": 79,
+        "false_alerts": 217,
+        "weight": 671,
+        "perfect_group_national_f1": 0.4899064708620763
+      },
+      {
+        "commodity_name": "GREEN CHILLI",
+        "rows": 10311,
+        "missed": 98,
+        "false_alerts": 188,
+        "weight": 670,
+        "perfect_group_national_f1": 0.49051822443721754
+      },
+      {
+        "commodity_name": "CAULIFLOWER",
+        "rows": 7310,
+        "missed": 76,
+        "false_alerts": 215,
+        "weight": 658,
+        "perfect_group_national_f1": 0.48967326900287794
+      },
+      {
+        "commodity_name": "POTATO",
+        "rows": 11764,
+        "missed": 76,
+        "false_alerts": 202,
+        "weight": 632,
+        "perfect_group_national_f1": 0.48940400152277824
+      },
+      {
+        "commodity_name": "MAIZE",
+        "rows": 3747,
+        "missed": 99,
+        "false_alerts": 166,
+        "weight": 629,
+        "perfect_group_national_f1": 0.490126582278481
+      },
+      {
+        "commodity_name": "BENGAL GRAM(GRAM)(WHOLE)",
+        "rows": 5105,
+        "missed": 146,
+        "false_alerts": 79,
+        "weight": 596,
+        "perfect_group_national_f1": 0.4913149282537551
+      },
+      {
+        "commodity_name": "BITTER GOURD",
+        "rows": 7649,
+        "missed": 72,
+        "false_alerts": 174,
+        "weight": 564,
+        "perfect_group_national_f1": 0.4885696175787027
+      },
+      {
+        "commodity_name": "PADDY(COMMON)",
+        "rows": 4583,
+        "missed": 103,
+        "false_alerts": 127,
+        "weight": 563,
+        "perfect_group_national_f1": 0.4895758749947353
+      }
+    ],
+    "minimum_perfect_groups_for_80": 32,
+    "groups_at_minimum": [
+      "WHEAT",
+      "TOMATO",
+      "ONION",
+      "CUCUMBAR(KHEERA)",
+      "WOOD",
+      "BHINDI(LADIES FINGER)",
+      "BOTTLE GOURD",
+      "BRINJAL",
+      "GREEN CHILLI",
+      "CAULIFLOWER",
+      "POTATO",
+      "MAIZE",
+      "BENGAL GRAM(GRAM)(WHOLE)",
+      "BITTER GOURD",
+      "PADDY(COMMON)",
+      "PUMPKIN",
+      "RICE",
+      "CABBAGE",
+      "MUSTARD",
+      "GARLIC",
+      "BANANA",
+      "MANGO(RAW-RIPE)",
+      "CAPSICUM",
+      "FIREWOOD",
+      "DRUMSTICK",
+      "RADDISH",
+      "SNAKEGUARD",
+      "CARROT",
+      "GREEN AVARE(W)",
+      "SOYABEAN",
+      "WATER MELON",
+      "RIDGEGUARD(TORI)"
+    ]
+  }
+}

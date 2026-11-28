@@ -453,3 +453,60 @@ def test_forecast_feedback_only_uses_previously_resolved_outcomes():
         .filter(pl.col("d") <= 2)
         .equals(result.filter(pl.col("d") <= 2))
     )
+
+
+def test_peer_replacement_ranks_preserve_ties_and_insert_absent_entities():
+    import numpy as np
+    from scripts.onset_market_scenarios import Day
+
+    values = np.array([[1.0, 4.0], [2.0, 2.0], [2.0, 2.0]])
+    peers = Day(np.array([1, 2, 3]), values, np.sort(values, axis=0))
+    ranks = peers.replacement_ranks(
+        np.array([1, 2, 4]), np.array([[2.0, 2.0], [1.0, 4.0], [3.0, 1.0]])
+    )
+    np.testing.assert_allclose(ranks, [[2 / 3, 2 / 3], [1.5 / 3, 2.5 / 3], [1, 1 / 4]])
+
+
+def test_market_scenarios_only_use_earlier_matching_weekdays():
+    from scripts.onset_market_scenarios import replay
+
+    reports = pl.DataFrame(
+        [
+            (day, 1, entity, float(arr), float(price))
+            for day, levels in [
+                (7, [(1, 6), (3, 4)]),
+                (8, [(2, 5), (4, 3)]),
+                (14, [(3, 2), (2, 5)]),
+                (15, [(50, 1), (1, 50)]),
+            ]
+            for entity, (arr, price) in enumerate(levels, 1)
+        ],
+        schema=["d", "commodity", "entity", "log_arrival", "log_price"],
+        orient="row",
+    )
+    cut = {"arrival_pct_min": 0.75, "price_pct_max": 0.5}
+    target = replay(reports, 14, 15, cut, 2).filter(pl.col("d") == 14)
+    assert target.equals(replay(reports.filter(pl.col("d") <= 14), 14, 14, cut, 2))
+    assert target["scenario_peer_count"].to_list() == [1, 1]
+    assert target["scenario_moved_count"].to_list() == [1, 1]
+
+
+def test_error_coverage_uses_full_population_even_for_single_state():
+    import numpy as np
+    from scripts.onset_error_coverage import screen
+
+    april = pl.DataFrame({"entity": [1, 2, 3, 4], "d": [10] * 4, "y": [1, 0, 1, 1]})
+    keys = april.select("entity", "d").with_columns(
+        pl.Series("state_name", ["A", "A", "B", "B"]),
+        pl.lit("crop").alias("commodity_name"),
+    )
+    result = screen(april, np.array([True, True, False, False]), keys.lazy())
+    assert result["base_f1"] == pytest.approx(0.4)
+    states = result["state_name"]
+    assert states["groups_at_minimum"] == ["B"]
+    assert states["largest_groups"][0]["perfect_group_national_f1"] == pytest.approx(
+        6 / 7
+    )
+    assert states["largest_groups"][1]["perfect_group_national_f1"] == pytest.approx(
+        0.5
+    )
