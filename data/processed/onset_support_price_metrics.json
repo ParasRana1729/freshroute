@@ -17,50 +17,50 @@
       "march": {
         "trees": 80,
         "thresholds": {
-          "0": 0.5474450858070581,
-          "1": 0.5049135564016147,
-          "2": 0.5032565863621785
+          "0": 0.5355183474993743,
+          "1": 0.5413969878309428,
+          "2": 0.4982602331764454
         },
-        "f1": 0.4572687943841319
+        "f1": 0.4584906460781402
       },
       "april": {
         "rows": 359896,
         "positives": 10378,
-        "predicted_positives": 17129,
-        "true_positives": 6301,
-        "precision": 0.36785568334403645,
-        "recall": 0.6071497398342648,
-        "f1": 0.45813792852728397
+        "predicted_positives": 16040,
+        "true_positives": 6074,
+        "precision": 0.3786783042394015,
+        "recall": 0.5852765465407593,
+        "f1": 0.45983798924975394
       }
     },
     "support_prices": {
       "march": {
         "trees": 80,
         "thresholds": {
-          "0": 0.5269765810319442,
-          "1": 0.4876470556353252,
-          "2": 0.5180744798307917
+          "0": 0.5798079362856513,
+          "1": 0.522222011531634,
+          "2": 0.5609853581237211
         },
-        "f1": 0.4576681180454765
+        "f1": 0.45685589519650655
       },
       "april": {
         "rows": 359896,
         "positives": 10378,
-        "predicted_positives": 17169,
-        "true_positives": 6305,
-        "precision": 0.3672316384180791,
-        "recall": 0.607535170553093,
-        "f1": 0.4577630957999056
+        "predicted_positives": 14981,
+        "true_positives": 5849,
+        "precision": 0.39042787530872436,
+        "recall": 0.563596068606668,
+        "f1": 0.4612957924208368
       }
     }
   },
-  "selected_in_march": "support_prices",
+  "selected_in_march": "control",
   "april_coverage_diagnostic": {
     "covered_rows": 51153,
     "covered_positives": 1964,
-    "outside_tp": 5369,
-    "outside_fp": 8811,
-    "outside_fn": 3045,
-    "perfect_covered_f1": 0.5529748887715858
+    "outside_tp": 5202,
+    "outside_fp": 8136,
+    "outside_fn": 3212,
+    "perfect_covered_f1": 0.5580996884735202
   }
 }

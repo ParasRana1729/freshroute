@@ -167,3 +167,29 @@ export POLARS_MAX_THREADS=2 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=3
 python -m scripts.benchmark_onset_neural_stack --work-dir data/external/issued_signals \
   --output data/processed/onset_neural_stack_metrics.json
 ```
+
+The additional neural heads increased **April validation F1 from 47.34% to
+47.73%** across 359,896 eligible rows and 10,378 onsets. Average precision
+moved from 45.60% to 45.67%. The same April labels selected each stack's tree
+size and threshold, so the reported difference is for model selection.
+[Ensemble metrics](../data/processed/onset_neural_stack_metrics.json).
+
+A separate direct neural model used explicit calendar lags, including eight
+prior reports from the weekday being forecast. It scored **46.92%** on April
+with March-selected settings. The direct neural baseline replay was **46.95%**.
+The calendar experiment reads each feature from its exact prior date and
+leaves missing reporting days missing.
+[Calendar metrics](../data/processed/onset_calendar_lags_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_multitask --work-dir data/external/issued_signals \
+  --calendar-lags --output data/processed/onset_calendar_lags_metrics.json
+```
+
+The final stable-projection replays scored 46.02% for price bands, 45.94%
+for leading markets, 46.13% for support-price features and 46.04% for historical
+retail seasonality. Their matched control scored 45.98%. March selected
+the control over support prices, which covered 1,964 of the 10,378 April
+onsets. Making every covered decision correct while keeping the control's
+other decisions fixed would give 55.81% F1 on this April diagnostic. The
+stable-projection metrics supersede runs produced before fixing tied peer ranks.
