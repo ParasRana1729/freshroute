@@ -304,3 +304,27 @@ published extracts catalogue indicates that the provider confirms coverage
 by date, market, variety, grade and quantity unit before delivery.
 [ACROP research catalogue](https://acrop.app/commodity-data) and
 [public reporting methodology](https://acrop.app/methodology).
+
+The [frozen June manifest](../data/processed/onset_june_frozen_manifest.json)
+records the model digest, validation digest, input digest, and target dates.
+The latest India Data Portal check still returned May 31 for the new-source
+resource, with zero entries for June 1. The separate PGCOPY resource was
+unavailable through the catalogue endpoint.
+
+## Ranking loss
+
+A ranking-loss stack trained within state and target-date groups in March.
+The groups are used in training. The model scores each April row individually
+and uses the same national gate-specific threshold search as the neural
+control. April selected the tree count and the depth of the ranked list the
+training objective emphasizes.
+
+The selected ranker yielded **47.29% April validation F1** versus **47.73%**
+for the classifier, on the same 359,896 rows and 10,378 onsets.
+[Ranking-loss metrics](../data/processed/onset_rank_stack_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_rank_stack --work-dir data/external/issued_signals \
+  --benchmark data/processed/onset_neural_stack_metrics.json \
+  --output data/processed/onset_rank_stack_metrics.json
+```
