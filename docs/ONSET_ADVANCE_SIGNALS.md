@@ -193,3 +193,21 @@ the control over support prices, which covered 1,964 of the 10,378 April
 onsets. Making every covered decision correct while keeping the control's
 other decisions fixed would give 55.81% F1 on this April diagnostic. The
 stable-projection metrics supersede runs produced before fixing tied peer ranks.
+
+## Reporting context
+
+A matched comparison fitted both neural stacks on March 2–21, selected tree
+size and thresholds on March 22–31, and replayed the frozen settings on all
+359,896 April rows. The candidate added report counts, numbers of reporting
+markets, distances around the existing arrival and price gates, within-crop
+dispersion, and daily and weekly changes. These values come from all unpaired
+same-day or earlier market reports.
+
+April F1 was **46.60%** with the additional features and **46.70%** for the
+control. Average precision rose from 45.16% to 45.29%.
+[Reporting context metrics](../data/processed/onset_reporting_regime_metrics.json).
+
+```bash
+python -m scripts.benchmark_onset_reporting_regime --work-dir data/external/issued_signals \
+  --output data/processed/onset_reporting_regime_metrics.json
+```
