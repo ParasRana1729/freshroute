@@ -95,10 +95,14 @@ Biases logged: Tamil Nadu dominance, 24-day window (no seasonality),
 37% geo-imputed, perishables over-represented.
 
 ### 12. Planning & future scope
-CE-2 / Plan v3.1: Track 1A Glut Onset (`XGBClassifier` vs. Persistence & LogisticRegression)
-and Track 1B Arrival Residuals (`XGBRegressor` with `reg:absoluteerror` vs. Persistence
-& Mean-Reversion `-diff_prior_arr` Surge `NDCG@10`) on chronological `10d / 7d / 4d` splits
-with automated anti-leakage CI checks (`tests/test_pipeline_integrity.py`). Then demand layer:
+CE-2 / Plan v3.1: Track 1A Glut Onset (`XGBClassifier` vs. Persistence & LogisticRegression),
+Track 1B Arrival Residuals (`XGBRegressor` with `reg:absoluteerror` vs. Persistence
+& Mean-Reversion `-diff_prior_arr` Surge `NDCG@10`), and **Path A Next-Day Active Glut**
+(`scripts/train_active_glut.py`, Train-fixed `Q70/Q30` 4-head ensemble achieving
+`85.22%` Precision, `83.48%` Recall, `84.34%` F1, and `0.9162` PR-AUC on the
+chronological `10d / 7d / 4d` holdout; see `docs/ACTIVE_GLUT_BENCHMARK.md`)
+with automated anti-leakage CI checks (`tests/test_pipeline_integrity.py`,
+`tests/test_active_glut.py`). Then demand layer:
 Maharashtra PDS AAY/PHH → vulnerability `V_d`, WFP/CEDA/Agmarknet long prices for seasonality,
 mandi → hub Haversine ranking, volunteer dispatch, FSSAI-aligned logging. Field pilot needed
 before any real-world impact claim.

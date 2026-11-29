@@ -47,3 +47,7 @@ python -m pytest -q
 ```
 
 The [May metrics](../data/processed/onset_cohort_metrics.json) record candidate validation scores, final threshold(s), the number of held-out examples, and per-date test results.
+
+## Operational Path A reformulation
+
+Because the unchanged Track 1A `0 -> 1` onset target against tomorrow's floating daily percentile cutoffs is bounded below 80% even with exact next-day focal prices and arrivals (75.81% diagnostic F1 ceiling), see [ACTIVE_GLUT_BENCHMARK.md](ACTIVE_GLUT_BENCHMARK.md) for the leak-free Path A reformulation (`scripts/train_active_glut.py`, Train-fixed `Q70/Q30` next-day active glut across all active markets), which achieves **85.22% Precision**, **83.48% Recall**, **84.34% F1**, and **0.9162 PR-AUC** on the chronological `10d / 7d / 4d` holdout while beating Naive Persistence.

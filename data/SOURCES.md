@@ -18,13 +18,24 @@
   discarded during cleaning. The archive includes additional reports for November
   19, so filtering the full export by date alone changes the test cohort.
 
-## 2. Derived target — disclosed, not observed
-- `redistribution_priority` (Low/Medium/High) is **derived by a published rule**:
-  `S = arrival_z * (-price_z)` per market-commodity (6-period rolling baseline,
-  min_periods=2, commodity-median fallback); High if S>=p75 (0.319),
-  Medium if S>=p40 (0.0), else Low. Thresholds saved in
-  `data/processed/cleaning_report.json`.
-- It is a triage label for the optimizer demo, not a measured waste quantity.
+## 2. Derived targets — disclosed, not observed
+- **Legacy CE-1 triage rule (removed from v3.1 training):** `redistribution_priority`
+  (Low/Medium/High) was derived by `S = arrival_z * (-price_z)` per market-commodity;
+  excluded from `scripts/clean_dataset.py` and `X_columns` in Plan v3.1 to prevent
+  same-day formula leakage.
+- **Plan v3.1 Track 1A (`surplus_cs`):** cross-sectional proxy rule
+  (`p_arr >= 0.70` and `p_price <= 0.30` within active commodity-day slices
+  `n_comm_day >= 10`), predicting `0 -> 1` next-day onset (`scripts/train_model.py`,
+  `data/processed/model_metrics.json`).
+- **Path A Active Glut (`active_glut`, Train-fixed `Q70/Q30`):** operational
+  next-day active glut proxy
+  (`log_arrival(t+1) >= Q70_train(c)` and `log_price(t+1) <= Q30_train(c)` on
+  active consecutive pairs `n_comm_day >= 10`), with per-commodity quantiles
+  fitted strictly on Train (`date <= 2025-11-05`). Verified in
+  `scripts/train_active_glut.py`, `data/processed/active_glut_metrics.json`,
+  and `docs/ACTIVE_GLUT_BENCHMARK.md`.
+- All three are disclosed proxy triage/forecast labels for the optimizer, not
+  measured food-waste quantities.
 
 ## 3. Rejected (per empirical reports, not used for training)
 - Virginia BRAFB food-bank logs — real ops but wrong country, removed.

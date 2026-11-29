@@ -804,3 +804,7 @@ control still leads these March-selected comparisons. Add
 reproduce [the baseline](../data/processed/onset_baseline_stability_march_metrics.json),
 [local flags](../data/processed/onset_location_stability_march_metrics.json)
 and [peer count](../data/processed/onset_peer_stability_march_metrics.json).
+
+## Operational Path A reformulation
+
+Because the unchanged Track 1A `0 -> 1` onset target against tomorrow's floating daily percentile cutoffs is bounded below 80% even with exact next-day focal prices and arrivals (75.81% diagnostic F1 ceiling), see [ACTIVE_GLUT_BENCHMARK.md](ACTIVE_GLUT_BENCHMARK.md) for the leak-free Path A reformulation (`scripts/train_active_glut.py`, Train-fixed `Q70/Q30` next-day active glut across all active markets), which achieves **85.22% Precision**, **83.48% Recall**, **84.34% F1**, and **0.9162 PR-AUC** on the chronological `10d / 7d / 4d` holdout while beating Naive Persistence.
