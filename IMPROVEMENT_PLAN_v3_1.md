@@ -188,15 +188,18 @@ freshroute/
 │   ├── clean_dataset.py            # Phase 0: 5-key dedup (61 dupes), strip leakage & global IQR
 │   ├── build_features.py           # Phase 0–1: Train-only IQR, state-safe shrinkage, exact date+1 join
 │   ├── train_model.py              # Phase 1: Track 1A (onset) + Track 1B (MAE residual + Surge NDCG@K)
+│   ├── train_active_glut.py        # Path A: Train-fixed Q70/Q30 next-day active glut ensemble (>=80% P/R/F1)
 │   ├── fetch_apmc_history.py       # Phase 2 (optional): scoped CEDA / Agmarknet multi-year pull
 │   └── fetch_weather.py            # Phase 2 (optional): 1–2 batch cached district Open-Meteo pull
 ├── tests/
-│   └── test_pipeline_integrity.py  # Phase 3: 5 automated anti-leakage & aligned collapse checks
+│   ├── test_pipeline_integrity.py  # Phase 3: 5 automated anti-leakage & aligned collapse checks
+│   └── test_active_glut.py         # Path A: 5 automated anti-leakage, invariance, collapse & >=80% checks
 ├── data/processed/
 │   ├── model_metrics.json          # Full ablation table vs. Persistence, LogReg & Mean-Reversion
 │   └── cleaning_report.json
 ├── docs/
-│   └── CE1_PRODUCT_SPEC.md         # Updated to remove random train_test_split
+│   ├── CE1_PRODUCT_SPEC.md         # Updated to remove random train_test_split
+│   └── ACTIVE_GLUT_BENCHMARK.md    # Path A Train-fixed Q70/Q30 benchmark & verification report
 ├── IMPROVEMENT_PLAN_v3_1.md        # This finalized code-ready roadmap
 └── README.md                       # Verified baseline vs. v3.1 lift documentation
 ```
@@ -210,6 +213,7 @@ freshroute/
 | **Phase 0 Complete** | `61`-dupe 5-key clean, Train-only IQR, `10d/7d/4d` split | Zero target overlap; full 7-weekday `Val`; `99.9%+` entity coverage; RAM $\approx 35\text{ MB}$ | Any global clipping before split or `target_date >= val_min_date` |
 | **Phase 1 — Track 1A (Onset)** | $0 \rightarrow 1$ transitions (`n_comm_day(t) & (t+1) >= 10`) | Beat `LogReg` & base rate (`PR-AUC` $\ge 8\times$ base rate, `ROC-AUC` $\ge 0.90$) | Shuffled `PR-AUC` $>$ base rate $+ 0.01$ or shuffled `ROC-AUC` outside `[0.45, 0.55]` |
 | **Phase 1 — Track 1B (Arrivals)** | `delta_log_arr` (`reg:absoluteerror`) + Surge `NDCG@10` | Beat Persistence on **both** `RMSE` & `MAE`; beat `-diff_prior_arr` on Surge `NDCG@10` | Shuffled residual $R^2 > 0.01$ or `RMSE` / `MAE` worse than Persistence |
+| **Path A — Active Glut** | Next-day active glut against Train-fixed `Q70/Q30` (`n_comm_day >= 10`, all active pairs) | `Precision >= 80%`, `Recall >= 80%`, `F1 >= 80%`, and beat Naive Persistence (achieved `85.22% / 83.48% / 84.34%`, `PR-AUC 0.9162`; see `docs/ACTIVE_GLUT_BENCHMARK.md`) | Any static Train entity prior leakage, future-row perturbation drift, or shuffled `ROC-AUC` outside `[0.45, 0.55]` |
 | **Phase 2 (Optional)** | 12–24m scoped APMC (`5–10` crops, `5–6` states) + Open-Meteo | Consistent positive lift over Persistence across 3–5 monthly walk-forward folds | State-imputed coordinates in weather joins or uncached API quota overruns |
 
 ---
