@@ -122,7 +122,9 @@ def score_fitted(design, model_path, manifest):
     return {**overall, "by_target_date": per_day}
 
 
-def score(frozen, development, fresh, directory, output):
+def score(frozen, development, fresh, directory, output, overlap, review):
+    from scripts.onset_export_preflight import run as preflight
+
     manifest = json.loads((frozen / "manifest.json").read_text())
     model = frozen / "stack.txt"
     if manifest["model_sha256"] != sha256(model):
@@ -134,6 +136,10 @@ def score(frozen, development, fresh, directory, output):
     first = date.fromisoformat(manifest["first_target_date"])
     last = date.fromisoformat(manifest["last_target_date"])
     directory.mkdir(parents=True, exist_ok=True)
+    audit = directory / "export_preflight.json"
+    preflight(
+        development, overlap, fresh, review, first - timedelta(days=1), last, audit
+    )
     archive = directory / "combined.csv"
     merge_archive(development, fresh, archive, first, last)
     base, projected = cohort.prepare_sources(
@@ -161,6 +167,7 @@ def score(frozen, development, fresh, directory, output):
         "chronological_test": [first.isoformat(), last.isoformat()],
         "frozen_manifest_sha256": sha256(frozen / "manifest.json"),
         "fresh_archive_sha256": sha256(fresh),
+        "export_preflight_sha256": sha256(audit),
         "source_availability": "Archived reports assumed available at day end",
         "held_out": scored,
         "f1_target": cohort.F1_TARGET,
@@ -188,6 +195,8 @@ def main():
     test = commands.add_parser("score")
     test.add_argument("--frozen-dir", type=Path, required=True)
     test.add_argument("--development-archive", type=Path, required=True)
+    test.add_argument("--overlap-archive", type=Path, required=True)
+    test.add_argument("--source-review", type=Path, required=True)
     test.add_argument("--fresh-archive", type=Path, required=True)
     test.add_argument("--work-dir", type=Path, required=True)
     test.add_argument("--output", type=Path, required=True)
@@ -207,6 +216,8 @@ def main():
             args.fresh_archive,
             args.work_dir,
             args.output,
+            args.overlap_archive,
+            args.source_review,
         )
 
 
