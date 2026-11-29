@@ -30,6 +30,8 @@ def run(
     february_dir=None,
     expand_lightgbm=False,
     transfer_scores=None,
+    weather_scores=None,
+    weather_location_only=False,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -47,6 +49,17 @@ def run(
             from scripts.onset_legacy_transfer import attach
 
             frame = attach(frame, source_dir, transfer_scores)
+        if weather_scores:
+            from scripts import onset_issued_weather as weather
+
+            frame = weather.attach(frame, source_dir, weather_scores).with_columns(
+                pl.col("weather_morning_rain")
+                .is_not_null()
+                .cast(pl.UInt8)
+                .alias("weather_available")
+            )
+            if weather_location_only:
+                frame = frame.drop(*weather.FIELDS)
         if market_scenarios:
             config = cohort.prep.bf.load_config()
             first, last = frame["d"].min(), frame["d"].max()
@@ -124,7 +137,7 @@ def run(
         name
         for name in features
         if name not in categories
-        and not name.startswith(("scenario_", "component_", "transfer_"))
+        and not name.startswith(("scenario_", "component_", "transfer_", "weather_"))
     ]
     x = fit.select(features).to_pandas()
     y = fit["y"].to_numpy()
@@ -275,6 +288,17 @@ def run(
             if transfer_scores
             else {}
         ),
+        **(
+            {
+                "weather_april_coverage": int(april["weather_available"].sum()),
+                "weather_april_market_coordinates": int(
+                    april["weather_market_coordinates"].sum()
+                ),
+                "weather_location_only": weather_location_only,
+            }
+            if weather_scores
+            else {}
+        ),
         "fresh_test": None,
     }
 
@@ -329,7 +353,19 @@ if __name__ == "__main__":
         type=Path,
         help="Use forecasts trained on the earlier market/crop archive",
     )
+    parser.add_argument(
+        "--weather-scores",
+        type=Path,
+        help="Market-day GFS forecasts issued before local day end",
+    )
+    parser.add_argument(
+        "--weather-location-only",
+        action="store_true",
+        help="Use only the matched geographic coverage indicators",
+    )
     args = parser.parse_args()
+    if args.weather_location_only and not args.weather_scores:
+        parser.error("--weather-location-only requires --weather-scores")
     output = run(
         args.work_dir,
         args.benchmark,
@@ -342,6 +378,8 @@ if __name__ == "__main__":
         args.february_dir,
         args.expand_lightgbm,
         args.transfer_scores,
+        args.weather_scores,
+        args.weather_location_only,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

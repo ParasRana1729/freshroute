@@ -563,3 +563,38 @@ def test_transfer_uses_legacy_quantity_and_price_units():
     market = transfer.current_market_days(reports.lazy()).collect()
     assert market["arrival"].item() == 8.0
     assert market["price"].item() == 2000.0
+
+
+def test_weather_cutoff_is_local_midnight():
+    from types import SimpleNamespace
+    from scripts import onset_issued_weather as weather
+
+    day = date(2026, 3, 1)
+
+    def response(clock):
+        return SimpleNamespace(
+            headers={"Last-Modified": f"Sun, 01 Mar 2026 {clock} GMT"}
+        )
+
+    assert weather.issued(response("18:29:59"), day).startswith("2026-03-01")
+    with pytest.raises(ValueError, match="publication timestamp"):
+        weather.issued(response("18:30:00"), day)
+
+
+def test_weather_fallback_uses_only_same_day_district():
+    from scripts import onset_issued_weather as weather
+
+    rows = pl.DataFrame(
+        {
+            "date": [date(2026, 3, 1), date(2026, 3, 1), date(2026, 3, 2)],
+            "state_name": ["S"] * 3,
+            "market_center_name": ["A", "B", "B"],
+            "district_name": ["D"] * 3,
+            "commodity_name": ["C"] * 3,
+            "latitude": [22.0, None, None],
+            "longitude": [80.0, None, None],
+        }
+    )
+    missing = weather.locations(rows.lazy()).filter(pl.col("market_center_name") == "B")
+    assert missing["latitude"].to_list() == [22.0, None]
+    assert missing["weather_market_coordinates"].to_list() == [False, False]
