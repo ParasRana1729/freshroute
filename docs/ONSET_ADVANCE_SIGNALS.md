@@ -294,9 +294,12 @@ outcomes.
 python -m scripts.benchmark_onset_fresh score \
   --frozen-dir data/external/frozen_june \
   --development-archive data/external/agmarknet_full.csv \
+  --overlap-archive data/external/candidate_may25_31.csv --source-review data/external/source_review.json \
   --fresh-archive data/external/agmarknet_june.csv \
   --work-dir data/external/june_replay --output data/external/june_metrics.json
 ```
+
+The scorer requires a separate May overlap export and a documented source review. [Preflight procedure](ONSET_EXPORT_PREFLIGHT.md).
 
 The June score is pending a compatible source. ACROP publishes mandi-level
 totals and advertises licensed research extracts with more detail. The
@@ -681,3 +684,60 @@ without the transfer features. Both comparisons use the published March
 and April neural build settings (`OPENBLAS_NUM_THREADS=2` for those neural
 heads). Neither result promotes a new primary. [April selection](../data/processed/onset_transfer_full_metrics.json)
 and [March selection](../data/processed/onset_transfer_march_metrics.json).
+
+## Weather forecasts issued before the day-end cutoff
+
+The 00 UTC NOAA Global Forecast System run on the feature date supplies
+two fields for the following morning. Precipitation covers 05:30–11:30 IST
+and the 2-metre temperature forecast is valid at 11:30 IST. For each date,
+the loader checks the public archive object's and index's Last-Modified
+timestamps against midnight IST at the end of the feature date. It verifies
+the GRIB run date, forecast lead, grid geometry and message byte ranges. The
+source manifest records a SHA-256 for every input message. This benchmark
+uses no realized target-day weather. [NOAA GFS public archive](https://registry.opendata.aws/noaa-gfs-bdp-pds/).
+
+Each market receives the nearest 0.25-degree forecast to its same-day
+coordinates. Missing coordinates use the median reported location in the
+same state and district on the same day. Markets lacking both remain
+eligible with missing weather features. The comparison fits the
+February-extended seasonal model with two coverage flags and the weather
+forecasts, and a separate control with just the two flags. The flags indicate
+usable coordinates and whether the market supplied its own location. The
+original national labels, rows, dates and threshold grids are shared by
+all three arms.
+
+The archive supplied all 88 feature-day runs from February 1 through April 29.
+The latest publication timestamp across both GRIB messages and the index
+was 05:55:31 UTC (11:25:31 IST). Of 359,896 April rows, 179,270 had usable
+market coordinates and 93,244 additional rows used a same-day district estimate.
+All 87,382 rows lacking both remained in the evaluation.
+
+| Inputs added to February-extended blend | April-selected F1 | March-selected April F1 |
+| --- | ---: | ---: |
+| None | 48.1372% | 47.3078% |
+| Geographic coverage flags | 48.1099% | 47.5621% |
+| Flags, predicted precipitation and temperature | 48.1350% | 47.4195% |
+
+Weather provided no consistent gain over the flags. With March selection it
+detected 5,908 of 10,378 onsets, with 14,540 alerts. These are national
+development comparisons. [Weather, March selection](../data/processed/onset_weather_march_metrics.json)
+and [April selection](../data/processed/onset_weather_full_metrics.json).
+[Location control, March selection](../data/processed/onset_weather_location_march_metrics.json)
+and [April selection](../data/processed/onset_weather_location_full_metrics.json).
+
+```bash
+python -m pip install eccodes==2.50.1
+export POLARS_MAX_THREADS=3 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3
+python -m scripts.onset_issued_weather --directory data/external/gfs \
+  --manifest data/external/gfs_source_manifest.json --cleaned data/external/issued_signals/cleaned.parquet \
+  --expected-manifest-sha256 745c602c43ddd54769bdb13df8bc09acf3fa3e6232ac02b7deabd59676b8bee9 \
+  --output data/external/issued_weather.parquet
+```
+
+Use the February-extended blend commands above with `--expand-lightgbm`
+and `--weather-scores data/external/issued_weather.parquet`. Run each
+selection window with and without `--weather-location-only`. Give each
+command its own output path as in the four metrics links above. March and
+April neural component forecasts use the previously documented two-thread
+BLAS configuration. Rebuilding the two no-addition controls reproduced the
+published February-extended metrics files byte for byte.
