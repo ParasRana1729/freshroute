@@ -13,7 +13,6 @@ import polars as pl
 import requests
 from urllib3.util.retry import Retry
 
-from scripts import benchmark_onset_cohort as cohort
 from scripts import onset_legacy_season as legacy
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -208,17 +207,17 @@ def map_forecasts(directory, cleaned, output):
 
 
 def attach(frame, directory, scores):
+    from scripts.benchmark_onset_cohort import IDENTITY
+
     keys = (
         pl.scan_parquet(directory / "market_keys.parquet")
-        .select(*cohort.IDENTITY, *legacy.MARKET)
+        .select(*IDENTITY, *legacy.MARKET)
         .with_columns(*legacy.normalized_names())
         .drop("commodity_name")
     )
     return (
         frame.lazy()
-        .join(
-            keys, on=cohort.IDENTITY, how="left", validate="1:1", maintain_order="left"
-        )
+        .join(keys, on=IDENTITY, how="left", validate="1:1", maintain_order="left")
         .join(
             pl.scan_parquet(scores),
             on=[*PLACE, "d"],

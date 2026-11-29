@@ -1,11 +1,20 @@
 """Audit source compatibility without generating onset labels or model predictions."""
 
 from datetime import date, timedelta
+import hashlib
 import json
 
 import polars as pl
 
 from scripts.prepare_onset_archive import KEYS
+
+DEVELOPMENT_SHA256 = "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3"
+
+
+def sha256(path):
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
 
 START = date(2026, 5, 25)
 END = date(2026, 5, 31)
@@ -193,8 +202,6 @@ def inspect(frame, first, last, baseline=None):
 
 
 def run(development, overlap, extension, review, first, last, output):
-    from scripts.benchmark_onset_fresh import DEVELOPMENT_SHA256, sha256
-
     if sha256(development) != DEVELOPMENT_SHA256:
         raise ValueError("Development archive fingerprint differs")
     reference_month = canonical(read(development, (START - timedelta(days=21), END)))
