@@ -2,7 +2,6 @@
 
 import argparse
 from datetime import date, timedelta
-import hashlib
 import json
 from pathlib import Path
 
@@ -12,13 +11,9 @@ import polars as pl
 from scripts import benchmark_onset_cohort as cohort
 from scripts import benchmark_onset_neural_stack as neural
 
-DEVELOPMENT_SHA256 = "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3"
+from scripts.onset_export_preflight import DEVELOPMENT_SHA256, sha256
+
 CANDIDATE = "incumbent_plus_neural"
-
-
-def sha256(path):
-    with path.open("rb") as source:
-        return hashlib.file_digest(source, "sha256").hexdigest()
 
 
 def join_heads(incumbent, forecasts):

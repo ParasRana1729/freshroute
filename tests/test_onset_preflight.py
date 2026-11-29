@@ -4,7 +4,6 @@ import json
 import polars as pl
 import pytest
 
-from scripts import benchmark_onset_fresh as frozen
 from scripts import onset_export_preflight as audit
 
 
@@ -53,15 +52,15 @@ def source(tmp_path, monkeypatch):
         (new, rows(first, 2)),
     ]:
         pl.DataFrame(data).write_csv(path)
-    monkeypatch.setattr(frozen, "DEVELOPMENT_SHA256", frozen.sha256(reference))
+    monkeypatch.setattr(audit, "DEVELOPMENT_SHA256", audit.sha256(reference))
 
     def run():
         review.write_text(
             json.dumps(
                 {
                     **dict.fromkeys(audit.SEMANTICS, "Test fixture definition"),
-                    "overlap_sha256": frozen.sha256(overlap),
-                    "extension_sha256": frozen.sha256(new),
+                    "overlap_sha256": audit.sha256(overlap),
+                    "extension_sha256": audit.sha256(new),
                 }
             )
         )
