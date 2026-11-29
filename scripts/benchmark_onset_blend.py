@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 from catboost import CatBoostClassifier
 from lightgbm import LGBMClassifier
@@ -32,6 +33,9 @@ def run(
     transfer_scores=None,
     weather_scores=None,
     weather_location_only=False,
+    catchment_scores=None,
+    catchment_count_only=False,
+    threshold_stability=False,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -60,6 +64,12 @@ def run(
             )
             if weather_location_only:
                 frame = frame.drop(*weather.FIELDS)
+        if catchment_scores:
+            from scripts import onset_catchment_rain as catchment
+
+            frame = catchment.attach(
+                frame, source_dir, catchment_scores, catchment_count_only
+            )
         if market_scenarios:
             config = cohort.prep.bf.load_config()
             first, last = frame["d"].min(), frame["d"].max()
@@ -229,6 +239,43 @@ def run(
         raise ValueError(
             "The April comparison failed to reproduce its published matched control"
         )
+    stability = {}
+    if threshold_stability:
+        if full_march:
+            raise ValueError("Threshold stability requires a subsequent replay window")
+        selected_scores = (1 - candidate["share"]) * light_cal + candidate[
+            "share"
+        ] * cat_cal[candidate["trees"]]
+        days = calibration["date"].to_numpy()
+        gates = calibration["rule_state"].to_numpy()
+        labels = calibration["y"].to_numpy()
+        # Leave whole calibration days out; the blend and every cut are fixed before April.
+        by_day = {}
+        for day in np.unique(days):
+            take = days != day
+            cuts, _ = choose_gate_thresholds(
+                labels[take], selected_scores[take], gates[take]
+            )
+            by_day[str(day)[:10]] = cuts
+
+        def median_cut(group):
+            middle = np.median(
+                [
+                    np.inf if cuts.get(group) is None else cuts[group]
+                    for cuts in by_day.values()
+                ]
+            )
+            return float(middle) if np.isfinite(middle) else None
+
+        stable = {g: median_cut(g) for g in candidate["cuts"]}
+        cutoff = alert_thresholds(april["rule_state"].to_numpy(), stable)
+        stability = {
+            "threshold_stability": {
+                "leave_date_out_cuts": by_day,
+                "median_cuts": stable,
+                "april": f1_metrics(april["y"].to_numpy(), score, cutoff),
+            }
+        }
     if coverage_output:
         from scripts.onset_error_coverage import screen
 
@@ -299,6 +346,17 @@ def run(
             if weather_scores
             else {}
         ),
+        **(
+            {
+                "catchment_count_only": catchment_count_only,
+                "april_rows_with_peer_cells": int(
+                    (april["weather_peer_cells"] > 0).sum()
+                ),
+            }
+            if catchment_scores
+            else {}
+        ),
+        **stability,
         "fresh_test": None,
     }
 
@@ -363,7 +421,24 @@ if __name__ == "__main__":
         action="store_true",
         help="Use only the matched geographic coverage indicators",
     )
+    parser.add_argument(
+        "--catchment-scores",
+        type=Path,
+        help="Issued rain forecasts for nearby same-crop markets",
+    )
+    parser.add_argument(
+        "--catchment-count-only",
+        action="store_true",
+        help="Use only the geographic peer count as the matched control",
+    )
+    parser.add_argument(
+        "--threshold-stability",
+        action="store_true",
+        help="Replay median leave-one-March-day-out cuts for the same selected model",
+    )
     args = parser.parse_args()
+    if args.catchment_count_only and not args.catchment_scores:
+        parser.error("--catchment-count-only requires --catchment-scores")
     if args.weather_location_only and not args.weather_scores:
         parser.error("--weather-location-only requires --weather-scores")
     output = run(
@@ -380,6 +455,9 @@ if __name__ == "__main__":
         args.transfer_scores,
         args.weather_scores,
         args.weather_location_only,
+        args.catchment_scores,
+        args.catchment_count_only,
+        args.threshold_stability,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

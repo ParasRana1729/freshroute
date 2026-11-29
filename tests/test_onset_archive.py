@@ -598,3 +598,48 @@ def test_weather_fallback_uses_only_same_day_district():
     missing = weather.locations(rows.lazy()).filter(pl.col("market_center_name") == "B")
     assert missing["latitude"].to_list() == [22.0, None]
     assert missing["weather_market_coordinates"].to_list() == [False, False]
+
+
+def test_catchment_rain_uses_prior_same_crop_weights_and_excludes_local_cell(tmp_path):
+    from scripts import onset_catchment_rain as peers
+
+    dates = [date(2026, 2, i) for i in (1, 2, 3)]
+    records = []
+    for i, day in enumerate(dates):
+        for market, lon, crop, amount in [
+            ("A", 80.0, "C", 100),
+            ("B", 80.5, "C", 10),
+            ("D", 81.0, "C", 30),
+            ("OTHER", 80.5, "OTHER", 200),
+            ("FAR", 90.0, "C", 20),
+        ]:
+            records.append(
+                dict(
+                    state_name="S",
+                    market_center_name=market,
+                    commodity_name=crop,
+                    district_name="X",
+                    latitude=22.0,
+                    longitude=lon,
+                    arrival=amount if i == 0 else 9000.0,
+                    date=day,
+                )
+            )
+    reports = pl.DataFrame(records)
+    cleaned = tmp_path / "cleaned.parquet"
+    weather = tmp_path / "weather.parquet"
+    output = tmp_path / "peers.parquet"
+    reports.write_parquet(cleaned)
+    rain = {"A": 50.0, "B": 2.0, "D": 10.0, "OTHER": 2.0, "FAR": 100.0}
+    reports.select(
+        "state_name",
+        "market_center_name",
+        pl.col("date").cast(pl.Int32).alias("d"),
+        pl.col("market_center_name").replace_strict(rain).alias("weather_morning_rain"),
+    ).write_parquet(weather)
+    peers.build(cleaned, weather, output)
+    a = pl.read_parquet(output).filter(pl.col("market_center_name") == "A").sort("d")
+    assert a["weather_peer_cells"].to_list() == [0, 2, 2]
+    assert a["weather_peer_rain_mean"][1] == pytest.approx(8.0)
+    assert a["weather_peer_rain_max"][1] == 10
+    assert a["weather_peer_wet_share"][1] == pytest.approx(0.75)

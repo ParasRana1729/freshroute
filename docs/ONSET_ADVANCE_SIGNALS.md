@@ -741,3 +741,66 @@ command its own output path as in the four metrics links above. March and
 April neural component forecasts use the previously documented two-thread
 BLAS configuration. Rebuilding the two no-addition controls reproduced the
 published February-extended metrics files byte for byte.
+
+## Forecast rain around markets trading the same crop
+
+Using the same 88 operational NOAA runs, the candidate adds forecast rain
+at other markets reporting the same crop on the feature day. The forecast
+window is 05:30–11:30 IST the following day. Each peer needs its own
+reported coordinates, positive arrivals during the 28 calendar days
+strictly before the feature date, and a grid cell 30–150 km from the focal
+cell. These are geographic neighbors; the data do not establish shipments
+between them. The focal market can use the existing same-day district
+fallback. Grid cells are counted once. The three inputs are maximum rain,
+arrival-weighted mean rain and the share of past arrival volume in cells
+forecast to receive at least 5 mm. These choices were fixed before scoring.
+
+| Inputs to the February-extended blend | March-selected April F1 | April-selected F1 |
+| --- | ---: | ---: |
+| Local weather and location indicators | 47.4195% | 48.1350% |
+| Local inputs plus eligible peer-cell count | 46.6193% | 48.2104% |
+| Local inputs, peer count and peer rain | 47.1589% | 48.0951% |
+
+Eligible peers covered 259,178 of 359,896 national April rows. The other
+100,718 rows also received predictions. Under March selection, peer rain
+identified 6,179 of 10,378 onsets with 15,827 alerts. The count-only
+variant detected 6,595 with 17,915 alerts. The count-only variant edged
+the previous 48.1372% April-selected result, but its March-selected replay
+was weaker. The June primary remains frozen. Two builds from the pinned
+weather inputs produced byte-identical feature files with SHA-256
+`e497f99a1fd4ddea947f543ca4b194c8bad6545e60f108a2febf9c35591b065f`.
+
+```bash
+export POLARS_MAX_THREADS=3 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3
+python -m scripts.onset_catchment_rain --cleaned data/external/issued_signals/cleaned.parquet \
+  --weather data/external/issued_weather.parquet --output data/external/catchment.parquet
+```
+
+Add `--catchment-scores data/external/catchment.parquet` to the two local
+weather commands above. Add `--catchment-count-only` for the matched
+control. [Rain, March selection](../data/processed/onset_catchment_march_metrics.json)
+and [April selection](../data/processed/onset_catchment_full_metrics.json).
+[Count, March selection](../data/processed/onset_catchment_count_march_metrics.json)
+and [April selection](../data/processed/onset_catchment_count_full_metrics.json).
+
+### Sensitivity to March calibration dates
+
+For each previously March-selected model, keep its blend weights and trees
+fixed. Refit its gate thresholds ten times, leaving out one calibration
+date at a time. The candidate uses the median of the ten cutoffs for each
+gate and applies those fixed values to April. The leave-one-day-out fits
+are a sensitivity check using March only. April remains development data.
+
+| Inputs | Original March thresholds on April | Median March thresholds on April |
+| --- | ---: | ---: |
+| February-extended baseline | 47.3078% | 47.4776% |
+| Local geographic coverage flags | 47.5621% | 47.5621% |
+| Local weather and peer count | 46.6193% | 46.9187% |
+
+Median thresholds reduced the peer-count model’s alerts from 17,915 to
+16,916 and detected 6,403 onsets instead of 6,595. The geographic-coverage
+control still leads these March-selected comparisons. Add
+`--threshold-stability` to the corresponding March-selection commands to
+reproduce [the baseline](../data/processed/onset_baseline_stability_march_metrics.json),
+[local flags](../data/processed/onset_location_stability_march_metrics.json)
+and [peer count](../data/processed/onset_peer_stability_march_metrics.json).
