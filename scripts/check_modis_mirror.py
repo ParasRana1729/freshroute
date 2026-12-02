@@ -15,13 +15,13 @@ import requests
 from scripts.onset_cropland_pilot import SITES
 
 
-def compare(job):
+def compare(job, observation="A2026065"):
     site, cache, band = job
     product = "MOD13Q1"
     original = json.loads(
         (cache / site.replace(" ", "_") / (band + ".json")).read_bytes()
     )
-    row = next(x for x in original["subset"] if x["modis_date"] == "A2026065")
+    row = next(x for x in original["subset"] if x["modis_date"] == observation)
     uid = ".".join([product, row["modis_date"], row["tile"], "061", row["proc_date"]])
     collection = "modis-13Q1-061"
     base = "https://planetarycomputer.microsoft.com/api"
@@ -66,15 +66,37 @@ def compare(job):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--all-granules", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    # Process sites serially so overlapping sites reuse the same cached tiles.
-    checks = []
+    # One independently verified original window per granule and band suffices
+    # for the broad pilot; preserve the earlier six-site March audit by default.
+    jobs = []
+    seen = set()
     for site in SITES:
-        jobs = [
-            (site, args.cache, band)
-            for band in ("250m_16_days_NDVI", "250m_16_days_pixel_reliability")
-        ]
-        with ThreadPoolExecutor(3) as pool:
-            checks.extend(pool.map(compare, jobs))
+        for band in ("250m_16_days_NDVI", "250m_16_days_pixel_reliability"):
+            original = json.loads(
+                (args.cache / site.replace(" ", "_") / (band + ".json")).read_bytes()
+            )
+            for row in original["subset"]:
+                obs = row["modis_date"]
+                key = (row["tile"], obs, row["proc_date"], band)
+                if args.all_granules:
+                    if key in seen:
+                        continue
+                elif obs != "A2026065":
+                    continue
+                seen.add(key)
+                jobs.append(((site, args.cache, band), obs))
+
+    def fetch(job):
+        for attempt in range(3):
+            try:
+                return compare(*job)
+            except (requests.RequestException, ValueError):
+                if attempt == 2:
+                    raise
+
+    with ThreadPoolExecutor(6 if args.all_granules else 1) as pool:
+        checks = list(pool.map(fetch, jobs))
     args.output.write_text(json.dumps(checks, indent=2) + "\n")

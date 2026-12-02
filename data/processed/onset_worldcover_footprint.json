@@ -1,0 +1,20 @@
+{
+  "pilot": {
+    "rows": 359896,
+    "onsets": 10378,
+    "covered": 148957,
+    "covered_misses": 3129,
+    "covered_false_alerts": 6290,
+    "baseline_f1": 0.4756213392433117,
+    "perfect_correction_f1": 0.8267064730628307
+  },
+  "all_direct_coordinates_before_satellite_quality": {
+    "rows": 359896,
+    "onsets": 10378,
+    "covered": 179270,
+    "covered_misses": 3381,
+    "covered_false_alerts": 6831,
+    "baseline_f1": 0.4756213392433117,
+    "perfect_correction_f1": 0.8607571729764415
+  }
+}

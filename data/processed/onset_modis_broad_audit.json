@@ -1,0 +1,642 @@
+[
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2025353.h25v06.061.2026005201718",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "0860d8cba9680454d39abeb1dc9f0ea2af2e4091d5e8023664fdbec65c755dcc"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026001.h25v06.061.2026019191759",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "fb7ac6a9c9f8c9db999956481a16cde7e097030820f625658703613d1cb65ab6"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026017.h25v06.061.2026034004117",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "6da29925ff27c4440cfa4b099420278113c1e1dd9c0acf18ec7d93cea002066b"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026033.h25v06.061.2026051100322",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "e176c1e0cf05964ec11152dfd43c052b0165d89c398d3702585c3efdfeb458ab"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026049.h25v06.061.2026071114538",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "4ea6dbbf86182f57d145ec199001b3c5fbe9591deb5524e77424fe546b75c092"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026065.h25v06.061.2026083115137",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "27654695f5dc398f4dddc152759af1e09f6cb696de59da3ec4cb088d662bb21e"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026081.h25v06.061.2026097235017",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "f10b3f7762ff97a463eaa9e771b4c7f62464cb29f73629968472f07421d0e680"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026097.h25v06.061.2026115001752",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "e7ad71dbeacd78662aab705bb4af6765cc00ea61f387f2ae529f4128b08da491"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2025353.h25v06.061.2026005201718",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "d779f3cb18cf3dd011d3b416a9062081830061428b3fdac6cfae162bd8870cc3"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026001.h25v06.061.2026019191759",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "68cfb91424ad4cfd40c588cfa367cb78a097e357f4bbdedbfb502bb9e3e9c801"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026017.h25v06.061.2026034004117",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "a31c6bafac7f94f9b3857cb9594fddccf052d7e28c89435d34178f98b92fbd99"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026033.h25v06.061.2026051100322",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "abe5c816b99288d8a5ad8029fdce949236a398f05fb843d55e604bafec74d7ee"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026049.h25v06.061.2026071114538",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "d90a820c9b021e06023f5fd5876cbac31a65c9ebf95253437ba876cf1092ce9b"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026065.h25v06.061.2026083115137",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "27855d20591b1745f3f2dae2955df25b6068ea715161f55ca4017501043babf3"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026081.h25v06.061.2026097235017",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "9275302729978c92cfb7540089ca9db1b1ef5db5267c659741a91e446d25d8e4"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026097.h25v06.061.2026115001752",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "1dbf101d2b129af1875747b8397ba068bba57ee470c9ae45c2c6c5bd998cf9be"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2025353.h24v06.061.2026005201651",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "f70b95a239d8eb2f1b84a1a206de6886511c4382e15381a0046be9b30e02b312"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026001.h24v06.061.2026019191850",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "893aabfe969ed4692a771cbe2bf687a01cbdf775d1cbc53b020a3eca148e9e66"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026017.h24v06.061.2026034005258",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "926a959489eaf1546a0a13b280c5c33d67672cbb3b89d0f389738b7ea5a4676b"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026033.h24v06.061.2026051100313",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "6694906ee91aad12e12e6114466a226d14487f82acbed46f54494fe369370f87"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026049.h24v06.061.2026071114512",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "670803c150ca892f1880a1d96aff11d4967bc9e616a4b2c52416e1188db4f21c"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "b8e5711d8ab296d66ce0a4818bb015577fc61f5a75af8aa3c5a46c017b3ecbdd"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026081.h24v06.061.2026097235009",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3ae004e81e7577e2684f3f15927b715172505c548d8b4f981ae4e868427380c9"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026097.h24v06.061.2026115000956",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "af586548641ff9dc29fdfec8b50b7ba6080784697136569a3b0c6bb39eea414b"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2025353.h24v06.061.2026005201651",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "ca5cdc3d38e683dabf6240aca86c7fd3df4b205958bf9e9b18cf203fef24cd9b"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026001.h24v06.061.2026019191850",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "e41c257d72de923a55331c1de868b16ee6fafcd72dd114092d468ff2f03cde5c"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026017.h24v06.061.2026034005258",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "740645df97fa5301feea004b76855e7978e669c7335d0c7fad56ed081685ddfb"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026033.h24v06.061.2026051100313",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "4142f7c4feba501dd06f3f9cd4d95da1fe312e6162ad861a780652444995474f"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026049.h24v06.061.2026071114512",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "dd9b7940aab598dcc7c3de5b055b48a0dd29fc339d2f8cc6c309a13108776ffc"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3742545c4fa2656a367f4464e60f4a15e758b1b45caa76e417a70d9d7d031a3f"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026081.h24v06.061.2026097235009",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "011059af36a07e0aca1f8c70f6c3f9b7975482d95077b5290ab31c7b926fefd5"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026097.h24v06.061.2026115000956",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "1f197afa115f7ad42290effd6aae5df2dba7ecb4c7bf88c3576b6528bd429f5e"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2025353.h25v07.061.2026005201706",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "c8ff3b2dfaff77bea91f95d434064cc67c961ff3fb18ef3a122b4a2be3c078a9"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026001.h25v07.061.2026019191726",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "99980e4c861893010e8088e30c16490c561c487c16e7c08904c4a933f7440dd2"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026017.h25v07.061.2026034010219",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "04417102e49742a342e27da484afe284de88b951c28379feb47e71f174edd7f6"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026033.h25v07.061.2026051100618",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "49e706ccfb4802378fe4fddf03d9bee3882a360cb0efae0b6dd2ea4ae6c7ff20"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026049.h25v07.061.2026071114524",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "660d3b7247ed958423df6d0b462bd82bda325255472c7760d76d48832169d7f5"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026065.h25v07.061.2026083115304",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "c91a4a2042a00a438e82902762c3f32cae865f1120db1a59e90153d165868e01"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026081.h25v07.061.2026097235619",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3f27537bb45d50321ab072792094b5d8ac56c1199f8f6dd5ca25cebe16269ebc"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026097.h25v07.061.2026115001610",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "9732d4b8a23833a4e6175e439a60d54382b1f873d3e971134b549f0be833d9ac"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2025353.h25v07.061.2026005201706",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "05e2042bb6d35dab2aa2eac8fddb5acc33fbe4ef26aea87c451ae3e18864c403"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026001.h25v07.061.2026019191726",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "ec81abe18795969dfbd21424bf352bab0c5da3cff3c87659348288360835e41a"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026017.h25v07.061.2026034010219",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "653de330db3dde6888a0bebed1922948c2012a834b0ba177c690607f223b9c97"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026033.h25v07.061.2026051100618",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "20bc84bfcc4e643d08f6fa58c4abfe3cbc8a20f326f1c425a23852ff146eb14b"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026049.h25v07.061.2026071114524",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "4ee8781f010e65ba81a89a4c5a74cae7ccef882d6c18fd5528cd4479afaafec3"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026065.h25v07.061.2026083115304",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "08bdd7f6bb7dd73a26b0cb891103fa055697f20a746ecea27fa4a06835d06cf8"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026081.h25v07.061.2026097235619",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3efd04fa468769ce2d016b412ca5a5ab6f7265a1f8e0d53eb5326b4041502f3a"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026097.h25v07.061.2026115001610",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "6822306eb2fb6653b372adc54f720291e8d532c802b81fbbbe8ed0e77d46ba29"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2025353.h24v07.061.2026005201200",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "55a4122ed07db8a9d39b658bf673ceacac0536e8ec1ffcf0a269b5a5fd893057"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026001.h24v07.061.2026019191957",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "e692e3bd6325e8b10c4321f8854c0086bd3e63f5cd2421227391ccc4520d66f9"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026017.h24v07.061.2026034003309",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "25185fc5f4613835c5c491acdd6a1f572842af59bd09297ef61a4cdf34d0b9e6"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026033.h24v07.061.2026051100224",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "9e131d296899b653f5bc0e0a031d691c12fb3b85ced07804249c9df82d317041"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026049.h24v07.061.2026071114450",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "869e0495a5a347dd755ce16402ae68b0afec332158ebf7dff131cb9bbf50cfe5"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026065.h24v07.061.2026083115051",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "4a0c3fc2fd5402d666a55c73370ad581e0489a16ad8d37ef301ca28f518dd379"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026081.h24v07.061.2026097235924",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "a3a523d02ed3598e61865031d80cc36cbf751a6c7622d8a647d8823b320c6aac"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026097.h24v07.061.2026115000927",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "4a4d85345dd8d793f4dbf4cfc97657dd5462e68a0a942350e2bdd6c3b6617155"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2025353.h24v07.061.2026005201200",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "fcb6c3f83470f21ad029865f8be661022687cfd14b46de04e6ccb6a8d3d3b983"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026001.h24v07.061.2026019191957",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "b21c959951ed689d45d836e17e12f94c1befabdcc525c75156a0b3d5e0b06e99"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026017.h24v07.061.2026034003309",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "f5993e8609c7dba823bb98e59e0ad6d279f283af5a692b0caa4c247b80719ac9"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026033.h24v07.061.2026051100224",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "b08cfba07e1132a6ff7ba6e1bb9ff85ecbeaed58e17ea2d83fa12620f1cf417e"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026049.h24v07.061.2026071114450",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "f6b1eb0dc4cb7a97b4707949e2b1d160aba6c228a1cc08e88a780fd1b365796d"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026065.h24v07.061.2026083115051",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3800d5d749fb740f8695e2cf6fe7af3b282a07aac8c24223f2fbc64e5a3eccef"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026081.h24v07.061.2026097235924",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "d9a04bb3c600a650e1457dc6a534fa3271b43d46a2d853e498d73e887b8b44f1"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026097.h24v07.061.2026115000927",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "8b7426c32cae5aa61ceec4bbb75d4e7ad410342db2138deddb397e39af9672b8"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2025353.h24v05.061.2026005201710",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "df9be4273d5e0fbfd0f384a076f211f6beebcbf98826786864e4a1caf58a1718"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026001.h24v05.061.2026019192023",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "9be4bedba42bd4c7b9ef97d0a4eee784417db1608a6273e68395a146416f7bcc"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026017.h24v05.061.2026034011144",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "57967c30f418ba0f5ab5224782fbac510f0f43499255ffe5f3f41a7d9fad5a54"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026033.h24v05.061.2026051100639",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "ca2db00a78a1b738258603b626057222a8a57802c51cc7be209844a170ab81c6"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026049.h24v05.061.2026071114505",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "070eb8698c90eb601170a02f307cde03793bafb86155f97ab2db23f82ed04b78"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026065.h24v05.061.2026083115145",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "9e624f6be790e9dace4691d5062aef2bf232d7dd92095ebb0501fbe798298bd3"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026081.h24v05.061.2026098001134",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "f6f51ba304fcfa81ef70f8c849f6ad8e474c7d56000197e6ae9952b2f011ece5"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026097.h24v05.061.2026115002153",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "b699b60d607e562bfc39b59d7264084d3239533ccbd571778cbe3cfc4a95efda"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2025353.h24v05.061.2026005201710",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "8d9d02b72444fa95673b2983877bd86d4ef7ddee05391ff08bd7aea8935d0a35"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026001.h24v05.061.2026019192023",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "e57a0ab3732ceb5408cce70355d23b4a7e8d9031f18db2d355f00b763866e423"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026017.h24v05.061.2026034011144",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "6ad866ed2da80d77ea010219fc00b5901723fb6c37a232a134d32cc0bacfc451"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026033.h24v05.061.2026051100639",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "d07fba95894563346666e07f7fd4706ab6fd58abfd99710934c65e2cc21268b5"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026049.h24v05.061.2026071114505",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "8c4929d014e8fc52d4d504f30b6afc6d26a3f49332cb357d3d07e0f282413bc1"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026065.h24v05.061.2026083115145",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "aa479e0e604d08a874cb4e7757ad947d51468df9cbc1fc502b27df82bbd1f1ff"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026081.h24v05.061.2026098001134",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "bc8729fa3d4923873fefda09613978b75b2044dbd04e0b4922187191f89a4eb4"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026097.h24v05.061.2026115002153",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "8d4f7dba42e0a707b149a264e81a1b3476781760511501747f3349c2cb0947da"
+  }
+]
