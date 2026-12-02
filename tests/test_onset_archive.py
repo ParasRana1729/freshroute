@@ -732,3 +732,17 @@ def test_crop_incidence_only_uses_resolved_transitions_and_keeps_unpaired_report
         day["onsets"],
         day["normal_count"],
     ) == (2, 1, 1, 1)
+
+
+def test_joint_movement_crossings_preserve_dependence_and_boundary_ties():
+    import numpy as np
+    from scripts.onset_joint_movements import CrossingTable, cells
+
+    motion = np.array([[0.05, 0.05], [0.10, 0.10], [0.05, 0.10]])
+    assert len(set(cells(motion))) == 1
+    joint, arrival, price = CrossingTable(motion).crossings(
+        np.array([0.05, 0.10, 0.11]), np.array([0.05, 0.10, 0.10])
+    )
+    np.testing.assert_allclose(joint, [1, 1 / 3, 0])
+    np.testing.assert_allclose(arrival, [1, 1 / 3, 0])
+    np.testing.assert_allclose(price, [1, 2 / 3, 2 / 3])

@@ -39,6 +39,7 @@ def run(
     sequence_dir=None,
     decisions_output=None,
     crop_incidence=None,
+    movement_dir=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -52,8 +53,13 @@ def run(
             pl.read_parquet(source_dir / f"neural_{end}.parquet"),
         )
 
-        if sequence_dir:
-            heads = pl.read_parquet(sequence_dir / f"sequence_{end}.parquet")
+        for head_dir, prefix, joint in (
+            (sequence_dir, "sequence", "seq_joint"),
+            (movement_dir, "movement", "movement_joint"),
+        ):
+            if head_dir is None:
+                continue
+            heads = pl.read_parquet(head_dir / f"{prefix}_{end}.parquet")
             frame = frame.join(
                 heads,
                 on=cohort.IDENTITY,
@@ -61,8 +67,8 @@ def run(
                 validate="1:1",
                 maintain_order="left",
             )
-            if frame["seq_joint"].null_count():
-                raise ValueError("Missing chronological sequence forecast")
+            if frame[joint].null_count():
+                raise ValueError(f"Missing chronological {prefix} forecast")
         if transfer_scores:
             from scripts.onset_legacy_transfer import attach
 
@@ -162,7 +168,7 @@ def run(
         for name in features
         if name not in categories
         and not name.startswith(
-            ("scenario_", "component_", "transfer_", "weather_", "seq_")
+            ("scenario_", "component_", "transfer_", "weather_", "seq_", "movement_")
         )
     ]
     x = fit.select(features).to_pandas()
@@ -398,6 +404,7 @@ def run(
             else {}
         ),
         **({"sequence_calendar_days": 21} if sequence_dir else {}),
+        **({"joint_movement_cells": 25} if movement_dir else {}),
         **stability,
         **incidence,
         "fresh_test": None,
@@ -494,6 +501,11 @@ if __name__ == "__main__":
         type=Path,
         help="Calibrate the selected blend with pre-month crop-day incidence forecasts",
     )
+    parser.add_argument(
+        "--movement-dir",
+        type=Path,
+        help="Add pre-month joint rank movement distribution heads to CatBoost",
+    )
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -519,6 +531,7 @@ if __name__ == "__main__":
         args.sequence_dir,
         args.decisions_output,
         args.crop_incidence,
+        args.movement_dir,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])
