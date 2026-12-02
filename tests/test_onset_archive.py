@@ -821,3 +821,15 @@ def test_directed_market_links_recover_lag_and_ignore_later_reports():
     first = fold(data, 80, 85).filter(pl.col("d") == 80)
     altered = data.filter(pl.col("d") <= 80)
     assert first.equals(fold(altered, 80, 85))
+
+
+def test_harvest_advisory_requires_named_action_place_and_crop():
+    from scripts.onset_harvest_advisory import instructions
+
+    assert instructions("➢ In Manipur, harvest mature onion before rain. Drain wheat fields.") == {
+        ("MANIPUR", "ONION")
+    }
+    assert not instructions("➢ In West Madhya Pradesh, harvest wheat immediately.")
+    assert not instructions("➢ In Bihar, store harvested wheat in safe places.")
+    assert not instructions("➢ In Bihar, postpone harvesting wheat.")
+    assert not instructions("➢ In Bihar, harvest green gram before rain.")

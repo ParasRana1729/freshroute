@@ -43,6 +43,7 @@ def run(
     yard_activity=None,
     market_links=None,
     shuffled_links=False,
+    harvest_events=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -309,6 +310,23 @@ def run(
                 calibration, april, selected_cal, score, crop_incidence
             )
         }
+    if harvest_events:
+        if full_march:
+            raise ValueError("Select advisory adjustments on March only")
+        from scripts.onset_harvest_advisory import replay as replay_harvest
+
+        selected_cal = (1 - candidate["share"]) * light_cal + candidate[
+            "share"
+        ] * cat_cal[candidate["trees"]]
+        incidence["harvest_advisory"] = replay_harvest(
+            calibration,
+            april,
+            selected_cal,
+            score,
+            candidate["cuts"],
+            directory,
+            harvest_events,
+        )
     if decisions_output:
         if full_march:
             raise ValueError(
@@ -564,6 +582,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--market-links", type=Path)
     parser.add_argument("--shuffled-links", action="store_true")
+    parser.add_argument("--harvest-events", type=Path)
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -593,6 +612,7 @@ if __name__ == "__main__":
         args.yard_activity,
         args.market_links,
         args.shuffled_links,
+        args.harvest_events,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

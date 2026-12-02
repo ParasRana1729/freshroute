@@ -1,0 +1,1058 @@
+[
+  {
+    "date": "2026-02-01",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2001-02-2026.pdf",
+    "status": 200,
+    "sha256": "02c157d85deedc8e6e911c4c92d884929a0edf1be383594d6ecfc04af73c20a7",
+    "last_modified": "Sun, 01 Feb 2026 08:40:26 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-02",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2002-02-2026.pdf",
+    "status": 200,
+    "sha256": "a4f642e7b74ed15e016c8c1b850acf71e8edf149e60b63947915b1346abd8cf9",
+    "last_modified": "Mon, 02 Feb 2026 07:52:55 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1320 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-03",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2003-02-2026.pdf",
+    "status": 200,
+    "sha256": "e4d990426c08ac10944ea6ff24d82baa0d8dc99f94f8c5ed836eb4436fab49ff",
+    "last_modified": "Tue, 03 Feb 2026 07:50:28 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1320 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-04",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2004-02-2026.pdf",
+    "status": 200,
+    "sha256": "ab779f1f6617c26de2d0efa33be58929f23f951606f3c6f6aa721f0090034d1f",
+    "last_modified": "Wed, 04 Feb 2026 08:21:13 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1320 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-05",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2005-02-2026.pdf",
+    "status": 200,
+    "sha256": "824925dad4d131c5d8ee45510d0dfc2f964569f83c88e7ec63dd95418a02d246",
+    "last_modified": "Thu, 05 Feb 2026 07:47:29 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1320 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-06",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2006-02-2026.pdf",
+    "status": 200,
+    "sha256": "96c45867c485ae20c658f0b1a8e55e319ac20f8cf9ea4568e975e86b33a56611",
+    "last_modified": "Fri, 06 Feb 2026 07:10:25 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1245 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-07",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2007-02-2026.pdf",
+    "status": 200,
+    "sha256": "f6c1ae192c5166b771311980cb02a3ab246e0511aed2e36a24bd5e27e0542c10",
+    "last_modified": "Sat, 07 Feb 2026 07:17:21 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1245 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-08",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2008-02-2026.pdf",
+    "status": 200,
+    "sha256": "9115cc2ca37e1bb1293be3a174a0972236388e32a535d5b50d9731ef078f1dc1",
+    "last_modified": "Sun, 08 Feb 2026 07:26:02 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1245 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-09",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2009-02-2026.pdf",
+    "status": 200,
+    "sha256": "301b08b852c0f941be5058c3ec8cb0efa2ccccf8b7c0f2f99cba1023a84dd508",
+    "last_modified": "Mon, 09 Feb 2026 07:12:38 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1240 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-10",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2010-02-2026.pdf",
+    "status": 200,
+    "sha256": "930b84cb2f638a917404c47e14631b3aba46a600d73f64914cbdb14b0af46e68",
+    "last_modified": "Tue, 10 Feb 2026 06:52:11 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1215 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-11",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2011-02-2026.pdf",
+    "status": 200,
+    "sha256": "b17a4651313dd9105dc07dc15af0203e56ff84aeb53919d382a16f0c75d4e7fb",
+    "last_modified": "Wed, 11 Feb 2026 07:02:57 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1230 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-12",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2012-02-2026.pdf",
+    "status": 200,
+    "sha256": "3e14330d6b19344b1549b1513bab11563d7049dd36301bcfb2c92ff81c7d282a",
+    "last_modified": "Thu, 12 Feb 2026 07:17:05 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1245 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-13",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2013-02-2026.pdf",
+    "status": 200,
+    "sha256": "e6729ed931a129f1e25af861d99a98198683e6a194d3790d1ca3925d8be71b51",
+    "last_modified": "Fri, 13 Feb 2026 07:04:16 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1230 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-14",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2014-02-2026.pdf",
+    "status": 200,
+    "sha256": "9cb4e9c9b619a1576be4499c63cd35b63efa1c05a4f371f77c83167794373e7b",
+    "last_modified": "Sat, 14 Feb 2026 06:14:00 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1200 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-15",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2015-02-2026.pdf",
+    "status": 200,
+    "sha256": "ae3641fc1d9eb98b6c5b5dc4450427f4e26dd8ac68dc6a6ca5a93aed34aca407",
+    "last_modified": "Sun, 15 Feb 2026 07:59:55 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1315 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-16",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2016-02-2026.pdf",
+    "status": 200,
+    "sha256": "0bc62b8f49147aaa2ef29778d249ca10f810e9dd858905ede577de29c3de5cdb",
+    "last_modified": "Mon, 16 Feb 2026 08:35:50 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-17",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2017-02-2026.pdf",
+    "status": 200,
+    "sha256": "10429aea1069304ea849ff68249edc00b5b7ce19998588afee1eb8fe4d1f70f1",
+    "last_modified": "Tue, 17 Feb 2026 08:37:52 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1350 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-18",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2018-02-2026.pdf",
+    "status": 200,
+    "sha256": "8a2c6b5dd8d4d6586c0ad55637144521d2bda2ad268717cc0253ef3f21ab7b08",
+    "last_modified": "Wed, 18 Feb 2026 07:43:17 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1300 hours"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-19",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2019-02-2026.pdf",
+    "status": 200,
+    "sha256": "f8e177793e8a3d0aa872615b06d4d6cebc1051af66daf3ec21f110d60e966978",
+    "last_modified": "Thu, 19 Feb 2026 08:22:08 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-02-20",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2020-02-2026.pdf",
+    "status": 200,
+    "sha256": "39e81d335be7895bf707a46aa4aeb533129d2fd1dc324676d921a559a88cc42f",
+    "last_modified": "Fri, 20 Feb 2026 08:13:31 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-02-21",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2021-02-2026.pdf",
+    "status": 200,
+    "sha256": "ddf60811643adf0fefbff711dbc46550e1a0f86b04f21c31446cc2a94880b174",
+    "last_modified": "Sat, 21 Feb 2026 07:20:26 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1300 hours"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-02-22",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2022-02-2026.pdf",
+    "status": 200,
+    "sha256": "42eb8d1e8950ed2d799999d3b94e556b46870d243bc63965dff0ce2b0c63f5f4",
+    "last_modified": "Sun, 22 Feb 2026 07:43:21 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1300 hours"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-02-23",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2023-02-2026.pdf",
+    "status": 200,
+    "sha256": "e7b0dc258120c9e275b9370705cbc02dbb2d3a8c87f0fbc6fbe65e440d12dd4d",
+    "last_modified": "Mon, 23 Feb 2026 07:37:18 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1300 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-24",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2024-02-2026.pdf",
+    "status": 200,
+    "sha256": "0636ef1648c75197a5d3135f3f8b4342c6762a83d1f25a27cac0041187b86652",
+    "last_modified": "Tue, 24 Feb 2026 07:56:01 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-25",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2025-02-2026.pdf",
+    "status": 200,
+    "sha256": "fe4d219116d156fe87a66b0b73a125aa46ca6eee971cc6c3ae2d7136e2f8ed0a",
+    "last_modified": "Wed, 25 Feb 2026 07:56:38 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1300 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-26",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2026-02-2026.pdf",
+    "status": 200,
+    "sha256": "4ac8ab74ac75465fede2ece45c1ec3d40dd41c172cb3723f28d612831f8d23fe",
+    "last_modified": "Thu, 26 Feb 2026 08:15:04 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1340 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-27",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2027-02-2026.pdf",
+    "status": 200,
+    "sha256": "3de13dcece09d1908e76fae7347050def9a627f545139adf041c907eda94147c",
+    "last_modified": "Fri, 27 Feb 2026 07:49:31 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1315 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-02-28",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2028-02-2026.pdf",
+    "status": 200,
+    "sha256": "20da13668266d7f2bef0159cf36ae5126669946f829b3baaf392172b1ffebc70",
+    "last_modified": "Sat, 28 Feb 2026 08:06:13 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1320 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-03-01",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2001-03-2026.pdf",
+    "status": 200,
+    "sha256": "bd46ad8e5d4addd6b79873e24dadc8683b518302d6cf508c19fcdf5765fe8db7",
+    "last_modified": "Sun, 01 Mar 2026 08:10:27 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-03-02",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2002-03-2026.pdf",
+    "status": 200,
+    "sha256": "a102eeda51ab3a7d7073122e8e44c71012931da059ef6f32a422a7ebc1428015",
+    "last_modified": "Mon, 02 Mar 2026 07:15:18 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1300 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-03-03",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2003-03-2026.pdf",
+    "status": 200,
+    "sha256": "d74631b407a066bd40f4146a537a8a4899b7e4c4bacf35644ce0510ea7762516",
+    "last_modified": "Tue, 03 Mar 2026 08:12:10 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1315 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-03-04",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2004-03-2026%20%281%29.pdf",
+    "status": 200,
+    "sha256": "d2ca66f51efffdc1cf62d752ab40670478115c91c5e80a51191f2d6ac9ca71db",
+    "last_modified": "Wed, 04 Mar 2026 08:34:07 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1340 hours IST"
+    ],
+    "mentions_harvest": false
+  },
+  {
+    "date": "2026-03-05",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2005-03-2026.pdf",
+    "status": 200,
+    "sha256": "70c1780482286828c6565a9da3ee1736c10df245147a26d9c32db6329bafcfeb",
+    "last_modified": "Thu, 05 Mar 2026 08:44:22 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-06",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2006-03-2026.pdf",
+    "status": 200,
+    "sha256": "f5d9d60b00c7640ad800ecc0de4512770636222b8e39fe302f5f27338e7b2737",
+    "last_modified": "Fri, 06 Mar 2026 07:53:51 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1315 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-07",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2007-03-2026.pdf",
+    "status": 200,
+    "sha256": "95dbf1e2e1d8ae6fc4f87bedc40b2daf1696bd84595c04d72a51e44f100ef104",
+    "last_modified": "Sat, 07 Mar 2026 08:44:12 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1415 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-08",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2008-03-2026.pdf",
+    "status": 200,
+    "sha256": "9f70b6ede7581a84af981a8ed5608b01872b6ebc2cdb41cd5ba8a60dd07fc694",
+    "last_modified": "Sun, 08 Mar 2026 08:42:39 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1415 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-09",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2009-03-2026.pdf",
+    "status": 200,
+    "sha256": "283506fa07b082c8f20e54ba904ba48669e9b875688e8f1c4fa16224b55093b9",
+    "last_modified": "Mon, 09 Mar 2026 08:06:59 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-10",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2010-03-2026.pdf",
+    "status": 200,
+    "sha256": "c44c1909aceea3c4d894fdde93983712650a9892546e9e214403af90efb27e30",
+    "last_modified": "Tue, 10 Mar 2026 08:30:38 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-11",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2011-03-2026.pdf",
+    "status": 200,
+    "sha256": "62f310fea17910c5924b2c8193a73255d4e9df7b852dc9fd433a5646fa1b5ad8",
+    "last_modified": "Wed, 11 Mar 2026 08:08:32 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-12",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2012-03-2026.pdf",
+    "status": 200,
+    "sha256": "ab738ba25f3cf317250979e6508256a48cb5bcad29ee6a7a2df440071d814d28",
+    "last_modified": "Thu, 12 Mar 2026 08:05:50 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-13",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2013-03-2026.pdf",
+    "status": 200,
+    "sha256": "7abd54e386e68700acb2638b55ebcbf935064aa03d360e99c36405bc7c2de9b6",
+    "last_modified": "Fri, 13 Mar 2026 08:52:26 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1415 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-14",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2014-03-2026.pdf",
+    "status": 200,
+    "sha256": "4e37866cad2569f17d52265bdaffc3862e69b30bbdd3f7f9cbfe5b68424ba459",
+    "last_modified": "Sat, 14 Mar 2026 09:06:27 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1415 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-15",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2015-03-2026.pdf",
+    "status": 200,
+    "sha256": "813228ccd530ec1c8a65469cd6e1eaea57ab1ac3e22bb94545d68154a3395f11",
+    "last_modified": "Sun, 15 Mar 2026 08:39:31 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-16",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2016-03-2026.pdf",
+    "status": 200,
+    "sha256": "54148c21cc4a7b27268dfce40a01ae69fa63f6123af29bd001ea81e3f68ae15c",
+    "last_modified": "Mon, 16 Mar 2026 08:34:18 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-17",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2017-03-2026.pdf",
+    "status": 200,
+    "sha256": "1c5895be081357e1bacd8921a912acf75efba35ea2dfccf6f31c75d28aeff7e9",
+    "last_modified": "Tue, 17 Mar 2026 08:12:34 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-18",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2018-03-2026.pdf",
+    "status": 200,
+    "sha256": "205d8b2b70c6c48f9333b7953c386e4601b2e7060632a7a4121897e3bb768a2c",
+    "last_modified": "Wed, 18 Mar 2026 08:20:18 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-19",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2019-03-2026.pdf",
+    "status": 200,
+    "sha256": "18e60de4e5a2847faae6359a55fa9b9e9fefb0cc7aa9109e124bf0f1ebd938fb",
+    "last_modified": "Thu, 19 Mar 2026 08:40:39 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1410 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-20",
+    "url": "https://internal.imd.gov.in/press_release/20260320_pr_4825.pdf",
+    "status": 200,
+    "sha256": "46d3fc7f0eed17c22d6e2540bab8245bccae3f295e488250e61b0e35b3b59da1",
+    "last_modified": "Fri, 20 Mar 2026 08:22:46 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-21",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2021-03-2026.pdf",
+    "status": 200,
+    "sha256": "db3ff98bea5480fb7416ba696b02d719e2a9c718b6119c4244640b93f0a7f096",
+    "last_modified": "Sat, 21 Mar 2026 08:42:21 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-22",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2022-03-2026.pdf",
+    "status": 200,
+    "sha256": "14089e0b1173387915b225b67015806d4b88d14bf2354fe5bcb43c002ae2bf61",
+    "last_modified": "Sun, 22 Mar 2026 07:42:48 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1310 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-23",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2023-03-2026.pdf",
+    "status": 200,
+    "sha256": "66800434b128a14718529d81b8a3c3adf0b3776b388ccc91bc7c92a9a51abc7b",
+    "last_modified": "Mon, 23 Mar 2026 07:52:52 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1310 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-24",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2024-03-2026.pdf",
+    "status": 200,
+    "sha256": "306fcca1caeb0578007124668e8b95bb9b1e3ec22a9804acba56ea42a5a34a2c",
+    "last_modified": "Tue, 24 Mar 2026 08:14:38 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-25",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2025-03-2026.pdf",
+    "status": 200,
+    "sha256": "07badff1c847999fc3b2df994612af5be9773dab33468629392ec7288138185f",
+    "last_modified": "Wed, 25 Mar 2026 08:45:05 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-26",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2026-03-2026.pdf",
+    "status": 200,
+    "sha256": "764e02758722a93cb1ac5d21a22ca9c0d751f6dd45dfbfbaa7dd7dfdcaf22c6e",
+    "last_modified": "Thu, 26 Mar 2026 08:48:07 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-27",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2027-03-2026.pdf",
+    "status": 200,
+    "sha256": "a1a9bc36b23ac3e4ba48a3bcc919be0429c1bd55e0e7f8f5892b6d8b5bb7db50",
+    "last_modified": "Fri, 27 Mar 2026 08:38:31 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-28",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2028-03-2026.pdf",
+    "status": 200,
+    "sha256": "54be6e11e5ef8f09939399ce2556df8e27f938d675dde60be0c2c8e9964ae06e",
+    "last_modified": "Sat, 28 Mar 2026 08:56:34 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-29",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2029-03-2026.pdf",
+    "status": 200,
+    "sha256": "87b5b2683f58399642ad5217fedbbc230218352ca9d6219e61eeeb00e04d0a27",
+    "last_modified": "Sun, 29 Mar 2026 08:07:52 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-30",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2030-03-2026.pdf",
+    "status": 200,
+    "sha256": "dbb21730ded087faae2497e219914831ed4e25d3f3e5e0fadf02bad261f1c6ff",
+    "last_modified": "Mon, 30 Mar 2026 08:42:12 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-03-31",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2031-03-2026.pdf",
+    "status": 200,
+    "sha256": "050bbe5fb1882e02203f306cde48b6792bc5711258a8fa5ede8b8335f96136ee",
+    "last_modified": "Tue, 31 Mar 2026 08:51:07 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-01",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2001-04-2026.pdf",
+    "status": 200,
+    "sha256": "c0381d44c270cd75adc31130835bcf76ed06deb12c0fb1a988980bf8fb152c1c",
+    "last_modified": "Wed, 01 Apr 2026 07:56:49 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-02",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2002-04-2026.pdf",
+    "status": 200,
+    "sha256": "55e57deb2e0b863edbf0d4a1d8fb3fb63a0330c32433ebfe6605cd8abde10bfc",
+    "last_modified": "Thu, 02 Apr 2026 08:07:05 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-03",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2003-04-2026.pdf",
+    "status": 200,
+    "sha256": "1f0b62eb3793b52935cc36e44ad9b94d396b754bebad925e888890b73cc89446",
+    "last_modified": "Fri, 03 Apr 2026 08:44:59 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-04",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2004-04-2026.pdf",
+    "status": 200,
+    "sha256": "76b9b88b6324e47685fced712b67247f520e5f0a0c5e5c809275f62f67a01bb6",
+    "last_modified": "Sat, 04 Apr 2026 08:30:36 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-05",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2005-04-2026.pdf",
+    "status": 200,
+    "sha256": "7760b2eda6c8ac564e6f47c3bcb5d7c1fd80437974a7badb9a4bf9be4fcfcafc",
+    "last_modified": "Sun, 05 Apr 2026 08:01:41 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1315 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-06",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2006-04-2026.pdf",
+    "status": 200,
+    "sha256": "0d07d406c37feab3df12356eaa11a4ab87a0bb08053d2f3a03d5331fde50cb5f",
+    "last_modified": "Mon, 06 Apr 2026 08:28:57 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-07",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2007-04-2026.pdf",
+    "status": 200,
+    "sha256": "adeaf213ced55c0e5124c65c6272b58b79b660f7255e4b9ea3ce617a13eed5cb",
+    "last_modified": "Tue, 07 Apr 2026 08:25:15 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-08",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2008-04-2026.pdf",
+    "status": 200,
+    "sha256": "6e37cc067f2ceec945e8f9223f86ac1f48ee969a630a722643a436d6bbf26506",
+    "last_modified": "Wed, 08 Apr 2026 08:47:36 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-09",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2009-04-2026.pdf",
+    "status": 200,
+    "sha256": "5bc91bb546a1c5b1a880252dabf02b8a52ee55b86177f62302946f50345cc39a",
+    "last_modified": "Thu, 09 Apr 2026 08:25:40 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-10",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2010-04-2026.pdf",
+    "status": 200,
+    "sha256": "0955b4214b364ef4eb84c5da2f4713678b435cfb7ffe67d2d9af42079d7ac68a",
+    "last_modified": "Fri, 10 Apr 2026 08:01:26 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-11",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2011-04-2026.pdf",
+    "status": 200,
+    "sha256": "6b5adb124609528a192102be9b416da9306aba605e96a66465953f16b14e2e95",
+    "last_modified": "Sat, 11 Apr 2026 08:12:44 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-12",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2012-04-2026.pdf",
+    "status": 200,
+    "sha256": "be015ab70da4b1c74ce6db546f20173e75505f307eb023f62591e18040182b1c",
+    "last_modified": "Sun, 12 Apr 2026 08:42:55 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-13",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2013-04-2026.pdf",
+    "status": 200,
+    "sha256": "49223a5722702eb0cbf463cc8048f87f7ffed141597155ac6e7fdd1a85c6bc20",
+    "last_modified": "Mon, 13 Apr 2026 08:12:03 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-14",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2014-04-2026.pdf",
+    "status": 200,
+    "sha256": "2c90bd610c532368c32b8e96c246aab99da9ebc2d7725a9ba40ac0cda3a25c8c",
+    "last_modified": "Tue, 14 Apr 2026 08:46:24 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1415 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-15",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2015-04-2026.pdf",
+    "status": 200,
+    "sha256": "543de8db6c34124f43952309518f08268dd02c7077e312ee8da02b310b2607b7",
+    "last_modified": "Wed, 15 Apr 2026 08:22:26 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1415 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-16",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2016-04-2026.pdf",
+    "status": 200,
+    "sha256": "51108bc060258961c8db46877a3efdbd9a6f290be3381435e3d98a6eee9ebb5f",
+    "last_modified": "Thu, 16 Apr 2026 08:54:12 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-17",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2017-04-2026.pdf",
+    "status": 200,
+    "sha256": "1eb251a126cd5fea56dd26ecc38cc4f71f106b9f915cbb1365389efd2aada679",
+    "last_modified": "Fri, 17 Apr 2026 08:37:26 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-18",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2018-04-2026.pdf",
+    "status": 200,
+    "sha256": "6fcbc1fee67d0d84d22efd3ff0e627dc3a37e28fe9d83da1edcb11846ed43b94",
+    "last_modified": "Sat, 18 Apr 2026 08:33:44 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1400 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-19",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2019-04-2026.pdf",
+    "status": 200,
+    "sha256": "7e8d43e24b900cae337e57bd30c98b735babe7cfffb2bce17e89a6d97caf199c",
+    "last_modified": "Sun, 19 Apr 2026 08:32:52 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-20",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2020-04-2026.pdf",
+    "status": 200,
+    "sha256": "61f8a06292fffdbcbe69bc540ab77af2fe8a5f24fd6968335dfbdf5fc11c6525",
+    "last_modified": "Mon, 20 Apr 2026 09:22:32 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1445 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-21",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2021-04-2026.pdf",
+    "status": 200,
+    "sha256": "e0377ab400e85259933c2523fd8be3315cc42581c6092736153b2a5dfb7f3093",
+    "last_modified": "Tue, 21 Apr 2026 09:06:10 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1445 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-22",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2022-04-2026.pdf",
+    "status": 200,
+    "sha256": "d2f9c81afc801441084b2551660e1c4c87cb79c0f3e222b86c92a06305845f19",
+    "last_modified": "Wed, 22 Apr 2026 07:54:10 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1325 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-23",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2023-04-2026.pdf",
+    "status": 200,
+    "sha256": "41b36ff5c7e107cb40cba207e2e401f2b9ac8507545279fbf5c5ccae8091d800",
+    "last_modified": "Thu, 23 Apr 2026 08:20:26 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-24",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2024-04-2026.pdf",
+    "status": 200,
+    "sha256": "219aad510e67a5f9d1165c31067ae3395f4daeb48b1ab4d965d1da8a6f14085b",
+    "last_modified": "Fri, 24 Apr 2026 08:27:09 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-25",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2025-04-2026.pdf",
+    "status": 200,
+    "sha256": "ee002952931613555d47dbdb0fffca14d0958b4da482036ac60bf6f88af10ee9",
+    "last_modified": "Sat, 25 Apr 2026 08:33:42 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1330 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-26",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2026-04-2026.pdf",
+    "status": 200,
+    "sha256": "dbfdb8fa1ddbe3fc04492769d08ec15fd92161bd338eeb3fe50ba59a2980e2a2",
+    "last_modified": "Sun, 26 Apr 2026 08:22:28 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-27",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2027-04-2026.pdf",
+    "status": 200,
+    "sha256": "8c32cc8e2a4685f60e1a24aa0651e8ce3cc1b7683bda10949abae6783716cccb",
+    "last_modified": "Mon, 27 Apr 2026 08:20:35 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-28",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2028-04-2026.pdf",
+    "status": 200,
+    "sha256": "fbf89fd8148fde64e37f935be42598f75ea18e83d2df7c3521484473e648a9ea",
+    "last_modified": "Tue, 28 Apr 2026 08:26:50 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1345 hours IST"
+    ],
+    "mentions_harvest": true
+  },
+  {
+    "date": "2026-04-29",
+    "url": "https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2029-04-2026.pdf",
+    "status": 200,
+    "sha256": "f274d36df1ac7ca6823c114bb28861e46d1167dba1b54f46bd659825366be514",
+    "last_modified": "Wed, 29 Apr 2026 07:58:36 GMT",
+    "same_day_server_timestamp": true,
+    "issue_header": [
+      "Time of Issue: 1320 hours IST"
+    ],
+    "mentions_harvest": true
+  }
+]
