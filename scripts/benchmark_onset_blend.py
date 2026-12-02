@@ -44,6 +44,8 @@ def run(
     market_links=None,
     shuffled_links=False,
     harvest_events=None,
+    grade_allocation=None,
+    historical_allocation=False,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -73,6 +75,31 @@ def run(
             )
             if frame[joint].null_count():
                 raise ValueError(f"Missing chronological {prefix} forecast")
+        if grade_allocation:
+            prefix = (
+                "allocation_base_" if historical_allocation else "allocation_model_"
+            )
+            heads = pl.scan_parquet(grade_allocation).select(
+                *cohort.IDENTITY,
+                "allocation_total",
+                "allocation_retained",
+                "allocation_siblings",
+                pl.col(prefix + "share").alias("allocation_share"),
+                pl.col(prefix + "amount").alias("allocation_amount"),
+            )
+            frame = (
+                frame.lazy()
+                .join(
+                    heads,
+                    on=cohort.IDENTITY,
+                    how="left",
+                    validate="1:1",
+                    maintain_order="left",
+                )
+                .collect()
+            )
+            if frame["allocation_siblings"].null_count():
+                raise ValueError("Missing pre-month grade allocation")
         if market_links:
             from scripts.onset_yard_activity import CROP, KEY
 
@@ -203,6 +230,7 @@ def run(
                 "movement_",
                 "yard_",
                 "link_",
+                "allocation_",
             )
         )
     ]
@@ -474,6 +502,16 @@ def run(
             if market_links
             else {}
         ),
+        **(
+            {
+                "historical_allocation": historical_allocation,
+                "april_rows_with_siblings": int(
+                    (april["allocation_siblings"] > 0).sum()
+                ),
+            }
+            if grade_allocation
+            else {}
+        ),
         **stability,
         **incidence,
         "fresh_test": None,
@@ -583,6 +621,8 @@ if __name__ == "__main__":
     parser.add_argument("--market-links", type=Path)
     parser.add_argument("--shuffled-links", action="store_true")
     parser.add_argument("--harvest-events", type=Path)
+    parser.add_argument("--grade-allocation", type=Path)
+    parser.add_argument("--historical-allocation", action="store_true")
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -613,6 +653,8 @@ if __name__ == "__main__":
         args.market_links,
         args.shuffled_links,
         args.harvest_events,
+        args.grade_allocation,
+        args.historical_allocation,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

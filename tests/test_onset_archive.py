@@ -833,3 +833,32 @@ def test_harvest_advisory_requires_named_action_place_and_crop():
     assert not instructions("➢ In Bihar, store harvested wheat in safe places.")
     assert not instructions("➢ In Bihar, postpone harvesting wheat.")
     assert not instructions("➢ In Bihar, harvest green gram before rain.")
+
+
+def test_grade_allocation_reserves_new_grades_and_uses_past_reports():
+    from datetime import date
+    import numpy as np
+    from scripts.onset_grade_allocation import design, resolved, allocate
+
+    data = pl.DataFrame(
+        {
+            "d": [1, 1, 2, 2, 3],
+            "entity": [1, 2, 1, 3, 9],
+            "mkt_comm": [5, 5, 5, 5, 7],
+            "date": [date(2026, 1, i) for i in (1, 1, 2, 2, 3)],
+            "amount": [1.0, 3.0, 2.0, 6.0, 5.0],
+            "quote": [2.0, 4.0, 9.0, 4.0, 1.0],
+        }
+    )
+    frame = design(data)
+    past = frame.filter(pl.col("d") == 1)
+    assert past.equals(design(data.filter(pl.col("d") == 1)))
+    labels = resolved(frame).sort("entity")
+    assert labels["reports"].to_list() == [1, 0]
+    assert labels["next_share"].to_list() == [0.25, 0.0]
+    assert labels["retained"].to_list() == [0.25, 0.25]
+    shares, amount = allocate(
+        past, np.array([0.8, 0.2]), np.full(2, 0.25), np.full(2, 8.0)
+    )
+    np.testing.assert_allclose(shares, [0.2, 0.05])
+    np.testing.assert_allclose(np.expm1(amount).sum(), 2.0)
