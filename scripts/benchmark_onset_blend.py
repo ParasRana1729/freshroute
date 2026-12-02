@@ -41,6 +41,8 @@ def run(
     crop_incidence=None,
     movement_dir=None,
     yard_activity=None,
+    market_links=None,
+    shuffled_links=False,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -70,6 +72,24 @@ def run(
             )
             if frame[joint].null_count():
                 raise ValueError(f"Missing chronological {prefix} forecast")
+        if market_links:
+            from scripts.onset_yard_activity import CROP, KEY
+
+            ids = cohort.IDENTITY
+            keys = pl.scan_parquet(source_dir / "market_keys.parquet").select(
+                *ids, *CROP
+            )
+            prefix = "link_shuffled_" if shuffled_links else "link_learned_"
+            links = pl.scan_parquet(market_links).select(
+                *KEY, pl.selectors.starts_with(prefix)
+            )
+            frame = (
+                frame.lazy()
+                .join(keys, on=ids, how="left", validate="1:1", maintain_order="left")
+                .join(links, on=KEY, how="left", validate="m:1", maintain_order="left")
+                .drop(CROP)
+                .collect()
+            )
         if yard_activity:
             from scripts.onset_yard_activity import attach as attach_yard
 
@@ -181,6 +201,7 @@ def run(
                 "seq_",
                 "movement_",
                 "yard_",
+                "link_",
             )
         )
     ]
@@ -423,6 +444,18 @@ def run(
             if yard_activity
             else {}
         ),
+        **(
+            {
+                "link_control": shuffled_links,
+                "april_link_coverage": april.select(
+                    pl.any_horizontal(
+                        pl.selectors.starts_with("link_").is_not_null()
+                    ).sum()
+                ).item(),
+            }
+            if market_links
+            else {}
+        ),
         **stability,
         **incidence,
         "fresh_test": None,
@@ -529,6 +562,8 @@ if __name__ == "__main__":
         type=Path,
         help="Other crops in the same yard on the feature day",
     )
+    parser.add_argument("--market-links", type=Path)
+    parser.add_argument("--shuffled-links", action="store_true")
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -556,6 +591,8 @@ if __name__ == "__main__":
         args.crop_incidence,
         args.movement_dir,
         args.yard_activity,
+        args.market_links,
+        args.shuffled_links,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

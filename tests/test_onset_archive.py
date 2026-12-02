@@ -792,3 +792,32 @@ def test_yard_activity_uses_only_other_crops_and_past_matching_weekdays():
         build(changed).filter(key)["yard_volume_deviation"].item(),
         row["yard_volume_deviation"].item(),
     )
+
+
+def test_directed_market_links_recover_lag_and_ignore_later_reports():
+    import numpy as np
+    from scripts.onset_market_links import edges, fold
+
+    rng = np.random.default_rng(104)
+    history = rng.normal(size=(85, 8))
+    history[1:, 1] = history[:-1, 0]
+    learned, shuffled, weights = edges(history[:80], np.arange(8), rng)
+    assert learned[1][0] == 0
+    assert weights[1][0] > 0.65
+    assert all(
+        j not in idx for links in (learned, shuffled) for j, idx in enumerate(links)
+    )
+    assert [len(x) for x in learned] == [len(x) for x in shuffled]
+    data = pl.DataFrame(
+        {
+            "d": np.repeat(np.arange(85), 8),
+            "state_name": "s",
+            "market_center_name": np.tile([str(i) for i in range(8)], 85),
+            "commodity_name": "c",
+            "arrival": history.ravel(),
+            "price": history.ravel(),
+        }
+    )
+    first = fold(data, 80, 85).filter(pl.col("d") == 80)
+    altered = data.filter(pl.col("d") <= 80)
+    assert first.equals(fold(altered, 80, 85))
