@@ -49,6 +49,7 @@ def run(
     exact_hurdle=None,
     direct_hurdle=False,
     procurement_events=None,
+    family_pressure=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -121,7 +122,7 @@ def run(
             )
             if frame["allocation_siblings"].null_count():
                 raise ValueError("Missing pre-month grade allocation")
-        if market_links:
+        if market_links or family_pressure:
             from scripts.onset_yard_activity import CROP, KEY
 
             ids = cohort.IDENTITY
@@ -129,7 +130,9 @@ def run(
                 *ids, *CROP
             )
             prefix = "link_shuffled_" if shuffled_links else "link_learned_"
-            links = pl.scan_parquet(market_links).select(
+            if family_pressure:
+                prefix = "family_relative_"
+            links = pl.scan_parquet(family_pressure or market_links).select(
                 *KEY, pl.selectors.starts_with(prefix)
             )
             frame = (
@@ -250,6 +253,7 @@ def run(
                 "seq_",
                 "movement_",
                 "yard_",
+                "family_relative_",
                 "link_",
                 "allocation_",
                 "hurdle_",
@@ -547,6 +551,11 @@ def run(
             if exact_hurdle
             else {}
         ),
+        **(
+            {"april_family_coverage": april["family_relative_price"].count()}
+            if family_pressure
+            else {}
+        ),
         **stability,
         **incidence,
         "fresh_test": None,
@@ -661,7 +670,10 @@ if __name__ == "__main__":
     parser.add_argument("--exact-hurdle", type=Path)
     parser.add_argument("--direct-hurdle", action="store_true")
     parser.add_argument("--procurement-events", type=Path)
+    parser.add_argument("--family-pressure", type=Path)
     args = parser.parse_args()
+    if args.family_pressure and args.market_links:
+        parser.error("Run each peer comparison separately")
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
     if args.weather_location_only and not args.weather_scores:
@@ -696,6 +708,7 @@ if __name__ == "__main__":
         args.exact_hurdle,
         args.direct_hurdle,
         args.procurement_events,
+        args.family_pressure,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])
