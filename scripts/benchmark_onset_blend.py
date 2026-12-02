@@ -40,6 +40,7 @@ def run(
     decisions_output=None,
     crop_incidence=None,
     movement_dir=None,
+    yard_activity=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -69,6 +70,10 @@ def run(
             )
             if frame[joint].null_count():
                 raise ValueError(f"Missing chronological {prefix} forecast")
+        if yard_activity:
+            from scripts.onset_yard_activity import attach as attach_yard
+
+            frame = attach_yard(frame, source_dir, yard_activity)
         if transfer_scores:
             from scripts.onset_legacy_transfer import attach
 
@@ -168,7 +173,15 @@ def run(
         for name in features
         if name not in categories
         and not name.startswith(
-            ("scenario_", "component_", "transfer_", "weather_", "seq_", "movement_")
+            (
+                "scenario_",
+                "component_",
+                "transfer_",
+                "weather_",
+                "seq_",
+                "movement_",
+                "yard_",
+            )
         )
     ]
     x = fit.select(features).to_pandas()
@@ -405,6 +418,11 @@ def run(
         ),
         **({"sequence_calendar_days": 21} if sequence_dir else {}),
         **({"joint_movement_cells": 25} if movement_dir else {}),
+        **(
+            {"april_with_other_yard_crops": int((april["yard_other_crops"] > 0).sum())}
+            if yard_activity
+            else {}
+        ),
         **stability,
         **incidence,
         "fresh_test": None,
@@ -506,6 +524,11 @@ if __name__ == "__main__":
         type=Path,
         help="Add pre-month joint rank movement distribution heads to CatBoost",
     )
+    parser.add_argument(
+        "--yard-activity",
+        type=Path,
+        help="Other crops in the same yard on the feature day",
+    )
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -532,6 +555,7 @@ if __name__ == "__main__":
         args.decisions_output,
         args.crop_incidence,
         args.movement_dir,
+        args.yard_activity,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

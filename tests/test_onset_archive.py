@@ -746,3 +746,49 @@ def test_joint_movement_crossings_preserve_dependence_and_boundary_ties():
     np.testing.assert_allclose(joint, [1, 1 / 3, 0])
     np.testing.assert_allclose(arrival, [1, 1 / 3, 0])
     np.testing.assert_allclose(price, [1, 2 / 3, 2 / 3])
+
+
+def test_yard_activity_uses_only_other_crops_and_past_matching_weekdays():
+    import math
+    from datetime import date
+    from scripts.onset_yard_activity import build
+
+    reports = pl.DataFrame(
+        [
+            ("focal", 1, 10, 20),
+            ("peer", 1, 20, 40),
+            ("gone", 1, 7, 10),
+            ("focal", 8, 40, 35),
+            ("peer", 8, 40, 20),
+            ("focal", 15, 40000, 35000),
+            ("peer", 15, 1, 10000),
+        ],
+        schema=["commodity_name", "day", "arrival", "modal_price"],
+        orient="row",
+    ).with_columns(
+        pl.lit("s").alias("state_name"),
+        pl.lit("m").alias("market_center_name"),
+        pl.date(2026, 1, pl.col("day")).alias("date"),
+    )
+    key = (pl.col("commodity_name") == "focal") & (
+        pl.col("d") == (date(2026, 1, 8) - date(1970, 1, 1)).days
+    )
+    row = build(reports).filter(key)
+    assert row["yard_other_crops"].item() == 1
+    assert row["yard_crop_count_deviation"].item() == -1
+    assert row["yard_volume_breadth"].item() == row["yard_price_breadth"].item() == 1
+
+    assert math.isclose(
+        row["yard_volume_deviation"].item(), math.log(41 / 21), abs_tol=5e-9
+    )
+    assert math.isclose(row["yard_price_deviation"].item(), math.log(0.5), abs_tol=5e-9)
+    changed = reports.filter(pl.col("day") <= 8).with_columns(
+        pl.when(pl.col("commodity_name") == "focal")
+        .then(9999)
+        .otherwise(pl.col("arrival"))
+        .alias("arrival")
+    )
+    assert math.isclose(
+        build(changed).filter(key)["yard_volume_deviation"].item(),
+        row["yard_volume_deviation"].item(),
+    )
