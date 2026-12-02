@@ -7,7 +7,6 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
-from lightgbm import LGBMClassifier, LGBMRegressor
 
 from scripts import prepare_onset_archive as prep
 
@@ -103,6 +102,8 @@ def allocate(frame, weights, retained, total):
 
 
 def forecast(rows, start, stop):
+    from lightgbm import LGBMClassifier, LGBMRegressor
+
     train = resolved(rows.filter(pl.col("date") < start))
     future = rows.filter(pl.col("date").is_between(start, stop, closed="left"))
     groups = train.unique(subset=GROUP, keep="first").sort(GROUP)
