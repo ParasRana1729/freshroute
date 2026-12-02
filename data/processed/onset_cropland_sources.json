@@ -1,0 +1,596 @@
+{
+  "UTTAR PRADESH": {
+    "records": [
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2025353.h25v06.061.2026005201718",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-01-06T12:15:50.917000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2026001.h25v06.061.2026019191759",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-01-20T11:21:55.124000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2026017.h25v06.061.2026034004117",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-02-03T20:05:32.366000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2026033.h25v06.061.2026051100322",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-02-20T22:48:26.337000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 285,
+        "ndvi": 0.5728
+      },
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2026049.h25v06.061.2026071114538",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-03-13T10:17:52.969000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 501,
+        "ndvi": 0.4217
+      },
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2026065.h25v06.061.2026083115137",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-03-24T22:22:41.127000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 32,
+        "ndvi": 0.37625
+      },
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2026081.h25v06.061.2026097235017",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-04-08T12:02:42.334000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.3944
+      },
+      {
+        "state": "UTTAR PRADESH",
+        "granule": "MOD13Q1.A2026097.h25v06.061.2026115001752",
+        "mask": "MCD12Q1.A2023001.h25v06.061.2024252132116",
+        "available": "2026-04-25T19:40:42.888000+05:30",
+        "mask_available": "2025-11-17T15:01:02.667000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.5171
+      }
+    ],
+    "hashes": {
+      "250m_16_days_NDVI.json": "ffad9d55ec33193de1d5499783eff55145ac107048bb859670e40b2581e181a5",
+      "250m_16_days_pixel_reliability.json": "b502cf980a6d3cb7167a73b353cce579a4ac2418d83f17b02bc9e6170dd20899",
+      "LC_Type1.json": "b57ec2774e843eb8451f1b03820c61e054a215fe4d8eecaf8f47daf53230656c",
+      "MCD12Q1.json": "bbc398557badc978f7238dc3ddef61275cb363131bf9c52fb4f08d7c3fa6198e",
+      "MOD13Q1.json": "a71eceff144218be2f2bd29afa26e3be90e0b6263178c34bc21c0c47136b0303"
+    }
+  },
+  "MADHYA PRADESH": {
+    "records": [
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2025353.h24v06.061.2026005201651",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-01-06T12:16:00.178000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 116,
+        "ndvi": 0.55575
+      },
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2026001.h24v06.061.2026019191850",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-01-20T11:23:22.804000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2026017.h24v06.061.2026034005258",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-02-03T20:04:36.568000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2026033.h24v06.061.2026051100313",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-02-20T22:22:22.149000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2026049.h24v06.061.2026071114512",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-03-13T11:17:50.766000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 411,
+        "ndvi": 0.5152
+      },
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-03-24T22:21:45.263000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.3975
+      },
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2026081.h24v06.061.2026097235009",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-04-08T12:01:39.827000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.2832
+      },
+      {
+        "state": "MADHYA PRADESH",
+        "granule": "MOD13Q1.A2026097.h24v06.061.2026115000956",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-04-25T19:15:38.382000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.2621
+      }
+    ],
+    "hashes": {
+      "250m_16_days_NDVI.json": "ea080b83b34fdd53dc53dd27918037b0c3eac6e484b7970dc858b7af265939d5",
+      "250m_16_days_pixel_reliability.json": "16e02eee271e8c399c12b5b499b092f8ff9087565bccc1df8a168f223cf6bbcc",
+      "LC_Type1.json": "4159d0d8ac616c540846f1c4d06dd58f52166b201f389a04a81b656b1a46d8fe",
+      "MCD12Q1.json": "4da121bc41e0f6f9e7b39daa7bffc87240468bbf656f6c5b80f8fac9372d4a88",
+      "MOD13Q1.json": "fa43ef7c1e10d4cdbb22764c390abbc5694b8164c0826d27021e96076af10963"
+    }
+  },
+  "TAMIL NADU": {
+    "records": [
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2025353.h25v07.061.2026005201706",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-01-06T12:16:09.535000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2026001.h25v07.061.2026019191726",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-01-20T11:15:38.841000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2026017.h25v07.061.2026034010219",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-02-03T20:05:12.608000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 229,
+        "ndvi": 0.5225
+      },
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2026033.h25v07.061.2026051100618",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-02-20T23:14:20.532000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 72,
+        "ndvi": 0.45055
+      },
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2026049.h25v07.061.2026071114524",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-03-13T10:45:46.982000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2026065.h25v07.061.2026083115304",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-03-24T23:25:37.665000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2026081.h25v07.061.2026097235619",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-04-08T12:10:42.480000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 349,
+        "ndvi": 0.4948
+      },
+      {
+        "state": "TAMIL NADU",
+        "granule": "MOD13Q1.A2026097.h25v07.061.2026115001610",
+        "mask": "MCD12Q1.A2023001.h25v07.061.2024252132124",
+        "available": "2026-04-25T19:12:37.157000+05:30",
+        "mask_available": "2025-11-17T15:01:02.123000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      }
+    ],
+    "hashes": {
+      "250m_16_days_NDVI.json": "eb8cea772f6a25ca80247165459ff428f0842776bca4e2768647d69d6409d9f1",
+      "250m_16_days_pixel_reliability.json": "5eea766865bb748f4bb19118f339e5bae04dae094f18ac61af4875d7867c7898",
+      "LC_Type1.json": "c7b635a22d7c7a824ead0569b47442f066fd87d8d1e38d63130ddb37dad4183c",
+      "MCD12Q1.json": "223a23b60b841df3b611e43bd4620d5e359a9bd9f412394d24d29d264cbd1df8",
+      "MOD13Q1.json": "6c6b4a1731ff32302f77b4d138fa82884f2e87ebe0d4bb9aee0355c0e15d51d7"
+    }
+  },
+  "MAHARASHTRA": {
+    "records": [
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2025353.h24v07.061.2026005201200",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-01-06T12:05:48.611000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 384,
+        "ndvi": 0.41505
+      },
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2026001.h24v07.061.2026019191957",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-01-20T11:21:45.664000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 362,
+        "ndvi": 0.35165
+      },
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2026017.h24v07.061.2026034003309",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-02-03T20:54:22.069000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 314,
+        "ndvi": 0.33635
+      },
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2026033.h24v07.061.2026051100224",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-02-20T22:26:10.412000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 304,
+        "ndvi": 0.29585
+      },
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2026049.h24v07.061.2026071114450",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-03-13T09:03:38.092000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 597,
+        "ndvi": 0.3067
+      },
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2026065.h24v07.061.2026083115051",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-03-24T22:54:31.625000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 597,
+        "ndvi": 0.2838
+      },
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2026081.h24v07.061.2026097235924",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-04-08T11:39:31.203000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 368,
+        "ndvi": 0.34905
+      },
+      {
+        "state": "MAHARASHTRA",
+        "granule": "MOD13Q1.A2026097.h24v07.061.2026115000927",
+        "mask": "MCD12Q1.A2023001.h24v07.061.2024252131708",
+        "available": "2026-04-25T19:35:32.501000+05:30",
+        "mask_available": "2025-11-17T14:59:03.614000+00:00",
+        "crop_pixels": 597,
+        "pixels": 625,
+        "good": 597,
+        "ndvi": 0.3659
+      }
+    ],
+    "hashes": {
+      "250m_16_days_NDVI.json": "08b4605adb6e34b9c65c320b7413fe2b4a655b1c0a3934effbd72bfb94b0d316",
+      "250m_16_days_pixel_reliability.json": "04de00accc8c08880bd6c74f5b3aead2c598ee44e1c5eb97e758cc875c009180",
+      "LC_Type1.json": "a0a98ed23e5a724e1d78d8675264d10c43711ba3266eb72102dd7551c8a4ffae",
+      "MCD12Q1.json": "13f8ade4171d3a7b0c733b6819367e05b7d3ca8d69f024597f96336bd0f4b7f5",
+      "MOD13Q1.json": "683046e684181db1d0c524e9afb442c9dc214b5cbbdcd0470962558eee5976a1"
+    }
+  },
+  "HARYANA": {
+    "records": [
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2025353.h24v05.061.2026005201710",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-01-06T12:14:51.655000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2026001.h24v05.061.2026019192023",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-01-20T11:31:35.224000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2026017.h24v05.061.2026034011144",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-02-03T20:04:03.917000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2026033.h24v05.061.2026051100639",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-02-20T23:34:30.384000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 0,
+        "ndvi": null
+      },
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2026049.h24v05.061.2026071114505",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-03-13T09:26:54.624000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 587,
+        "ndvi": 0.6469
+      },
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2026065.h24v05.061.2026083115145",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-03-24T22:55:44.806000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 619,
+        "ndvi": 0.5475
+      },
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2026081.h24v05.061.2026098001134",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-04-08T12:01:43.067000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 617,
+        "ndvi": 0.4776
+      },
+      {
+        "state": "HARYANA",
+        "granule": "MOD13Q1.A2026097.h24v05.061.2026115002153",
+        "mask": "MCD12Q1.A2023001.h24v05.061.2024252131630",
+        "available": "2026-04-25T19:56:43.650000+05:30",
+        "mask_available": "2025-11-17T14:56:01.371000+00:00",
+        "crop_pixels": 621,
+        "pixels": 625,
+        "good": 621,
+        "ndvi": 0.4158
+      }
+    ],
+    "hashes": {
+      "250m_16_days_NDVI.json": "6937417ae199cd1b62f2826c931c17ede6d7fbd542fbf7f065ad66ac85d9449f",
+      "250m_16_days_pixel_reliability.json": "1cd2f4771222b2dfc4c6e377b5fd1eb9bae94a814562cc132ceddc47b387a28e",
+      "LC_Type1.json": "b1cc381ae653407729c50fea3527666b945fce9dc2aec5eae6cbfd804c3801a2",
+      "MCD12Q1.json": "f57efdac9a801e9bc11bb9fc3f1d23669d3e506b52b8e75892a1e0186ed88148",
+      "MOD13Q1.json": "4a07961a49f4c0a2a1d677d00584b4ecf9d2416736440a611a447ed89d7e2523"
+    }
+  },
+  "GUJARAT": {
+    "records": [
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2025353.h24v06.061.2026005201651",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-01-06T12:16:00.178000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 236,
+        "ndvi": 0.7313
+      },
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2026001.h24v06.061.2026019191850",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-01-20T11:23:22.804000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 164,
+        "ndvi": 0.6284
+      },
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2026017.h24v06.061.2026034005258",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-02-03T20:04:36.568000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 68,
+        "ndvi": 0.7496
+      },
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2026033.h24v06.061.2026051100313",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-02-20T22:22:22.149000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 10,
+        "ndvi": 0.67305
+      },
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2026049.h24v06.061.2026071114512",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-03-13T11:17:50.766000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 569,
+        "ndvi": 0.3995
+      },
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-03-24T22:21:45.263000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.3635
+      },
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2026081.h24v06.061.2026097235009",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-04-08T12:01:39.827000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.3145
+      },
+      {
+        "state": "GUJARAT",
+        "granule": "MOD13Q1.A2026097.h24v06.061.2026115000956",
+        "mask": "MCD12Q1.A2023001.h24v06.061.2024252131638",
+        "available": "2026-04-25T19:15:38.382000+05:30",
+        "mask_available": "2025-11-17T14:51:02.130000+00:00",
+        "crop_pixels": 625,
+        "pixels": 625,
+        "good": 625,
+        "ndvi": 0.3059
+      }
+    ],
+    "hashes": {
+      "250m_16_days_NDVI.json": "2488bbd8a01107dbe4d9a8c3e6dba465a5afa11b4b1b8a74eb194e278c03670b",
+      "250m_16_days_pixel_reliability.json": "4645e9a5485f5fb6d4c24009b313dd28902aed3cfb7c42a90dc8d0ed282b127e",
+      "LC_Type1.json": "e07a47a556552fcedb625e9a77a5d76f7e7182fa87851645366cf865089aeccd",
+      "MCD12Q1.json": "cd812fe6a69203d02c108cd7a7d611c40ac5eab1203e10c1470faa9275a45251",
+      "MOD13Q1.json": "17fd24e2ec52b2188fdb980b864d49b0e9da08e06a77cd6ef903eefbe08f30a1"
+    }
+  }
+}

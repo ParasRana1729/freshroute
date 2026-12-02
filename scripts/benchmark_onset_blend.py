@@ -50,6 +50,8 @@ def run(
     direct_hurdle=False,
     procurement_events=None,
     family_pressure=None,
+    vegetation=None,
+    vegetation_control=False,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -146,6 +148,12 @@ def run(
             from scripts.onset_yard_activity import attach as attach_yard
 
             frame = attach_yard(frame, source_dir, yard_activity)
+        if vegetation:
+            from scripts.onset_issued_weather import attach as attach_vegetation
+
+            frame = attach_vegetation(frame, source_dir, vegetation)
+            if vegetation_control:
+                frame = frame.drop("vegetation_level", "vegetation_change")
         if transfer_scores:
             from scripts.onset_legacy_transfer import attach
 
@@ -254,6 +262,7 @@ def run(
                 "movement_",
                 "yard_",
                 "family_relative_",
+                "vegetation_",
                 "link_",
                 "allocation_",
                 "hurdle_",
@@ -556,6 +565,14 @@ def run(
             if family_pressure
             else {}
         ),
+        **(
+            {
+                "vegetation_control": vegetation_control,
+                "april_vegetation_coverage": april["vegetation_site"].count(),
+            }
+            if vegetation
+            else {}
+        ),
         **stability,
         **incidence,
         "fresh_test": None,
@@ -671,6 +688,8 @@ if __name__ == "__main__":
     parser.add_argument("--direct-hurdle", action="store_true")
     parser.add_argument("--procurement-events", type=Path)
     parser.add_argument("--family-pressure", type=Path)
+    parser.add_argument("--vegetation", type=Path)
+    parser.add_argument("--vegetation-control", action="store_true")
     args = parser.parse_args()
     if args.family_pressure and args.market_links:
         parser.error("Run each peer comparison separately")
@@ -709,6 +728,8 @@ if __name__ == "__main__":
         args.direct_hurdle,
         args.procurement_events,
         args.family_pressure,
+        args.vegetation,
+        args.vegetation_control,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])
