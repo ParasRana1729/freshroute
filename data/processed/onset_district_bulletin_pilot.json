@@ -1,0 +1,134 @@
+{
+  "pilot": [
+    {
+      "state": "Uttar Pradesh",
+      "district": "Agra",
+      "date": "2026-03-24",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Uttar+Pradesh&district=Agra&date=2026-03-24&language=English",
+      "status": 200,
+      "pdf": false,
+      "last_modified": null
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Agra",
+      "date": "2026-04-07",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Uttar+Pradesh&district=Agra&date=2026-04-07&language=English",
+      "status": 200,
+      "pdf": false,
+      "last_modified": null
+    },
+    {
+      "state": "Madhya Pradesh",
+      "district": "Indore",
+      "date": "2026-03-24",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Madhya+Pradesh&district=Indore&date=2026-03-24&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "33d9a163be332a5660414779bfd8847c296cf493abf0546d0880227ecaca4b8f"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "district": "Indore",
+      "date": "2026-04-07",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Madhya+Pradesh&district=Indore&date=2026-04-07&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "3057b8a943b1886784e2bfd6e392f440cef99aca46287ddd8bb8edeec389e662"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Coimbatore",
+      "date": "2026-03-24",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Tamil+Nadu&district=Coimbatore&date=2026-03-24&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "6a87039b1585c57cb8a7dd63da5bc6a3c4be614d0427343cbfc04eba1d042cab"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Coimbatore",
+      "date": "2026-04-07",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Tamil+Nadu&district=Coimbatore&date=2026-04-07&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "e0c369da247201be37ab87a807f846614c73f1b9c62340e529030ccbdd047043"
+    },
+    {
+      "state": "Maharashtra",
+      "district": "Pune",
+      "date": "2026-03-24",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Maharashtra&district=Pune&date=2026-03-24&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "2a6884d30aa3b9c9a08cdd43d65e79b814283b84e97d15fdf82d6ffda826b522"
+    },
+    {
+      "state": "Maharashtra",
+      "district": "Pune",
+      "date": "2026-04-07",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Maharashtra&district=Pune&date=2026-04-07&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "158ae08953e768bf42ca70571d11a65d028ad392b761083172ecd1254f31b23d"
+    },
+    {
+      "state": "Haryana",
+      "district": "Karnal",
+      "date": "2026-03-24",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Haryana&district=Karnal&date=2026-03-24&language=English",
+      "status": 200,
+      "pdf": false,
+      "last_modified": null
+    },
+    {
+      "state": "Haryana",
+      "district": "Karnal",
+      "date": "2026-04-07",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Haryana&district=Karnal&date=2026-04-07&language=English",
+      "status": 200,
+      "pdf": false,
+      "last_modified": null
+    },
+    {
+      "state": "Gujarat",
+      "district": "Rajkot",
+      "date": "2026-03-24",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Gujarat&district=Rajkot&date=2026-03-24&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "93b891014e20801638cf133c93d76286f9ce2cc9386485ac254e39364ee06aa3"
+    },
+    {
+      "state": "Gujarat",
+      "district": "Rajkot",
+      "date": "2026-04-07",
+      "url": "https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Gujarat&district=Rajkot&date=2026-04-07&language=English",
+      "status": 200,
+      "pdf": true,
+      "last_modified": null,
+      "sha256": "38d2ff91e9a6ffb13b13e124a70cf565c669ae9a21d2b9358377ca913be294e3"
+    }
+  ],
+  "university_copy": {
+    "url": "https://www.jau.in/storage/document/dynamic_document/ne_08_04_2026_to_12_04_2026_20260407_1338.pdf",
+    "sha256": "e62ff5238c48b7cb2cfdaf0e679ab4eaf37d3b5f6560c575664edd864b50eca0",
+    "last_modified": "Tue, 07 Apr 2026 12:06:28 GMT"
+  },
+  "scope": "All market-crop-date keys in sampled districts that returned a PDF, all April dates and crops, regardless of the actual content or timing. All other decisions frozen.",
+  "footprint": {
+    "national_rows": 359896,
+    "baseline_f1": 0.4756213392433117,
+    "sample_district_rows": 15529,
+    "covered_missed_onsets": 156,
+    "covered_false_alerts": 491,
+    "perfect_correction_f1": 0.49452532787871495
+  }
+}

@@ -36,6 +36,22 @@ def run(
     catchment_scores=None,
     catchment_count_only=False,
     threshold_stability=False,
+    sequence_dir=None,
+    decisions_output=None,
+    crop_incidence=None,
+    movement_dir=None,
+    yard_activity=None,
+    market_links=None,
+    shuffled_links=False,
+    harvest_events=None,
+    grade_allocation=None,
+    historical_allocation=False,
+    exact_hurdle=None,
+    direct_hurdle=False,
+    procurement_events=None,
+    family_pressure=None,
+    vegetation=None,
+    vegetation_control=False,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -49,6 +65,95 @@ def run(
             pl.read_parquet(source_dir / f"neural_{end}.parquet"),
         )
 
+        for head_dir, prefix, joint in (
+            (sequence_dir, "sequence", "seq_joint"),
+            (movement_dir, "movement", "movement_joint"),
+        ):
+            if head_dir is None:
+                continue
+            heads = pl.read_parquet(head_dir / f"{prefix}_{end}.parquet")
+            frame = frame.join(
+                heads,
+                on=cohort.IDENTITY,
+                how="left",
+                validate="1:1",
+                maintain_order="left",
+            )
+            if frame[joint].null_count():
+                raise ValueError(f"Missing chronological {prefix} forecast")
+        if exact_hurdle:
+            column = "hurdle_direct" if direct_hurdle else "hurdle_mixture"
+            heads = pl.scan_parquet(exact_hurdle).select(
+                *cohort.IDENTITY, pl.col(column).alias("hurdle_score")
+            )
+            frame = (
+                frame.lazy()
+                .join(
+                    heads,
+                    on=cohort.IDENTITY,
+                    how="left",
+                    validate="1:1",
+                    maintain_order="left",
+                )
+                .collect()
+            )
+            if frame["hurdle_score"].null_count():
+                raise ValueError("Missing pre-month exact-change forecast")
+        if grade_allocation:
+            prefix = (
+                "allocation_base_" if historical_allocation else "allocation_model_"
+            )
+            heads = pl.scan_parquet(grade_allocation).select(
+                *cohort.IDENTITY,
+                "allocation_total",
+                "allocation_retained",
+                "allocation_siblings",
+                pl.col(prefix + "share").alias("allocation_share"),
+                pl.col(prefix + "amount").alias("allocation_amount"),
+            )
+            frame = (
+                frame.lazy()
+                .join(
+                    heads,
+                    on=cohort.IDENTITY,
+                    how="left",
+                    validate="1:1",
+                    maintain_order="left",
+                )
+                .collect()
+            )
+            if frame["allocation_siblings"].null_count():
+                raise ValueError("Missing pre-month grade allocation")
+        if market_links or family_pressure:
+            from scripts.onset_yard_activity import CROP, KEY
+
+            ids = cohort.IDENTITY
+            keys = pl.scan_parquet(source_dir / "market_keys.parquet").select(
+                *ids, *CROP
+            )
+            prefix = "link_shuffled_" if shuffled_links else "link_learned_"
+            if family_pressure:
+                prefix = "family_relative_"
+            links = pl.scan_parquet(family_pressure or market_links).select(
+                *KEY, pl.selectors.starts_with(prefix)
+            )
+            frame = (
+                frame.lazy()
+                .join(keys, on=ids, how="left", validate="1:1", maintain_order="left")
+                .join(links, on=KEY, how="left", validate="m:1", maintain_order="left")
+                .drop(CROP)
+                .collect()
+            )
+        if yard_activity:
+            from scripts.onset_yard_activity import attach as attach_yard
+
+            frame = attach_yard(frame, source_dir, yard_activity)
+        if vegetation:
+            from scripts.onset_issued_weather import attach as attach_vegetation
+
+            frame = attach_vegetation(frame, source_dir, vegetation)
+            if vegetation_control:
+                frame = frame.drop("vegetation_level", "vegetation_change")
         if transfer_scores:
             from scripts.onset_legacy_transfer import attach
 
@@ -147,7 +252,22 @@ def run(
         name
         for name in features
         if name not in categories
-        and not name.startswith(("scenario_", "component_", "transfer_", "weather_"))
+        and not name.startswith(
+            (
+                "scenario_",
+                "component_",
+                "transfer_",
+                "weather_",
+                "seq_",
+                "movement_",
+                "yard_",
+                "family_relative_",
+                "vegetation_",
+                "link_",
+                "allocation_",
+                "hurdle_",
+            )
+        )
     ]
     x = fit.select(features).to_pandas()
     y = fit["y"].to_numpy()
@@ -239,6 +359,53 @@ def run(
         raise ValueError(
             "The April comparison failed to reproduce its published matched control"
         )
+    incidence = {}
+    if crop_incidence:
+        if full_march:
+            raise ValueError("Crop-incidence calibration requires March selection")
+        from scripts.onset_crop_incidence import replay
+
+        selected_cal = (1 - candidate["share"]) * light_cal + candidate[
+            "share"
+        ] * cat_cal[candidate["trees"]]
+        incidence = {
+            "crop_incidence": replay(
+                calibration, april, selected_cal, score, crop_incidence
+            )
+        }
+    for event_name, event_path in [
+        ("harvest_advisory", harvest_events),
+        ("procurement_announced", procurement_events),
+    ]:
+        if event_path is None:
+            continue
+        if full_march:
+            raise ValueError("Select advisory adjustments on March only")
+        from scripts.onset_harvest_advisory import replay as replay_harvest
+
+        selected_cal = (1 - candidate["share"]) * light_cal + candidate[
+            "share"
+        ] * cat_cal[candidate["trees"]]
+        incidence[event_name] = replay_harvest(
+            calibration,
+            april,
+            selected_cal,
+            score,
+            candidate["cuts"],
+            directory,
+            event_path,
+        )
+    if decisions_output:
+        if full_march:
+            raise ValueError(
+                "Export decisions from a model and thresholds fixed before April"
+            )
+        decisions = score >= alert_thresholds(
+            april["rule_state"].to_numpy(), candidate["cuts"]
+        )
+        april.select(*cohort.IDENTITY, "date").with_columns(
+            pl.Series("alert", decisions)
+        ).write_parquet(decisions_output)
     stability = {}
     if threshold_stability:
         if full_march:
@@ -356,7 +523,58 @@ def run(
             if catchment_scores
             else {}
         ),
+        **({"sequence_calendar_days": 21} if sequence_dir else {}),
+        **({"joint_movement_cells": 25} if movement_dir else {}),
+        **(
+            {"april_with_other_yard_crops": int((april["yard_other_crops"] > 0).sum())}
+            if yard_activity
+            else {}
+        ),
+        **(
+            {
+                "link_control": shuffled_links,
+                "april_link_coverage": april.select(
+                    pl.any_horizontal(
+                        pl.selectors.starts_with("link_").is_not_null()
+                    ).sum()
+                ).item(),
+            }
+            if market_links
+            else {}
+        ),
+        **(
+            {
+                "historical_allocation": historical_allocation,
+                "april_rows_with_siblings": int(
+                    (april["allocation_siblings"] > 0).sum()
+                ),
+            }
+            if grade_allocation
+            else {}
+        ),
+        **(
+            {
+                "exact_change_auxiliary": "direct" if direct_hurdle else "mixture",
+                "auxiliary_tree_budget": 480,
+            }
+            if exact_hurdle
+            else {}
+        ),
+        **(
+            {"april_family_coverage": april["family_relative_price"].count()}
+            if family_pressure
+            else {}
+        ),
+        **(
+            {
+                "vegetation_control": vegetation_control,
+                "april_vegetation_coverage": april["vegetation_site"].count(),
+            }
+            if vegetation
+            else {}
+        ),
         **stability,
+        **incidence,
         "fresh_test": None,
     }
 
@@ -436,7 +654,45 @@ if __name__ == "__main__":
         action="store_true",
         help="Replay median leave-one-March-day-out cuts for the same selected model",
     )
+    parser.add_argument(
+        "--sequence-dir",
+        type=Path,
+        help="Use pre-month temporal convolution predictions in CatBoost",
+    )
+    parser.add_argument(
+        "--decisions-output",
+        type=Path,
+        help="Export the March-selected April decisions without labels",
+    )
+    parser.add_argument(
+        "--crop-incidence",
+        type=Path,
+        help="Calibrate the selected blend with pre-month crop-day incidence forecasts",
+    )
+    parser.add_argument(
+        "--movement-dir",
+        type=Path,
+        help="Add pre-month joint rank movement distribution heads to CatBoost",
+    )
+    parser.add_argument(
+        "--yard-activity",
+        type=Path,
+        help="Other crops in the same yard on the feature day",
+    )
+    parser.add_argument("--market-links", type=Path)
+    parser.add_argument("--shuffled-links", action="store_true")
+    parser.add_argument("--harvest-events", type=Path)
+    parser.add_argument("--grade-allocation", type=Path)
+    parser.add_argument("--historical-allocation", action="store_true")
+    parser.add_argument("--exact-hurdle", type=Path)
+    parser.add_argument("--direct-hurdle", action="store_true")
+    parser.add_argument("--procurement-events", type=Path)
+    parser.add_argument("--family-pressure", type=Path)
+    parser.add_argument("--vegetation", type=Path)
+    parser.add_argument("--vegetation-control", action="store_true")
     args = parser.parse_args()
+    if args.family_pressure and args.market_links:
+        parser.error("Run each peer comparison separately")
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
     if args.weather_location_only and not args.weather_scores:
@@ -458,6 +714,22 @@ if __name__ == "__main__":
         args.catchment_scores,
         args.catchment_count_only,
         args.threshold_stability,
+        args.sequence_dir,
+        args.decisions_output,
+        args.crop_incidence,
+        args.movement_dir,
+        args.yard_activity,
+        args.market_links,
+        args.shuffled_links,
+        args.harvest_events,
+        args.grade_allocation,
+        args.historical_allocation,
+        args.exact_hurdle,
+        args.direct_hurdle,
+        args.procurement_events,
+        args.family_pressure,
+        args.vegetation,
+        args.vegetation_control,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

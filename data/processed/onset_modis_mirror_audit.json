@@ -1,0 +1,98 @@
+[
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026065.h25v06.061.2026083115137",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "27654695f5dc398f4dddc152759af1e09f6cb696de59da3ec4cb088d662bb21e"
+  },
+  {
+    "state": "UTTAR PRADESH",
+    "granule": "MOD13Q1.A2026065.h25v06.061.2026083115137",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "27855d20591b1745f3f2dae2955df25b6068ea715161f55ca4017501043babf3"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "b8e5711d8ab296d66ce0a4818bb015577fc61f5a75af8aa3c5a46c017b3ecbdd"
+  },
+  {
+    "state": "MADHYA PRADESH",
+    "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3742545c4fa2656a367f4464e60f4a15e758b1b45caa76e417a70d9d7d031a3f"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026065.h25v07.061.2026083115304",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "c91a4a2042a00a438e82902762c3f32cae865f1120db1a59e90153d165868e01"
+  },
+  {
+    "state": "TAMIL NADU",
+    "granule": "MOD13Q1.A2026065.h25v07.061.2026083115304",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "08bdd7f6bb7dd73a26b0cb891103fa055697f20a746ecea27fa4a06835d06cf8"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026065.h24v07.061.2026083115051",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "4a0c3fc2fd5402d666a55c73370ad581e0489a16ad8d37ef301ca28f518dd379"
+  },
+  {
+    "state": "MAHARASHTRA",
+    "granule": "MOD13Q1.A2026065.h24v07.061.2026083115051",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3800d5d749fb740f8695e2cf6fe7af3b282a07aac8c24223f2fbc64e5a3eccef"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026065.h24v05.061.2026083115145",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "9e624f6be790e9dace4691d5062aef2bf232d7dd92095ebb0501fbe798298bd3"
+  },
+  {
+    "state": "HARYANA",
+    "granule": "MOD13Q1.A2026065.h24v05.061.2026083115145",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "aa479e0e604d08a874cb4e7757ad947d51468df9cbc1fc502b27df82bbd1f1ff"
+  },
+  {
+    "state": "GUJARAT",
+    "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+    "band": "250m_16_days_NDVI",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "b8e5711d8ab296d66ce0a4818bb015577fc61f5a75af8aa3c5a46c017b3ecbdd"
+  },
+  {
+    "state": "GUJARAT",
+    "granule": "MOD13Q1.A2026065.h24v06.061.2026083115102",
+    "band": "250m_16_days_pixel_reliability",
+    "pixels": 625,
+    "differences": 0,
+    "tile_sha256": "3742545c4fa2656a367f4464e60f4a15e758b1b45caa76e417a70d9d7d031a3f"
+  }
+]

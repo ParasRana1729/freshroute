@@ -643,3 +643,251 @@ def test_catchment_rain_uses_prior_same_crop_weights_and_excludes_local_cell(tmp
     assert a["weather_peer_rain_mean"][1] == pytest.approx(8.0)
     assert a["weather_peer_rain_max"][1] == 10
     assert a["weather_peer_wet_share"][1] == pytest.approx(0.75)
+
+
+def test_sequence_calendar_preserves_gaps_and_ignores_future_reports():
+    import numpy as np
+    from scripts.onset_sequence import CalendarHistory, COLS
+
+    records = pl.DataFrame(
+        {
+            "entity": [1, 1, 1, 2],
+            "d": [101, 104, 106, 103],
+            **{key: [0.1, 0.4, 0.6, 0.9] for key in COLS},
+        }
+    )
+    query = records.filter((pl.col("entity") == 1) & (pl.col("d") == 104)).select(
+        "entity", "d"
+    )
+
+    def window(frame):
+        history = CalendarHistory(frame)
+        return history.values[history.indices(query)][0]
+
+    x = window(records)
+    np.testing.assert_equal(x, window(records.filter(pl.col("d") <= 104)))
+    assert x[:, -1].sum() == 2
+    assert x[-4:, 0].tolist() == pytest.approx([0.1, 0, 0, 0.4])
+
+
+def test_sequence_gate_margins_and_changes_use_only_available_market_reports():
+    from scripts.onset_sequence import trajectory_inputs
+
+    data = pl.DataFrame(
+        {
+            "entity": [1, 2, 1, 2, 1],
+            "d": [10, 10, 12, 12, 13],
+            "commodity": [1] * 5,
+            "p_arr": [0.5, 1.0, 1.0, 0.5, 0.5],
+            "p_price": [0.5, 1.0, 0.5, 1.0, 1.0],
+            "log_arrival": [1.0, 2.0, 4.0, 2.0, 50.0],
+            "log_price": [1.0, 4.0, 2.0, 3.0, 50.0],
+            "price_spread": [0.1] * 5,
+        }
+    )
+    gates = {"arrival_pct_min": 0.7, "price_pct_max": 0.3}
+    early, _ = trajectory_inputs(data.filter(pl.col("d") <= 12).lazy(), gates)
+    all_days, _ = trajectory_inputs(data.lazy(), gates)
+    assert early.collect().equals(all_days.filter(pl.col("d") <= 12).collect())
+    focal = (
+        early.filter((pl.col("entity") == 1) & (pl.col("d") == 12))
+        .collect()
+        .row(0, named=True)
+    )
+    assert focal["report_gap"] == pytest.approx(2 / 28)
+    assert focal["arrival_step"] == pytest.approx(0.5)
+    assert focal["arrival_margin"] == pytest.approx(0)
+
+
+def test_crop_incidence_only_uses_resolved_transitions_and_keeps_unpaired_reports():
+    from scripts.onset_crop_incidence import crop_days
+
+    frame = pl.DataFrame(
+        {
+            "entity": [1, 2, 1, 3, 2],
+            "d": [10, 10, 11, 11, 12],
+            "commodity": [3] * 5,
+            "market": [1, 2, 1, 3, 2],
+            "surplus": [0, 0, 1, 0, 1],
+            **{
+                k: [0.5] * 5
+                for k in (
+                    "p_arr",
+                    "p_price",
+                    "log_arrival",
+                    "log_price",
+                    "log_arrival_mean_7",
+                    "log_price_mean_7",
+                )
+            },
+        }
+    )
+    early = crop_days(frame.filter(pl.col("d") <= 11).lazy(), 0.7, 0.3)
+    later = crop_days(frame.lazy(), 0.7, 0.3)
+    assert early.equals(later.filter(pl.col("d") <= 11))
+    day = early.filter(pl.col("d") == 11).row(0, named=True)
+    assert (
+        day["origin_count"],
+        day["resolved"],
+        day["onsets"],
+        day["normal_count"],
+    ) == (2, 1, 1, 1)
+
+
+def test_joint_movement_crossings_preserve_dependence_and_boundary_ties():
+    import numpy as np
+    from scripts.onset_joint_movements import CrossingTable, cells
+
+    motion = np.array([[0.05, 0.05], [0.10, 0.10], [0.05, 0.10]])
+    assert len(set(cells(motion))) == 1
+    joint, arrival, price = CrossingTable(motion).crossings(
+        np.array([0.05, 0.10, 0.11]), np.array([0.05, 0.10, 0.10])
+    )
+    np.testing.assert_allclose(joint, [1, 1 / 3, 0])
+    np.testing.assert_allclose(arrival, [1, 1 / 3, 0])
+    np.testing.assert_allclose(price, [1, 2 / 3, 2 / 3])
+
+
+def test_yard_activity_uses_only_other_crops_and_past_matching_weekdays():
+    import math
+    from datetime import date
+    from scripts.onset_yard_activity import build
+
+    reports = pl.DataFrame(
+        [
+            ("focal", 1, 10, 20),
+            ("peer", 1, 20, 40),
+            ("gone", 1, 7, 10),
+            ("focal", 8, 40, 35),
+            ("peer", 8, 40, 20),
+            ("focal", 15, 40000, 35000),
+            ("peer", 15, 1, 10000),
+        ],
+        schema=["commodity_name", "day", "arrival", "modal_price"],
+        orient="row",
+    ).with_columns(
+        pl.lit("s").alias("state_name"),
+        pl.lit("m").alias("market_center_name"),
+        pl.date(2026, 1, pl.col("day")).alias("date"),
+    )
+    key = (pl.col("commodity_name") == "focal") & (
+        pl.col("d") == (date(2026, 1, 8) - date(1970, 1, 1)).days
+    )
+    row = build(reports).filter(key)
+    assert row["yard_other_crops"].item() == 1
+    assert row["yard_crop_count_deviation"].item() == -1
+    assert row["yard_volume_breadth"].item() == row["yard_price_breadth"].item() == 1
+
+    assert math.isclose(
+        row["yard_volume_deviation"].item(), math.log(41 / 21), abs_tol=5e-9
+    )
+    assert math.isclose(row["yard_price_deviation"].item(), math.log(0.5), abs_tol=5e-9)
+    changed = reports.filter(pl.col("day") <= 8).with_columns(
+        pl.when(pl.col("commodity_name") == "focal")
+        .then(9999)
+        .otherwise(pl.col("arrival"))
+        .alias("arrival")
+    )
+    assert math.isclose(
+        build(changed).filter(key)["yard_volume_deviation"].item(),
+        row["yard_volume_deviation"].item(),
+    )
+
+
+def test_directed_market_links_recover_lag_and_ignore_later_reports():
+    import numpy as np
+    from scripts.onset_market_links import edges, fold
+
+    rng = np.random.default_rng(104)
+    history = rng.normal(size=(85, 8))
+    history[1:, 1] = history[:-1, 0]
+    learned, shuffled, weights = edges(history[:80], np.arange(8), rng)
+    assert learned[1][0] == 0
+    assert weights[1][0] > 0.65
+    assert all(
+        j not in idx for links in (learned, shuffled) for j, idx in enumerate(links)
+    )
+    assert [len(x) for x in learned] == [len(x) for x in shuffled]
+    data = pl.DataFrame(
+        {
+            "d": np.repeat(np.arange(85), 8),
+            "state_name": "s",
+            "market_center_name": np.tile([str(i) for i in range(8)], 85),
+            "commodity_name": "c",
+            "arrival": history.ravel(),
+            "price": history.ravel(),
+        }
+    )
+    first = fold(data, 80, 85).filter(pl.col("d") == 80)
+    altered = data.filter(pl.col("d") <= 80)
+    assert first.equals(fold(altered, 80, 85))
+
+
+def test_harvest_advisory_requires_named_action_place_and_crop():
+    from scripts.onset_harvest_advisory import instructions
+
+    assert instructions("➢ In Manipur, harvest mature onion before rain. Drain wheat fields.") == {
+        ("MANIPUR", "ONION")
+    }
+    assert not instructions("➢ In West Madhya Pradesh, harvest wheat immediately.")
+    assert not instructions("➢ In Bihar, store harvested wheat in safe places.")
+    assert not instructions("➢ In Bihar, postpone harvesting wheat.")
+    assert not instructions("➢ In Bihar, harvest green gram before rain.")
+
+
+def test_grade_allocation_reserves_new_grades_and_uses_past_reports():
+    from datetime import date
+    import numpy as np
+    from scripts.onset_grade_allocation import design, resolved, allocate
+
+    data = pl.DataFrame(
+        {
+            "d": [1, 1, 2, 2, 3],
+            "entity": [1, 2, 1, 3, 9],
+            "mkt_comm": [5, 5, 5, 5, 7],
+            "date": [date(2026, 1, i) for i in (1, 1, 2, 2, 3)],
+            "amount": [1.0, 3.0, 2.0, 6.0, 5.0],
+            "quote": [2.0, 4.0, 9.0, 4.0, 1.0],
+        }
+    )
+    frame = design(data)
+    past = frame.filter(pl.col("d") == 1)
+    assert past.equals(design(data.filter(pl.col("d") == 1)))
+    labels = resolved(frame).sort("entity")
+    assert labels["reports"].to_list() == [1, 0]
+    assert labels["next_share"].to_list() == [0.25, 0.0]
+    assert labels["retained"].to_list() == [0.25, 0.25]
+    shares, amount = allocate(
+        past, np.array([0.8, 0.2]), np.full(2, 0.25), np.full(2, 8.0)
+    )
+    np.testing.assert_allclose(shares, [0.2, 0.05])
+    np.testing.assert_allclose(np.expm1(amount).sum(), 2.0)
+
+
+def test_exact_hurdle_uses_raw_equality_and_breaks_runs_on_calendar_gaps():
+    from scripts.onset_exact_hurdle import cases, history
+
+    rows = pl.DataFrame({"entity":[1]*6,"mkt_comm":[5]*6,"d":[1,2,3,4,5,7],
+                         "amount":[2.,2.,3.,3.,4.,4.],"quote":[9.,9.,9.,8.,7.,7.]})
+    causal=history(rows)
+    assert causal["amount_run"].to_list()==[1,2,1,2,1,1]
+    assert causal["quote_run"].to_list()==[1,2,3,1,1,1]
+    assert cases(rows).sort("d")["case"].to_list() == [0, 1, 2, 3]
+    assert causal.head(4).equals(history(rows.head(4)))
+
+
+def test_procurement_announcements_are_available_only_after_each_issue():
+    from datetime import date
+    from scripts.onset_procurement_notices import events
+
+    rows=events(date(2026,4,22))
+    def dates(state,crop):
+        return sorted(
+            row["date"]
+            for row in rows
+            if row["state_name"] == state and row["commodity_name"] == crop
+        )
+    assert dates("UTTAR PRADESH", "WHEAT")[0] == "2026-03-29"
+    assert dates("PUNJAB", "WHEAT")[0] == "2026-03-31"
+    assert dates("ODISHA", "MUSTARD") == ["2026-04-22"]
+    assert not dates("KARNATAKA", "WHEAT")

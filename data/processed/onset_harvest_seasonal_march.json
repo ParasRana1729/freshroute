@@ -1,0 +1,62 @@
+{
+  "task": "National Track 1A next-day glut onset",
+  "stack_training": "March 2\u201321, 2026",
+  "selection": "March 22\u201331, 2026",
+  "development_replay": "April 2\u201330, 2026",
+  "selected_blend": {
+    "trees": 360,
+    "share": 0.5,
+    "cuts": {
+      "0": 0.19653133438369097,
+      "1": 0.2427385390860723,
+      "2": 0.2269915555002729
+    },
+    "f1": 0.46105428796223447
+  },
+  "selection_control_f1": 0.45983167559296095,
+  "selection_prefers_blend": true,
+  "april_results": {
+    "control": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 16134,
+      "true_positives": 6198,
+      "precision": 0.3841576794347341,
+      "recall": 0.5972248988244363,
+      "f1": 0.4675618587809294,
+      "pr_auc": 0.4530012910835213
+    },
+    "blend": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 15233,
+      "true_positives": 6058,
+      "precision": 0.39768922733539025,
+      "recall": 0.5837348236654462,
+      "f1": 0.4730779743079146,
+      "pr_auc": 0.45986829465516066
+    }
+  },
+  "additional_catboost_training": "February 2\u201328, 2026",
+  "additional_rows": 310279,
+  "additional_onsets": 8569,
+  "additional_lightgbm_training": "February 2\u201328, 2026",
+  "harvest_advisory": {
+    "march_rows": 5,
+    "march_selected_odds_multiplier": 1.0,
+    "april_rows": 10,
+    "covered_false_negatives": 0,
+    "covered_false_positives": 1,
+    "perfect_correction_f1": 0.4730964467005076,
+    "april": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 15233,
+      "true_positives": 6058,
+      "precision": 0.39768922733539025,
+      "recall": 0.5837348236654462,
+      "f1": 0.4730779743079146
+    }
+  },
+  "fresh_test": null
+}

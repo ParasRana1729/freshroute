@@ -1,0 +1,41 @@
+{
+  "scope": "April national development sensitivity; all other alerts fixed",
+  "source": "https://apmcazadpurdelhi.com/assets/uploads/circular/Order%2030.01.2026.pdf",
+  "source_pdf_sha256": "c07192c07a81d60922c72866941db2ac998427b0b3c2b3d3867e20f990327fda",
+  "timing": "Order dated 2026-01-30; 08:00 gate pass and 10:00 auction cutoff on Sundays/holidays. No explicit expiry or archived first-publication timestamp verified. Sunday sensitivity only.",
+  "geography": "Azadpur APMC, Delhi, and markets with pre-April coordinates within 150 km. National crop bounds include unlocated markets.",
+  "crop": "JACK FRUIT(RIPE)",
+  "baseline_rows": 359896,
+  "baseline_f1": 0.4756213392433117,
+  "decision_sha256": "f86a54604c111715824962e33d4a02fbeb9ab9d479573750ab3b0f32b899f51c",
+  "direct_sunday": {
+    "rows": 0,
+    "missed_onsets": 0,
+    "false_alerts": 0,
+    "perfect_correction_f1": 0.4756213392433117
+  },
+  "direct_and_near_sunday": {
+    "rows": 0,
+    "missed_onsets": 0,
+    "false_alerts": 0,
+    "perfect_correction_f1": 0.4756213392433117
+  },
+  "other_weekdays_same_geography": {
+    "rows": 11,
+    "missed_onsets": 2,
+    "false_alerts": 5,
+    "perfect_correction_f1": 0.47583613694834753
+  },
+  "national_sunday_same_crop": {
+    "rows": 59,
+    "missed_onsets": 0,
+    "false_alerts": 5,
+    "perfect_correction_f1": 0.47571547322170765
+  },
+  "all_dates_national_same_crop": {
+    "rows": 472,
+    "missed_onsets": 9,
+    "false_alerts": 30,
+    "perfect_correction_f1": 0.47672990850398067
+  }
+}

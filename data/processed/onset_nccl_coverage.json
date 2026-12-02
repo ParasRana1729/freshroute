@@ -1,0 +1,44 @@
+{
+  "scope": "National April development sensitivity, March-locked geographic control. Perfect correction on every included family in every market and on every date, all other decisions fixed.",
+  "source": "https://www.nccl.co.in/public/api/getData/assets/warehousing/warehouse-data/Comm_wise_stock_position_29032026.pdf",
+  "source_sha256": "74504498b7a802ed0f56cfea5cb53949953d59013d0d33e419de12cd83af3606",
+  "timing": "Dated February 3, March 29 and April 1 inventories were retrievable. All three PDFs had a July 26 HTTP Last-Modified timestamp. Historical day-end availability unverified.",
+  "semantics": "Location and commodity stock in tonnes, including pledged, unencumbered and in-process stock. Holders may never deliver. No warehouse values entered the forecast.",
+  "families": {
+    "CASTORSEED5": [
+      "CASTOR SEED"
+    ],
+    "CORIANDER": [
+      "CORRIANDER SEED"
+    ],
+    "COTTONSEEDOILCAKE": [
+      "COTTON",
+      "COTTON SEED",
+      "LINT"
+    ],
+    "GUARGUM5/GUARSEED10": [
+      "GUAR",
+      "GUAR SEED(CLUSTER BEANS SEED)",
+      "CLUSTER BEANS"
+    ],
+    "JEERA": [
+      "CUMMIN SEED(JEERA)"
+    ],
+    "MAIZEKF": [
+      "MAIZE",
+      "SWEET CORN",
+      "BABY CORN"
+    ],
+    "TURMERIC (all contracts)": [
+      "TURMERIC",
+      "TURMERIC(RAW)"
+    ]
+  },
+  "decision_sha256": "f86a54604c111715824962e33d4a02fbeb9ab9d479573750ab3b0f32b899f51c",
+  "national_rows": 359896,
+  "baseline_f1": 0.4756213392433117,
+  "covered_rows": 14843,
+  "covered_misses": 224,
+  "covered_false_alerts": 386,
+  "perfect_correction_national_f1": 0.4965346929020951
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "April auxiliary share error on day-t entities with at least one sibling grade/variety and a positive reported market/crop total the next day",
+  "rows": 47006,
+  "observed_market_crop_transitions": 18293,
+  "base_mean_absolute_share_error": 0.16964070149775434,
+  "model_mean_absolute_share_error": 0.1568756616419136
+}

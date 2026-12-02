@@ -1,0 +1,47 @@
+{
+  "task": "National Track 1A next-day glut onset",
+  "stack_training": "March 2\u201321, 2026",
+  "selection": "March 22\u201331, 2026",
+  "development_replay": "April 2\u201330, 2026",
+  "selected_blend": {
+    "trees": 360,
+    "share": 0.75,
+    "cuts": {
+      "0": 0.2456370676613937,
+      "1": 0.22433013100993776,
+      "2": 0.30120550279985164
+    },
+    "f1": 0.4631842178382884
+  },
+  "selection_control_f1": 0.45983167559296095,
+  "selection_prefers_blend": true,
+  "april_results": {
+    "control": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 16134,
+      "true_positives": 6198,
+      "precision": 0.3841576794347341,
+      "recall": 0.5972248988244363,
+      "f1": 0.4675618587809294,
+      "pr_auc": 0.4530012910835213
+    },
+    "blend": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 13680,
+      "true_positives": 5682,
+      "precision": 0.41535087719298247,
+      "recall": 0.5475043360955868,
+      "f1": 0.4723584670379915,
+      "pr_auc": 0.4573746996466038
+    }
+  },
+  "additional_catboost_training": "February 2\u201328, 2026",
+  "additional_rows": 310279,
+  "additional_onsets": 8569,
+  "additional_lightgbm_training": "February 2\u201328, 2026",
+  "historical_allocation": true,
+  "april_rows_with_siblings": 31145,
+  "fresh_test": null
+}

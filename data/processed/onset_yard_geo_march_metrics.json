@@ -1,0 +1,49 @@
+{
+  "task": "National Track 1A next-day glut onset",
+  "stack_training": "March 2\u201321, 2026",
+  "selection": "March 22\u201331, 2026",
+  "development_replay": "April 2\u201330, 2026",
+  "selected_blend": {
+    "trees": 360,
+    "share": 0.75,
+    "cuts": {
+      "0": 0.2450685709339316,
+      "1": 0.2307706393932858,
+      "2": 0.2385195317225523
+    },
+    "f1": 0.46226046147829486
+  },
+  "selection_control_f1": 0.45983167559296095,
+  "selection_prefers_blend": true,
+  "april_results": {
+    "control": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 16134,
+      "true_positives": 6198,
+      "precision": 0.3841576794347341,
+      "recall": 0.5972248988244363,
+      "f1": 0.4675618587809294,
+      "pr_auc": 0.4530012910835213
+    },
+    "blend": {
+      "rows": 359896,
+      "positives": 10378,
+      "predicted_positives": 15438,
+      "true_positives": 6088,
+      "precision": 0.3943515999481798,
+      "recall": 0.5866255540566583,
+      "f1": 0.47164549116826776,
+      "pr_auc": 0.45625943395555846
+    }
+  },
+  "additional_catboost_training": "February 2\u201328, 2026",
+  "additional_rows": 310279,
+  "additional_onsets": 8569,
+  "additional_lightgbm_training": "February 2\u201328, 2026",
+  "weather_april_coverage": 272514,
+  "weather_april_market_coordinates": 179270,
+  "weather_location_only": true,
+  "april_with_other_yard_crops": 351202,
+  "fresh_test": null
+}

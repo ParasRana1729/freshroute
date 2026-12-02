@@ -1,0 +1,11 @@
+{
+  "evaluation": "April development crop-day incidence among resolved national rows",
+  "rows": 359896,
+  "onsets": 10378,
+  "evaluated_crop_days": 3660,
+  "forecast_population_march_and_april": 924281,
+  "weighted_rate_rmse": {
+    "composition": 0.024119116241029206,
+    "dynamic": 0.022307026869528
+  }
+}

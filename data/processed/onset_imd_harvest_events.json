@@ -1,0 +1,867 @@
+[
+  {
+    "date": "2026-02-19",
+    "state_name": "KERALA",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-02-19",
+    "state_name": "KERALA",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-02-19",
+    "state_name": "TAMIL NADU",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-02-19",
+    "state_name": "TAMIL NADU",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-10",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-10",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-10",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-10",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-10",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-15",
+    "state_name": "MANIPUR",
+    "commodity_name": "LENTIL(MASUR)(WHOLE)"
+  },
+  {
+    "date": "2026-03-15",
+    "state_name": "MANIPUR",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-16",
+    "state_name": "MANIPUR",
+    "commodity_name": "LENTIL(MASUR)(WHOLE)"
+  },
+  {
+    "date": "2026-03-16",
+    "state_name": "MANIPUR",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-17",
+    "state_name": "UTTARAKHAND",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-18",
+    "state_name": "UTTARAKHAND",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-19",
+    "state_name": "UTTARAKHAND",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-23",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-23",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-23",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-23",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-23",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-24",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-24",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-24",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-24",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-24",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-25",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-25",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-25",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-25",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-25",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-26",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-26",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-26",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-26",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-26",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "BENGAL GRAM(GRAM)(WHOLE)"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-27",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "WHEAT"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "MANIPUR",
+    "commodity_name": "FIELD PEA"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "MANIPUR",
+    "commodity_name": "LENTIL(MASUR)(WHOLE)"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "MANIPUR",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "MANIPUR",
+    "commodity_name": "ONION"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "UTTARAKHAND",
+    "commodity_name": "LENTIL(MASUR)(WHOLE)"
+  },
+  {
+    "date": "2026-03-28",
+    "state_name": "UTTARAKHAND",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "MANIPUR",
+    "commodity_name": "FIELD PEA"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "MANIPUR",
+    "commodity_name": "LENTIL(MASUR)(WHOLE)"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "MANIPUR",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "MANIPUR",
+    "commodity_name": "ONION"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "UTTARAKHAND",
+    "commodity_name": "LENTIL(MASUR)(WHOLE)"
+  },
+  {
+    "date": "2026-03-29",
+    "state_name": "UTTARAKHAND",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-30",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-30",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-30",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-30",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-30",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-03-31",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-03-31",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-03-31",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-03-31",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-03-31",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ODISHA",
+    "commodity_name": "BENGAL GRAM(GRAM)(WHOLE)"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ODISHA",
+    "commodity_name": "GROUNDNUT"
+  },
+  {
+    "date": "2026-04-01",
+    "state_name": "ODISHA",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-02",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-02",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-02",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-02",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-02",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-10",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "BENGAL GRAM(GRAM)(WHOLE)"
+  },
+  {
+    "date": "2026-04-10",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "WHEAT"
+  },
+  {
+    "date": "2026-04-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-11",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-11",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "BENGAL GRAM(GRAM)(WHOLE)"
+  },
+  {
+    "date": "2026-04-11",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "WHEAT"
+  },
+  {
+    "date": "2026-04-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-12",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-12",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "BENGAL GRAM(GRAM)(WHOLE)"
+  },
+  {
+    "date": "2026-04-12",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "WHEAT"
+  },
+  {
+    "date": "2026-04-13",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-13",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-13",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-13",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-13",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-13",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "BENGAL GRAM(GRAM)(WHOLE)"
+  },
+  {
+    "date": "2026-04-13",
+    "state_name": "CHHATTISGARH",
+    "commodity_name": "WHEAT"
+  },
+  {
+    "date": "2026-04-14",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-14",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-14",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-14",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-14",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-15",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-15",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-15",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-15",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-15",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-15",
+    "state_name": "NAGALAND",
+    "commodity_name": "LINSEED"
+  },
+  {
+    "date": "2026-04-16",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-16",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-16",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-16",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-16",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-17",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-17",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-17",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-17",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-17",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-18",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-18",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-18",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-18",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-18",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-19",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-19",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-19",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-19",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-19",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-20",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-20",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-20",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-20",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-20",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-21",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-21",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-21",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-21",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-21",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  },
+  {
+    "date": "2026-04-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "CABBAGE"
+  },
+  {
+    "date": "2026-04-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "MUSTARD"
+  },
+  {
+    "date": "2026-04-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(BASMATI)"
+  },
+  {
+    "date": "2026-04-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "PADDY(COMMON)"
+  },
+  {
+    "date": "2026-04-22",
+    "state_name": "ARUNACHAL PRADESH",
+    "commodity_name": "POTATO"
+  }
+]
