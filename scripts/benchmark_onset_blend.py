@@ -36,6 +36,8 @@ def run(
     catchment_scores=None,
     catchment_count_only=False,
     threshold_stability=False,
+    sequence_dir=None,
+    decisions_output=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -49,6 +51,17 @@ def run(
             pl.read_parquet(source_dir / f"neural_{end}.parquet"),
         )
 
+        if sequence_dir:
+            heads = pl.read_parquet(sequence_dir / f"sequence_{end}.parquet")
+            frame = frame.join(
+                heads,
+                on=cohort.IDENTITY,
+                how="left",
+                validate="1:1",
+                maintain_order="left",
+            )
+            if frame["seq_joint"].null_count():
+                raise ValueError("Missing chronological sequence forecast")
         if transfer_scores:
             from scripts.onset_legacy_transfer import attach
 
@@ -147,7 +160,9 @@ def run(
         name
         for name in features
         if name not in categories
-        and not name.startswith(("scenario_", "component_", "transfer_", "weather_"))
+        and not name.startswith(
+            ("scenario_", "component_", "transfer_", "weather_", "seq_")
+        )
     ]
     x = fit.select(features).to_pandas()
     y = fit["y"].to_numpy()
@@ -239,6 +254,17 @@ def run(
         raise ValueError(
             "The April comparison failed to reproduce its published matched control"
         )
+    if decisions_output:
+        if full_march:
+            raise ValueError(
+                "Export decisions from a model and thresholds fixed before April"
+            )
+        decisions = score >= alert_thresholds(
+            april["rule_state"].to_numpy(), candidate["cuts"]
+        )
+        april.select(*cohort.IDENTITY, "date").with_columns(
+            pl.Series("alert", decisions)
+        ).write_parquet(decisions_output)
     stability = {}
     if threshold_stability:
         if full_march:
@@ -356,6 +382,7 @@ def run(
             if catchment_scores
             else {}
         ),
+        **({"sequence_calendar_days": 21} if sequence_dir else {}),
         **stability,
         "fresh_test": None,
     }
@@ -436,6 +463,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Replay median leave-one-March-day-out cuts for the same selected model",
     )
+    parser.add_argument(
+        "--sequence-dir",
+        type=Path,
+        help="Use pre-month temporal convolution predictions in CatBoost",
+    )
+    parser.add_argument(
+        "--decisions-output",
+        type=Path,
+        help="Export the March-selected April decisions without labels",
+    )
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -458,6 +495,8 @@ if __name__ == "__main__":
         args.catchment_scores,
         args.catchment_count_only,
         args.threshold_stability,
+        args.sequence_dir,
+        args.decisions_output,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

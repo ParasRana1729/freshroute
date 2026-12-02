@@ -643,3 +643,57 @@ def test_catchment_rain_uses_prior_same_crop_weights_and_excludes_local_cell(tmp
     assert a["weather_peer_rain_mean"][1] == pytest.approx(8.0)
     assert a["weather_peer_rain_max"][1] == 10
     assert a["weather_peer_wet_share"][1] == pytest.approx(0.75)
+
+
+def test_sequence_calendar_preserves_gaps_and_ignores_future_reports():
+    import numpy as np
+    from scripts.onset_sequence import CalendarHistory, COLS
+
+    records = pl.DataFrame(
+        {
+            "entity": [1, 1, 1, 2],
+            "d": [101, 104, 106, 103],
+            **{key: [0.1, 0.4, 0.6, 0.9] for key in COLS},
+        }
+    )
+    query = records.filter((pl.col("entity") == 1) & (pl.col("d") == 104)).select(
+        "entity", "d"
+    )
+
+    def window(frame):
+        history = CalendarHistory(frame)
+        return history.values[history.indices(query)][0]
+
+    x = window(records)
+    np.testing.assert_equal(x, window(records.filter(pl.col("d") <= 104)))
+    assert x[:, -1].sum() == 2
+    assert x[-4:, 0].tolist() == pytest.approx([0.1, 0, 0, 0.4])
+
+
+def test_sequence_gate_margins_and_changes_use_only_available_market_reports():
+    from scripts.onset_sequence import trajectory_inputs
+
+    data = pl.DataFrame(
+        {
+            "entity": [1, 2, 1, 2, 1],
+            "d": [10, 10, 12, 12, 13],
+            "commodity": [1] * 5,
+            "p_arr": [0.5, 1.0, 1.0, 0.5, 0.5],
+            "p_price": [0.5, 1.0, 0.5, 1.0, 1.0],
+            "log_arrival": [1.0, 2.0, 4.0, 2.0, 50.0],
+            "log_price": [1.0, 4.0, 2.0, 3.0, 50.0],
+            "price_spread": [0.1] * 5,
+        }
+    )
+    gates = {"arrival_pct_min": 0.7, "price_pct_max": 0.3}
+    early, _ = trajectory_inputs(data.filter(pl.col("d") <= 12).lazy(), gates)
+    all_days, _ = trajectory_inputs(data.lazy(), gates)
+    assert early.collect().equals(all_days.filter(pl.col("d") <= 12).collect())
+    focal = (
+        early.filter((pl.col("entity") == 1) & (pl.col("d") == 12))
+        .collect()
+        .row(0, named=True)
+    )
+    assert focal["report_gap"] == pytest.approx(2 / 28)
+    assert focal["arrival_step"] == pytest.approx(0.5)
+    assert focal["arrival_margin"] == pytest.approx(0)
