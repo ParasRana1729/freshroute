@@ -697,3 +697,38 @@ def test_sequence_gate_margins_and_changes_use_only_available_market_reports():
     assert focal["report_gap"] == pytest.approx(2 / 28)
     assert focal["arrival_step"] == pytest.approx(0.5)
     assert focal["arrival_margin"] == pytest.approx(0)
+
+
+def test_crop_incidence_only_uses_resolved_transitions_and_keeps_unpaired_reports():
+    from scripts.onset_crop_incidence import crop_days
+
+    frame = pl.DataFrame(
+        {
+            "entity": [1, 2, 1, 3, 2],
+            "d": [10, 10, 11, 11, 12],
+            "commodity": [3] * 5,
+            "market": [1, 2, 1, 3, 2],
+            "surplus": [0, 0, 1, 0, 1],
+            **{
+                k: [0.5] * 5
+                for k in (
+                    "p_arr",
+                    "p_price",
+                    "log_arrival",
+                    "log_price",
+                    "log_arrival_mean_7",
+                    "log_price_mean_7",
+                )
+            },
+        }
+    )
+    early = crop_days(frame.filter(pl.col("d") <= 11).lazy(), 0.7, 0.3)
+    later = crop_days(frame.lazy(), 0.7, 0.3)
+    assert early.equals(later.filter(pl.col("d") <= 11))
+    day = early.filter(pl.col("d") == 11).row(0, named=True)
+    assert (
+        day["origin_count"],
+        day["resolved"],
+        day["onsets"],
+        day["normal_count"],
+    ) == (2, 1, 1, 1)

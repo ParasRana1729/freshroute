@@ -38,6 +38,7 @@ def run(
     threshold_stability=False,
     sequence_dir=None,
     decisions_output=None,
+    crop_incidence=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -254,6 +255,20 @@ def run(
         raise ValueError(
             "The April comparison failed to reproduce its published matched control"
         )
+    incidence = {}
+    if crop_incidence:
+        if full_march:
+            raise ValueError("Crop-incidence calibration requires March selection")
+        from scripts.onset_crop_incidence import replay
+
+        selected_cal = (1 - candidate["share"]) * light_cal + candidate[
+            "share"
+        ] * cat_cal[candidate["trees"]]
+        incidence = {
+            "crop_incidence": replay(
+                calibration, april, selected_cal, score, crop_incidence
+            )
+        }
     if decisions_output:
         if full_march:
             raise ValueError(
@@ -384,6 +399,7 @@ def run(
         ),
         **({"sequence_calendar_days": 21} if sequence_dir else {}),
         **stability,
+        **incidence,
         "fresh_test": None,
     }
 
@@ -473,6 +489,11 @@ if __name__ == "__main__":
         type=Path,
         help="Export the March-selected April decisions without labels",
     )
+    parser.add_argument(
+        "--crop-incidence",
+        type=Path,
+        help="Calibrate the selected blend with pre-month crop-day incidence forecasts",
+    )
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -497,6 +518,7 @@ if __name__ == "__main__":
         args.threshold_stability,
         args.sequence_dir,
         args.decisions_output,
+        args.crop_incidence,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])
