@@ -46,6 +46,9 @@ def run(
     harvest_events=None,
     grade_allocation=None,
     historical_allocation=False,
+    exact_hurdle=None,
+    direct_hurdle=False,
+    procurement_events=None,
 ):
     categories = (
         ["state", "market", "commodity", "variety_id", "grade_id"]
@@ -75,6 +78,24 @@ def run(
             )
             if frame[joint].null_count():
                 raise ValueError(f"Missing chronological {prefix} forecast")
+        if exact_hurdle:
+            column = "hurdle_direct" if direct_hurdle else "hurdle_mixture"
+            heads = pl.scan_parquet(exact_hurdle).select(
+                *cohort.IDENTITY, pl.col(column).alias("hurdle_score")
+            )
+            frame = (
+                frame.lazy()
+                .join(
+                    heads,
+                    on=cohort.IDENTITY,
+                    how="left",
+                    validate="1:1",
+                    maintain_order="left",
+                )
+                .collect()
+            )
+            if frame["hurdle_score"].null_count():
+                raise ValueError("Missing pre-month exact-change forecast")
         if grade_allocation:
             prefix = (
                 "allocation_base_" if historical_allocation else "allocation_model_"
@@ -231,6 +252,7 @@ def run(
                 "yard_",
                 "link_",
                 "allocation_",
+                "hurdle_",
             )
         )
     ]
@@ -338,7 +360,12 @@ def run(
                 calibration, april, selected_cal, score, crop_incidence
             )
         }
-    if harvest_events:
+    for event_name, event_path in [
+        ("harvest_advisory", harvest_events),
+        ("procurement_announced", procurement_events),
+    ]:
+        if event_path is None:
+            continue
         if full_march:
             raise ValueError("Select advisory adjustments on March only")
         from scripts.onset_harvest_advisory import replay as replay_harvest
@@ -346,14 +373,14 @@ def run(
         selected_cal = (1 - candidate["share"]) * light_cal + candidate[
             "share"
         ] * cat_cal[candidate["trees"]]
-        incidence["harvest_advisory"] = replay_harvest(
+        incidence[event_name] = replay_harvest(
             calibration,
             april,
             selected_cal,
             score,
             candidate["cuts"],
             directory,
-            harvest_events,
+            event_path,
         )
     if decisions_output:
         if full_march:
@@ -512,6 +539,14 @@ def run(
             if grade_allocation
             else {}
         ),
+        **(
+            {
+                "exact_change_auxiliary": "direct" if direct_hurdle else "mixture",
+                "auxiliary_tree_budget": 480,
+            }
+            if exact_hurdle
+            else {}
+        ),
         **stability,
         **incidence,
         "fresh_test": None,
@@ -623,6 +658,9 @@ if __name__ == "__main__":
     parser.add_argument("--harvest-events", type=Path)
     parser.add_argument("--grade-allocation", type=Path)
     parser.add_argument("--historical-allocation", action="store_true")
+    parser.add_argument("--exact-hurdle", type=Path)
+    parser.add_argument("--direct-hurdle", action="store_true")
+    parser.add_argument("--procurement-events", type=Path)
     args = parser.parse_args()
     if args.catchment_count_only and not args.catchment_scores:
         parser.error("--catchment-count-only requires --catchment-scores")
@@ -655,6 +693,9 @@ if __name__ == "__main__":
         args.harvest_events,
         args.grade_allocation,
         args.historical_allocation,
+        args.exact_hurdle,
+        args.direct_hurdle,
+        args.procurement_events,
     )
     args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     print(output["april_results"])

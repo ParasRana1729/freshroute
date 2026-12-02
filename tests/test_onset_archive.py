@@ -862,3 +862,32 @@ def test_grade_allocation_reserves_new_grades_and_uses_past_reports():
     )
     np.testing.assert_allclose(shares, [0.2, 0.05])
     np.testing.assert_allclose(np.expm1(amount).sum(), 2.0)
+
+
+def test_exact_hurdle_uses_raw_equality_and_breaks_runs_on_calendar_gaps():
+    from scripts.onset_exact_hurdle import cases, history
+
+    rows = pl.DataFrame({"entity":[1]*6,"mkt_comm":[5]*6,"d":[1,2,3,4,5,7],
+                         "amount":[2.,2.,3.,3.,4.,4.],"quote":[9.,9.,9.,8.,7.,7.]})
+    causal=history(rows)
+    assert causal["amount_run"].to_list()==[1,2,1,2,1,1]
+    assert causal["quote_run"].to_list()==[1,2,3,1,1,1]
+    assert cases(rows).sort("d")["case"].to_list() == [0, 1, 2, 3]
+    assert causal.head(4).equals(history(rows.head(4)))
+
+
+def test_procurement_announcements_are_available_only_after_each_issue():
+    from datetime import date
+    from scripts.onset_procurement_notices import events
+
+    rows=events(date(2026,4,22))
+    def dates(state,crop):
+        return sorted(
+            row["date"]
+            for row in rows
+            if row["state_name"] == state and row["commodity_name"] == crop
+        )
+    assert dates("UTTAR PRADESH", "WHEAT")[0] == "2026-03-29"
+    assert dates("PUNJAB", "WHEAT")[0] == "2026-03-31"
+    assert dates("ODISHA", "MUSTARD") == ["2026-04-22"]
+    assert not dates("KARNATAKA", "WHEAT")
